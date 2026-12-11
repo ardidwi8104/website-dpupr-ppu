@@ -1,0 +1,136 @@
+import { Calendar, MapPin } from 'lucide-react';
+
+const stripHtmlTags = (html = '') => {
+  const tmp = document.createElement('DIV');
+  tmp.innerHTML = html;
+  return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+};
+
+const PreviewBerita = ({ isOpen, news, onClose }) => {
+  if (!isOpen || !news) return null;
+
+  // Ambil semua blok teks dari contentBlocks, atau fallback ke field content
+  const getTextBlocks = () => {
+    if (news.contentBlocks && Array.isArray(news.contentBlocks)) {
+      const textBlocks = news.contentBlocks.filter(
+        (block) => block.type === 'text' && block.content && block.content.trim() !== ''
+      );
+      if (textBlocks.length > 0) {
+        return textBlocks;
+      }
+    }
+    // Fallback: pecah field content menjadi paragraf
+    const content = news.content || '';
+    const paragraphs = content.split('\n\n').filter((p) => p.trim() !== '');
+    return paragraphs.map((p) => ({ type: 'text', content: p }));
+  };
+
+  const textBlocks = getTextBlocks();
+
+  // Ambil semua blok gambar
+  const imageBlocks = (news.contentBlocks && Array.isArray(news.contentBlocks)
+    ? news.contentBlocks.filter(
+        (block) => block.type === 'image' && block.content && block.content.trim() !== ''
+      )
+    : []
+  ).concat(news.images && Array.isArray(news.images) ? news.images : []);
+
+  // Cek apakah teks pertama dimulai dengan pola lokasi (contoh: "PENAJAM. isi...")
+  const hasLocationPrefix = (text) => /^[A-Z\s]+\.\s/.test(stripHtmlTags(text));
+
+  const extractLocation = (text) => {
+    const match = stripHtmlTags(text).match(/^([A-Z\s]+)\.\s/);
+    return match ? match[1] : null;
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+      <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-white border-b border-gray-200 p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-bold text-[#2C3A66]">Preview Berita</h2>
+            <button
+              onClick={onClose}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              aria-label="Tutup"
+            >
+              <span className="w-5 h-5 text-gray-600">×</span>
+            </button>
+          </div>
+        </div>
+        <div className="p-6">
+          {news.image && (
+            <div className="mb-6">
+              <img
+                src={news.image}
+                alt={news.title}
+                className="w-full h-80 object-cover rounded-xl"
+              />
+            </div>
+          )}
+          <div className="flex items-center gap-2 text-gray-600 mb-4">
+            <Calendar className="w-4 h-4" />
+            <span className="text-sm">{news.date}</span>
+            {news.location && (
+              <>
+                <span className="mx-1">·</span>
+                <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
+                <span className="text-sm">{news.location}</span>
+              </>
+            )}
+          </div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+            {news.title}
+          </h1>
+          <div className="max-w-none text-gray-700 leading-relaxed space-y-6">
+            {textBlocks.length > 0 ? (
+              textBlocks.map((block, index) => {
+                const html = block.content;
+                const isFirst = index === 0;
+                const location = isFirst ? extractLocation(html) : null;
+
+                return (
+                  <div key={index} className="mb-4">
+                    {location && hasLocationPrefix(html) ? (
+                      <>
+                        <strong className="font-bold">{location}.</strong>{' '}
+                        <span dangerouslySetInnerHTML={{ __html: html }} />
+                      </>
+                    ) : (
+                      <><span dangerouslySetInnerHTML={{ __html: html }} /></>
+                    )}
+                  </div>
+                );
+              })
+            ) : (
+              <p className="text-gray-500 italic">Tidak ada konten teks.</p>
+            )}
+            {imageBlocks.length > 0 && (
+              <div className="mt-6 space-y-4 border-t border-gray-200 pt-6">
+                {imageBlocks.map((image, index) => (
+                  <div key={index} className="bg-gray-50 rounded-xl overflow-hidden">
+                    <img
+                      src={image}
+                      alt={`${news.title} - gambar ${index + 1}`}
+                      className="w-full h-auto object-contain max-h-[600px]"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="sticky bottom-0 bg-gray-50 border-t border-gray-200 p-6">
+          <button
+            onClick={onClose}
+            className="w-full bg-[#2C3A66] hover:bg-[#1B2345] text-white font-semibold py-3 rounded-xl transition-colors"
+          >
+            Tutup Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PreviewBerita;

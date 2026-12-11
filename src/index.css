@@ -1,0 +1,449 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --page: #f7f5ef;
+    --paper-deep: #efebe0;
+    --surface: #ffffff;
+    --surface-sunken: #f2f0e9;
+    --line: #dcd7c9;
+    --line-strong: #c7c1af;
+    --text: #304070;
+    --text-strong: #1e2544;
+    --text-soft: #4a5378;
+    --text-muted: #666c82;
+    --field: #f7f5ef;
+    --focus: #304070;
+    --shadow: 0 1px 2px rgba(30, 37, 68, 0.06);
+    --gold: #f0d050;
+    --gold-ink: #7a5e10;
+  }
+
+  /*
+   * One theme switch, two neutral ramps. Brand navy and gold never change, so a
+   * dark screen still reads as DPUPR. Semantic variables are scoped to the
+   * public layout wrapper, which keeps the admin screens on their light ramp.
+   */
+  .theme-dark {
+    color-scheme: dark;
+    --page: #0e1220;
+    --paper-deep: #151a29;
+    --surface: #171c2b;
+    --surface-sunken: #121725;
+    --line: rgba(255, 255, 255, 0.12);
+    --line-strong: rgba(255, 255, 255, 0.24);
+    --text: #e8ebf4;
+    --text-strong: #ffffff;
+    --text-soft: #a9b0c4;
+    --text-muted: #8a92a8;
+    --field: #121725;
+    --focus: #f0d050;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --gold: #f0d050;
+    --gold-ink: #f0d050;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    background-color: #f7f5ef;
+  }
+
+  body {
+    @apply min-h-screen text-ink antialiased;
+    background-color: var(--page);
+    font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Keep the scroll background in step with the public theme. */
+  body:has(.theme-dark) {
+    background-color: #0e1220;
+  }
+
+  * {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background-color: #f0d050;
+    color: #1e2544;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Layout surfaces */
+  .app-root {
+    min-height: 100vh;
+    background-color: var(--page);
+    color: var(--text);
+  }
+
+  .page-surface {
+    background-color: var(--page);
+  }
+
+  .surface {
+    background-color: var(--surface);
+  }
+
+  .sunken {
+    background-color: var(--surface-sunken);
+  }
+
+  .sheet {
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+  }
+
+  .hair {
+    border: 1px solid var(--line);
+  }
+
+  .hair-t {
+    border-top: 1px solid var(--line);
+  }
+
+  .hair-b {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hair-y {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hair-l {
+    border-left: 1px solid var(--line);
+  }
+
+  .v-rule {
+    width: 1px;
+    align-self: stretch;
+    background-color: var(--line);
+  }
+
+  .divide-hair > * + * {
+    border-top: 1px solid var(--line);
+  }
+
+  /* Text roles: three, no more */
+  .c-strong {
+    color: var(--text);
+  }
+
+  .c-sub {
+    color: var(--text-soft);
+  }
+
+  .c-faint {
+    color: var(--text-muted);
+  }
+
+  .c-accent {
+    color: var(--gold-ink);
+  }
+
+  /* Mono metadata: dates, codes, counts, addresses */
+  .meta {
+    font-family: ui-monospace, SFMono-Regular, 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas,
+      monospace;
+    font-size: 11px;
+    line-height: 1rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+
+  .meta-strong {
+    color: var(--text);
+  }
+
+  /* Signature detail: a gold road centreline marking the start of a section */
+  .rule-road {
+    height: 2px;
+    background-image: repeating-linear-gradient(
+      to right,
+      #f0d050 0,
+      #f0d050 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+
+  .row-hover {
+    transition:
+      background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .row-hover:hover {
+    background-color: var(--surface);
+  }
+
+  .row-hover-deep:hover {
+    background-color: var(--surface-sunken);
+    color: var(--text);
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+    box-shadow: 0 10px 28px rgba(30, 37, 68, 0.08);
+  }
+
+  .theme-dark .panel {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Controls */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-primary {
+    background-color: var(--text);
+    color: var(--page);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--text-strong);
+  }
+
+  .btn-gold {
+    background-color: #f0d050;
+    color: #1e2544;
+  }
+
+  .btn-gold:hover {
+    background-color: #d9b93c;
+  }
+
+  .btn-quiet {
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+
+  .btn-quiet:hover {
+    border-color: var(--text-muted);
+    background-color: var(--surface);
+  }
+
+  .btn-on-dark {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+  }
+
+  .btn-on-dark:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--field);
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--text);
+    transition:
+      border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--text);
+    box-shadow: 0 0 0 1px var(--text);
+  }
+
+  /* Rich text shared by news and page content */
+  .rich-text-editor {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-soft);
+  }
+
+  .rich-text-editor h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .rich-text-editor h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.175rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .rich-text-editor p {
+    margin-bottom: 1rem;
+    color: var(--text-soft);
+    line-height: 1.75;
+  }
+
+  .rich-text-editor ul,
+  .rich-text-editor ol {
+    margin-bottom: 1rem;
+    margin-left: 1.5rem;
+    color: var(--text-soft);
+  }
+
+  .rich-text-editor ul {
+    list-style-type: disc;
+  }
+
+  .rich-text-editor ol {
+    list-style-type: decimal;
+  }
+
+  .rich-text-editor li {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+  }
+
+  .rich-text-editor strong {
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+
+  .rich-text-editor em {
+    font-style: italic;
+  }
+
+  .rich-text-editor u {
+    text-decoration: underline;
+  }
+
+  .rich-text-editor a {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .rich-text-editor a:hover {
+    color: var(--text-strong);
+  }
+
+  .rich-text-editor blockquote {
+    margin: 1.5rem 0;
+    border-left: 2px solid #f0d050;
+    padding-left: 1rem;
+    color: var(--text);
+  }
+
+  .rich-text-editor:focus {
+    outline: none;
+  }
+
+  .rich-text-editor:empty:before {
+    content: 'Mulai tulis konten di sini. Pilih teks untuk memformat dengan toolbar di atas.';
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .rich-text-editor br {
+    display: block;
+    margin: 0.5rem 0;
+  }
+}
+
+@layer utilities {
+  /*
+   * Older screens still use the raw token utilities. Bridge them to the theme
+   * variables so every public view follows the light/dark switch.
+   */
+  .theme-dark .text-ink {
+    color: var(--text);
+  }
+
+  .theme-dark .text-ink-soft {
+    color: var(--text-soft);
+  }
+
+  .theme-dark .text-ink-muted {
+    color: var(--text-muted);
+  }
+
+  .theme-dark .bg-white {
+    background-color: var(--surface);
+  }
+
+  .theme-dark .bg-paper {
+    background-color: var(--surface-sunken);
+  }
+
+  .theme-dark .bg-paper-deep {
+    background-color: var(--paper-deep);
+  }
+
+  .theme-dark .border-line {
+    border-color: var(--line);
+  }
+
+  .theme-dark .divide-line > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--line);
+  }
+
+  .theme-dark .text-gold-dark {
+    color: var(--gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

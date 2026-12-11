@@ -1,0 +1,171 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
+import Header from '@/components/Header';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import PageHeader from '@/components/PageHeader';
+import { listNews } from '@/lib/services/newsService';
+
+const stripHtmlTags = (html = '') => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+const excerptOf = (news) => {
+  const excerptText = stripHtmlTags(news.excerpt || '');
+  const blockText = (news.contentBlocks || [])
+    .filter((block) => block.type === 'text')
+    .map((block) => stripHtmlTags(block.content || ''))
+    .find(Boolean);
+  return excerptText || blockText || stripHtmlTags(news.content || '');
+};
+
+const DaftarBerita = () => {
+  const [query, setQuery] = useState('');
+
+  const [newsData, setNewsData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    listNews()
+      .then((rows) => {
+        if (active) setNewsData(Array.isArray(rows) ? rows : []);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const results = useMemo(() => {
+    const keyword = query.trim().toLowerCase();
+    if (!keyword) return newsData;
+    return newsData.filter((news) => {
+      return (
+        news.title?.toLowerCase().includes(keyword) ||
+        excerptOf(news).toLowerCase().includes(keyword)
+      );
+    });
+  }, [newsData, query]);
+
+  return (
+    <>
+      <Header />
+      <Navbar />
+
+      <main className="page-surface">
+        <PageHeader
+          section="Kabar terbaru"
+          title="Berita dinas"
+          description="Informasi kegiatan, program, dan layanan Dinas Pekerjaan Umum dan Penataan Ruang Kabupaten Penajam Paser Utara."
+          breadcrumb={[{ label: 'Berita' }]}
+        />
+
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="w-full max-w-sm">
+              <label htmlFor="cari-berita" className="meta">
+                Cari berita
+              </label>
+              <div className="relative mt-2">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 c-faint"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <input
+                  id="cari-berita"
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Kata kunci"
+                  className="field pl-9"
+                />
+              </div>
+            </div>
+            <p className="meta" aria-live="polite">
+              {loading ? 'Memuat…' : `${results.length} berita`}
+            </p>
+          </div>
+
+          {loading ? (
+            <div className="hair mt-8 bg-paper px-6 py-16 text-center">
+              <p className="text-sm font-medium c-strong">Memuat berita…</p>
+            </div>
+          ) : results.length > 0 ? (
+            <ul className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+              {results.map((news) => (
+                <li key={news.id} className="bg-surface">
+                  <Link
+                    href={`/berita/${news.id}`}
+                    className="group flex h-full flex-col"
+                  >
+                    <div className="aspect-[4/3] overflow-hidden bg-paper-deep">
+                      {news.image ? (
+                        <img
+                          src={news.image}
+                          alt={news.title}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : null}
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="meta">
+                        {news.date}
+                        {news.location ? <span> · {news.location}</span> : null}
+                      </p>
+                      <h2 className="mt-2 line-clamp-2 text-base font-semibold leading-snug c-strong">
+                        {news.title}
+                      </h2>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed c-sub">
+                        {excerptOf(news)}
+                      </p>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium c-strong transition-colors group-hover:c-accent">
+                        Baca
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="hair mt-8 bg-paper px-6 py-16 text-center">
+              <p className="text-sm font-medium c-strong">
+                {query.trim()
+                  ? 'Tidak ada berita yang cocok dengan pencarian.'
+                  : 'Belum ada berita yang dipublikasikan.'}
+              </p>
+              <p className="mt-1 text-sm c-sub">
+                Berita akan tampil di sini setelah diterbitkan melalui panel admin.
+              </p>
+            </div>
+          )}
+
+          <div className="hair-t mt-10 pt-6">
+            <Link
+              href="/"
+              className="inline-flex min-h-9 items-center gap-2 text-sm font-medium c-strong transition-colors hover:c-accent"
+            >
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              Kembali ke beranda
+            </Link>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </>
+  );
+};
+
+export default DaftarBerita;
