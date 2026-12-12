@@ -291,7 +291,6 @@ const ManajemenEksporDanBackup = () => {
                 </div>
               </div>
             </div>
-          </div>
 
             {/* Delete Backup Section */}
             <div className="lg:col-span-1 bg-white rounded-lg shadow-md p-6">
@@ -307,7 +306,7 @@ const ManajemenEksporDanBackup = () => {
                 <Trash2 className="w-5 h-5" /> Hapus Semua Backup
               </button>
 
-{showDeleteBackup && (
+              {showDeleteBackup && (
                 <PopupKonfirmasi
                   isOpen={showDeleteBackup}
                   title="Konfirmasi Hapus Backup"
@@ -320,15 +319,14 @@ const ManajemenEksporDanBackup = () => {
                 />
               )}
             </div>
+          </div>
         </div>
       </div>
 
       {showBackupSuccess && (
-        <>
-          <PopupBerhasil
-            onClose={() => setShowBackupSuccess(false)}
-          />
-        </>
+        <PopupBerhasil
+          onClose={() => setShowBackupSuccess(false)}
+        />
       )}
     </div>
   );
