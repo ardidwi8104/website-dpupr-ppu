@@ -307,7 +307,7 @@ const ManajemenEksporDanBackup = () => {
                 <Trash2 className="w-5 h-5" /> Hapus Semua Backup
               </button>
 
-              {showDeleteBackup && (
+{showDeleteBackup && (
                 <PopupKonfirmasi
                   isOpen={showDeleteBackup}
                   title="Konfirmasi Hapus Backup"
@@ -320,17 +320,16 @@ const ManajemenEksporDanBackup = () => {
                 />
               )}
             </div>
-          </div>
         </div>
       </div>
 
-
-
-      <>
-        <PopupBerhasil
-          onClose={() => setShowBackupSuccess(false)}
-        />
-      </>
+      {showBackupSuccess && (
+        <>
+          <PopupBerhasil
+            onClose={() => setShowBackupSuccess(false)}
+          />
+        </>
+      )}
     </div>
   );
 };

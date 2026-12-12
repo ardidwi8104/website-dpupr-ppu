@@ -99,6 +99,10 @@ const ManajemenArsip = () => {
     });
   };
 
+  const articlesForSelectedMonth = selectedMonth
+    ? (monthsList.find(m => m.monthKey === selectedMonth)?.articles || getArticlesForMonth(selectedMonth))
+    : [];
+
   return (
     <div className="flex min-h-screen bg-gray-100">
       <Sidebar isMobileOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
@@ -161,14 +165,7 @@ const ManajemenArsip = () => {
               </div>
 
               <div>
-                {(monthsList.find(m => m.monthKey === selectedMonth) || {}).articles || newsData.filter(item => {
-                  const dateObj = parseNewsDate(item.date);
-                  return `${dateObj.monthNumber}-${dateObj.year}` === selectedMonth;
-                }).sort((a, b) => {
-                  const dateA = new Date(parseNewsDate(a.date).year, parseNewsDate(a.date).monthNumber - 1, parseNewsDate(a.date).day);
-                  const dateB = new Date(parseNewsDate(b.date).year, parseNewsDate(b.date).monthNumber - 1, parseNewsDate(b.date).day);
-                  return dateB - dateA;
-                }).map((article) => (
+                {articlesForSelectedMonth.map((article) => (
                   <div key={article.id} className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden">
                     <div className="flex flex-col sm:flex-row">
                       <div className="w-full sm:w-40 h-40 flex-shrink-0">
@@ -192,11 +189,11 @@ const ManajemenArsip = () => {
                         <span className="inline-block px-2 sm:px-3 py-1 bg-[#E8C84E] text-[#2C3A66] text-xs font-semibold rounded-full">
                           {article.location}
                         </span>
-                      </div>
-                    </div>
                   </div>
-                ))
+                </div>
               </div>
+            ))}
+          </div>
             </div>
           )}
         </div>
