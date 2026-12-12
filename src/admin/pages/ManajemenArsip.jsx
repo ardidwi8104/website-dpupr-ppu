@@ -189,11 +189,11 @@ const ManajemenArsip = () => {
                         <span className="inline-block px-2 sm:px-3 py-1 bg-[#E8C84E] text-[#2C3A66] text-xs font-semibold rounded-full">
                           {article.location}
                         </span>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
             </div>
           )}
         </div>
