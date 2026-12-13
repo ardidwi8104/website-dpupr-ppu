@@ -87,41 +87,73 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
           <h1 className="text-3xl font-bold text-[#111827] mb-4">
             {news.title}
           </h1>
-          <div className="max-w-none text-[#374151] leading-relaxed space-y-6">
-            {textBlocks.length > 0 ? (
-              textBlocks.map((block, index) => {
-                const html = block.content;
-                const isFirst = index === 0;
-                const location = isFirst ? extractLocation(html) : null;
-
-                return (
-                  <div key={index} className="mb-4">
-                    {location && hasLocationPrefix(html) ? (
-                      <>
-                        <strong className="font-bold">{location}.</strong>{' '}
-                        <span dangerouslySetInnerHTML={{ __html: html }} />
-                      </>
+          <div className="rich-text-editor max-w-none text-[#374151] leading-relaxed space-y-6">
+            {news.contentBlocks && news.contentBlocks.length > 0 ? (
+              <div className="space-y-6">
+                {news.contentBlocks.map((block, index) => (
+                  <div key={block.id || index}>
+                    {block.type === 'text' ? (
+                      <div dangerouslySetInnerHTML={{ __html: block.content }} />
                     ) : (
-                      <><span dangerouslySetInnerHTML={{ __html: html }} /></>
+                      block.content &&
+                      block.content.trim() !== '' && (
+                        <figure className="my-6">
+                          <div className="bg-[#F8FAFC] rounded-xl overflow-hidden">
+                            <img
+                              src={block.content}
+                              alt={block.caption || `${news.title} - gambar ${index + 1}`}
+                              className="w-full h-auto object-contain max-h-[600px]"
+                            />
+                          </div>
+                          {block.caption && (
+                            <figcaption className="meta mt-2 text-center">
+                              {block.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      )
                     )}
-                  </div>
-                );
-              })
-            ) : (
-              <p className="text-[#6B7280] italic">Tidak ada konten teks.</p>
-            )}
-            {imageBlocks.length > 0 && (
-              <div className="mt-6 space-y-4 border-t border-[#E2E8F0] pt-6">
-                {imageBlocks.map((image, index) => (
-                  <div key={index} className="bg-[#F8FAFC] rounded-xl overflow-hidden">
-                    <img
-                      src={image}
-                      alt={`${news.title} - gambar ${index + 1}`}
-                      className="w-full h-auto object-contain max-h-[600px]"
-                    />
                   </div>
                 ))}
               </div>
+            ) : (
+              <>
+                {textBlocks.length > 0 ? (
+                  textBlocks.map((block, index) => {
+                    const html = block.content;
+                    const isFirst = index === 0;
+                    const location = isFirst ? extractLocation(html) : null;
+
+                    return (
+                      <div key={index} className="mb-4">
+                        {location && hasLocationPrefix(html) ? (
+                          <>
+                            <strong className="font-bold">{location}.</strong>{' '}
+                            <span dangerouslySetInnerHTML={{ __html: html }} />
+                          </>
+                        ) : (
+                          <span dangerouslySetInnerHTML={{ __html: html }} />
+                        )}
+                      </div>
+                    );
+                  })
+                ) : (
+                  <p className="text-[#6B7280] italic">Tidak ada konten teks.</p>
+                )}
+                {imageBlocks.length > 0 && (
+                  <div className="mt-6 space-y-4 border-t border-[#E2E8F0] pt-6">
+                    {imageBlocks.map((image, index) => (
+                      <div key={index} className="bg-[#F8FAFC] rounded-xl overflow-hidden">
+                        <img
+                          src={image}
+                          alt={`${news.title} - gambar ${index + 1}`}
+                          className="w-full h-auto object-contain max-h-[600px]"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
