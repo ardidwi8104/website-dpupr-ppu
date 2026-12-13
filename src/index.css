@@ -26,6 +26,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
     -webkit-text-size-adjust: 100%;
     background-color: #ffffff;
   }
@@ -133,8 +135,8 @@
   /* Metadata: dates, codes, counts, addresses */
   .meta {
     font-family: inherit;
-    font-size: 0.875rem;
-    line-height: 1.35rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
     font-variant-numeric: tabular-nums;
     color: var(--text-muted);
   }

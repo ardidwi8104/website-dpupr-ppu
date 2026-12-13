@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Newspaper, ClipboardList, Search as SearchIcon, BookOpen, MapPin, Users, FileText } from 'lucide-react';
 import Header from '@/components/Header';
@@ -94,13 +94,13 @@ const Home = () => {
         <section className="relative overflow-hidden bg-[#1e2b4d]">
           <div className="relative z-10 w-full">
             <video
-              className="w-full h-[60vh] sm:h-[70vh] object-cover"
+              className="w-full h-[60vh] sm:h-[70vh] object-cover pointer-events-none select-none"
               autoPlay
               muted
               loop
               playsInline
               preload="metadata"
-              controlsList="nodownload"
+              controlsList="nodownload noplaybackrate"
               disablePictureInPicture
               onContextMenu={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}

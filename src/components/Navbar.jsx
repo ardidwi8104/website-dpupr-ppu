@@ -202,7 +202,7 @@ const Navbar = () => {
       </div>
 
       {isOpen && (
-        <div className="page-surface hair-t lg:hidden">
+        <div className="page-surface hair-t absolute left-0 right-0 top-full z-50 max-h-[80vh] overflow-y-auto shadow-lg lg:hidden">
           <div className="w-full px-4 py-2 sm:px-6">
             <Link
               href="/"
