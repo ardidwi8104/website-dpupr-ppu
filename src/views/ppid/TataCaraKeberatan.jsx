@@ -31,43 +31,43 @@ const TataCaraKeberatan = () => {
   return (
     <div className="space-y-10">
       <section>
-        <h2 className="text-lg font-semibold text-ink">Alasan pengajuan keberatan</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        <h2 className="text-lg font-semibold text-[#2D3E6E]">Alasan pengajuan keberatan</h2>
+        <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
           Pemohon informasi publik dapat mengajukan keberatan apabila menemui keadaan berikut.
         </p>
 
-        <ol className="mt-5 divide-y divide-line border-y border-line">
+        <ol className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
           {reasons.map((reason, index) => (
             <li key={reason} className="flex items-start gap-4 py-4">
-              <span className="w-7 flex-shrink-0 pt-0.5 text-sm font-semibold tabular-nums c-accent">
+              <span className="w-7 flex-shrink-0 pt-0.5 text-sm font-semibold tabular-nums text-[#fbc02d]">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <p className="text-sm leading-relaxed text-ink-soft">{reason}</p>
+              <p className="text-sm leading-relaxed text-[#4b5563]">{reason}</p>
             </li>
           ))}
         </ol>
       </section>
 
       <section>
-        <h2 className="text-lg font-semibold text-ink">Proses pengajuan keberatan</h2>
+        <h2 className="text-lg font-semibold text-[#2D3E6E]">Proses pengajuan keberatan</h2>
         <ol className="mt-5 space-y-6">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-4">
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-line bg-paper text-sm font-semibold tabular-nums text-ink">
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#f8fafc] text-sm font-semibold tabular-nums text-[#2d3e6e]">
                 {index + 1}
               </span>
               <div>
-                <h3 className="text-base font-semibold text-ink">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{step.body}</p>
+                <h3 className="text-base font-semibold text-[#2d3e6e]">{step.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#4b5563]">{step.body}</p>
               </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <aside className="border-l-2 border-gold bg-paper px-5 py-4">
-        <h2 className="text-sm font-semibold text-ink">Informasi penting</h2>
-        <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink-soft">
+      <aside className="border-l-2 border-[#fbc02d] bg-[#f8fafc] px-5 py-4">
+        <h2 className="text-sm font-semibold text-[#2d3e6e]">Informasi penting</h2>
+        <ul className="mt-2 space-y-2 text-sm leading-relaxed text-[#4b5563]">
           <li>
             Keberatan dapat diajukan jika pemohon merasa tidak puas dengan jawaban atau layanan yang
             diberikan oleh PPID.

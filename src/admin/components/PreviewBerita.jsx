@@ -46,15 +46,15 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white border-b border-gray-200 p-6">
+        <div className="sticky top-0 bg-white border-b border-[#E2E8F0] p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-[#2C3A66]">Preview Berita</h2>
+            <h2 className="text-2xl font-bold text-[#2D3E6E]">Preview Berita</h2>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors"
               aria-label="Tutup"
             >
-              <span className="w-5 h-5 text-gray-600">×</span>
+              <span className="w-5 h-5 text-[#4B5563]">×</span>
             </button>
           </div>
         </div>
@@ -68,7 +68,7 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
               />
             </div>
           )}
-          <div className="flex items-center gap-2 text-gray-600 mb-4">
+          <div className="flex items-center gap-2 text-[#4B5563] mb-4">
             <Calendar className="w-4 h-4" />
             <span className="text-sm">{news.date}</span>
             {news.location && (
@@ -79,10 +79,10 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
               </>
             )}
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl font-bold text-[#111827] mb-4">
             {news.title}
           </h1>
-          <div className="max-w-none text-gray-700 leading-relaxed space-y-6">
+          <div className="max-w-none text-[#374151] leading-relaxed space-y-6">
             {textBlocks.length > 0 ? (
               textBlocks.map((block, index) => {
                 const html = block.content;
@@ -103,12 +103,12 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
                 );
               })
             ) : (
-              <p className="text-gray-500 italic">Tidak ada konten teks.</p>
+              <p className="text-[#6B7280] italic">Tidak ada konten teks.</p>
             )}
             {imageBlocks.length > 0 && (
-              <div className="mt-6 space-y-4 border-t border-gray-200 pt-6">
+              <div className="mt-6 space-y-4 border-t border-[#E2E8F0] pt-6">
                 {imageBlocks.map((image, index) => (
-                  <div key={index} className="bg-gray-50 rounded-xl overflow-hidden">
+                  <div key={index} className="bg-[#F8FAFC] rounded-xl overflow-hidden">
                     <img
                       src={image}
                       alt={`${news.title} - gambar ${index + 1}`}
@@ -120,10 +120,10 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
             )}
           </div>
         </div>
-        <div className="sticky bottom-0 bg-gray-50 border-t border-gray-200 p-6">
+        <div className="sticky bottom-0 bg-[#F8FAFC] border-t border-[#E2E8F0] p-6">
           <button
             onClick={onClose}
-            className="w-full bg-[#2C3A66] hover:bg-[#1B2345] text-white font-semibold py-3 rounded-xl transition-colors"
+            className="w-full bg-[#2D3E6E] hover:bg-[#1E2B4D] text-white font-semibold py-3 rounded-xl transition-colors"
           >
             Tutup Preview
           </button>

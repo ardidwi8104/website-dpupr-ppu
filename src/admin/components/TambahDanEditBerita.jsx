@@ -254,16 +254,16 @@ const TambahDanEditBerita = ({
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 overflow-y-auto">
       <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] overflow-hidden flex flex-col my-4">
-        <div className="sticky top-0 bg-white border-b border-gray-200 p-4 sm:p-6 flex items-center justify-between z-10">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#2C3A66]">
+        <div className="sticky top-0 bg-white border-b border-[#E2E8F0] p-4 sm:p-6 flex items-center justify-between z-10">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#2D3E6E]">
             {editingId ? 'Edit Berita' : 'Buat Berita Baru'}
           </h2>
           <button
             onClick={onCancel}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors"
             aria-label="Tutup"
           >
-            <X className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6 text-[#4B5563]" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
@@ -281,11 +281,11 @@ const TambahDanEditBerita = ({
             </div>
           )}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-[#374151] mb-2">
               Thumbnail Berita <span className="text-red-500">*</span>
             </label>
-            <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-[#E8C84E] transition-colors ${
-              errors.thumbnail ? 'border-red-400 bg-red-50' : 'border-gray-300'
+            <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-[#FBC02D] transition-colors ${
+              errors.thumbnail ? 'border-red-400 bg-red-50' : 'border-[#CBD5E1]'
             }`}>
               {newNews.thumbnailPreview ? (
                 <div className="relative">
@@ -304,9 +304,9 @@ const TambahDanEditBerita = ({
                 </div>
               ) : (
                 <div>
-                  <Upload className="w-12 h-12 mx-auto text-gray-400 mb-3" />
-                  <p className="text-gray-600 mb-2">Klik untuk upload thumbnail</p>
-                  <p className="text-sm text-gray-400">PNG, JPG hingga 10MB</p>
+                  <Upload className="w-12 h-12 mx-auto text-[#9CA3AF] mb-3" />
+                  <p className="text-[#4B5563] mb-2">Klik untuk upload thumbnail</p>
+                  <p className="text-sm text-[#9CA3AF]">PNG, JPG hingga 10MB</p>
                 </div>
               )}
               <input
@@ -318,7 +318,7 @@ const TambahDanEditBerita = ({
               />
               <label
                 htmlFor="thumbnail-upload"
-                className="inline-block mt-3 px-6 py-2 bg-[#2C3A66] text-white rounded-lg cursor-pointer hover:bg-[#1B2345] transition-colors"
+                className="inline-block mt-3 px-6 py-2 bg-[#2D3E6E] text-white rounded-lg cursor-pointer hover:bg-[#1E2B4D] transition-colors"
               >
                 Pilih File
               </label>
@@ -329,27 +329,27 @@ const TambahDanEditBerita = ({
                 {errors.thumbnail}
               </p>
             )}
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-[#6B7280] mt-2">
               Thumbnail akan ditampilkan sebagai gambar pertama di berita
             </p>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-[#374151] mb-2">
               Tanggal Berita
             </label>
             <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#9CA3AF]" />
               <input
                 type="date"
                 onChange={onDateChange}
                 defaultValue={new Date().toISOString().split('T')[0]}
-                className="w-full pl-10 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#2C3A66] focus:outline-none"
+                className="w-full pl-10 pr-4 py-3 border-2 border-[#CBD5E1] rounded-lg focus:border-[#2D3E6E] focus:outline-none"
               />
             </div>
-            <p className="text-sm text-gray-500 mt-1">Format: {newNews.date}</p>
+            <p className="text-sm text-[#6B7280] mt-1">Format: {newNews.date}</p>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-[#374151] mb-2">
               Judul Berita <span className="text-red-500">*</span>
             </label>
             <input
@@ -360,7 +360,7 @@ const TambahDanEditBerita = ({
               className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none ${
                 errors.title 
                   ? 'border-red-400 bg-red-50 focus:border-red-500' 
-                  : 'border-gray-300 focus:border-[#2C3A66]'
+                  : 'border-[#CBD5E1] focus:border-[#2D3E6E]'
               }`}
             />
             {errors.title && (
@@ -371,18 +371,18 @@ const TambahDanEditBerita = ({
             )}
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-[#374151] mb-2">
               Lokasi/Kecamatan <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#9CA3AF]" />
               <select
                 value={newNews.location}
                 onChange={(e) => setNewNews({ ...newNews, location: e.target.value })}
                 className={`w-full pl-10 pr-4 py-3 border-2 rounded-lg focus:outline-none appearance-none bg-white cursor-pointer ${
                   errors.location
                     ? 'border-red-400 bg-red-50 focus:border-red-500'
-                    : 'border-gray-300 focus:border-[#2C3A66]'
+                    : 'border-[#CBD5E1] focus:border-[#2D3E6E]'
                 }`}
               >
                 <option value="">-- Pilih kecamatan --</option>
@@ -393,7 +393,7 @@ const TambahDanEditBerita = ({
                 ))}
               </select>
               <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </div>
@@ -408,10 +408,10 @@ const TambahDanEditBerita = ({
           <div>
             <div className="flex items-center justify-between mb-3">
               <div>
-                <label className="block text-sm font-semibold text-gray-700">
+                <label className="block text-sm font-semibold text-[#374151]">
                   Konten Berita <span className="text-red-500">*</span>
                 </label>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-[#6B7280] mt-1">
                   Susun konten dengan teks dan gambar. Ringkasan otomatis diambil dari teks pertama.
                 </p>
               </div>
@@ -419,7 +419,7 @@ const TambahDanEditBerita = ({
                 <button
                   type="button"
                   onClick={() => onAddContentBlock('text')}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-[#2C3A66] text-white rounded-lg hover:bg-[#1B2345] transition-colors text-sm"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-[#2D3E6E] text-white rounded-lg hover:bg-[#1E2B4D] transition-colors text-sm"
                 >
                   <Type className="w-4 h-4" />
                   Teks
@@ -427,7 +427,7 @@ const TambahDanEditBerita = ({
                 <button
                   type="button"
                   onClick={() => onAddContentBlock('image')}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-[#E8C84E] text-[#2C3A66] rounded-lg hover:bg-[#C9A52E] transition-colors text-sm"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-[#FBC02D] text-[#2D3E6E] rounded-lg hover:bg-[#E5A910] transition-colors text-sm"
                 >
                   <ImageIcon className="w-4 h-4" />
                   Gambar
@@ -447,18 +447,18 @@ const TambahDanEditBerita = ({
 
             <div className="space-y-4">
               {newNews.contentBlocks.map((block, index) => (
-                <div key={index} className="border-2 border-gray-200 rounded-xl p-4 bg-gray-50">
+                <div key={index} className="border-2 border-[#E2E8F0] rounded-xl p-4 bg-[#F8FAFC]">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                       {block.type === 'text' ? (
                         <>
-                          <FileText className="w-5 h-5 text-[#2C3A66]" />
-                          <span className="font-semibold text-gray-700 text-sm sm:text-base">Blok Teks #{index + 1}</span>
+                          <FileText className="w-5 h-5 text-[#2D3E6E]" />
+                          <span className="font-semibold text-[#374151] text-sm sm:text-base">Blok Teks #{index + 1}</span>
                         </>
                       ) : (
                         <>
-                          <ImageIcon className="w-5 h-5 text-[#E8C84E]" />
-                          <span className="font-semibold text-gray-700 text-sm sm:text-base">Blok Gambar #{index + 1}</span>
+                          <ImageIcon className="w-5 h-5 text-[#FBC02D]" />
+                          <span className="font-semibold text-[#374151] text-sm sm:text-base">Blok Gambar #{index + 1}</span>
                         </>
                       )}
                     </div>
@@ -469,8 +469,8 @@ const TambahDanEditBerita = ({
                         disabled={index === 0}
                         className={`p-1.5 rounded transition-colors ${
                           index === 0 
-                            ? 'text-gray-300 cursor-not-allowed' 
-                            : 'text-gray-600 hover:bg-gray-200 hover:text-gray-800'
+                            ? 'text-[#D1D5DB] cursor-not-allowed' 
+                            : 'text-[#4B5563] hover:bg-[#E2E8F0] hover:text-[#111827]'
                         }`}
                         title="Pindah ke atas"
                       >
@@ -482,8 +482,8 @@ const TambahDanEditBerita = ({
                         disabled={index === newNews.contentBlocks.length - 1}
                         className={`p-1.5 rounded transition-colors ${
                           index === newNews.contentBlocks.length - 1 
-                            ? 'text-gray-300 cursor-not-allowed' 
-                            : 'text-gray-600 hover:bg-gray-200 hover:text-gray-800'
+                            ? 'text-[#D1D5DB] cursor-not-allowed' 
+                            : 'text-[#4B5563] hover:bg-[#E2E8F0] hover:text-[#111827]'
                         }`}
                         title="Pindah ke bawah"
                       >
@@ -502,12 +502,12 @@ const TambahDanEditBerita = ({
 
                   {block.type === 'text' ? (
                     <div>
-                      <div className="flex flex-wrap gap-1 mb-3 p-2 bg-white border-2 border-gray-200 rounded-lg">
+                      <div className="flex flex-wrap gap-1 mb-3 p-2 bg-white border-2 border-[#E2E8F0] rounded-lg">
                         <button
                           type="button"
                           onClick={() => applyFormat(index, 'bold')}
                           className={`p-2 rounded transition-colors ${
-                            activeFormats[index]?.bold ? 'bg-blue-100 text-blue-700' : 'hover:bg-gray-100 text-gray-700'
+                            activeFormats[index]?.bold ? 'bg-[#FBC02D]/20 text-[#2D3E6E]' : 'hover:bg-[#F1F5F9] text-[#374151]'
                           }`}
                           title="Tebal (Ctrl+B)"
                         >
@@ -517,7 +517,7 @@ const TambahDanEditBerita = ({
                           type="button"
                           onClick={() => applyFormat(index, 'italic')}
                           className={`p-2 rounded transition-colors ${
-                            activeFormats[index]?.italic ? 'bg-blue-100 text-blue-700' : 'hover:bg-gray-100 text-gray-700'
+                            activeFormats[index]?.italic ? 'bg-[#FBC02D]/20 text-[#2D3E6E]' : 'hover:bg-[#F1F5F9] text-[#374151]'
                           }`}
                           title="Miring (Ctrl+I)"
                         >
@@ -527,60 +527,60 @@ const TambahDanEditBerita = ({
                           type="button"
                           onClick={() => applyFormat(index, 'underline')}
                           className={`p-2 rounded transition-colors ${
-                            activeFormats[index]?.underline ? 'bg-blue-100 text-blue-700' : 'hover:bg-gray-100 text-gray-700'
+                            activeFormats[index]?.underline ? 'bg-[#FBC02D]/20 text-[#2D3E6E]' : 'hover:bg-[#F1F5F9] text-[#374151]'
                           }`}
                           title="Garis Bawah (Ctrl+U)"
                         >
                           <Underline className="w-4 h-4" />
                         </button>
 
-                        <div className="w-px bg-gray-300 mx-1"></div>
+                        <div className="w-px bg-[#CBD5E1] mx-1"></div>
                         <button
                           type="button"
                           onClick={() => insertHeading(index, 'h2')}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Judul Besar (H2)"
                         >
-                          <Heading2 className="w-4 h-4 text-gray-700" />
+                          <Heading2 className="w-4 h-4 text-[#374151]" />
                         </button>
                         <button
                           type="button"
                           onClick={() => insertHeading(index, 'h3')}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Subjudul (H3)"
                         >
-                          <Heading3 className="w-4 h-4 text-gray-700" />
+                          <Heading3 className="w-4 h-4 text-[#374151]" />
                         </button>
                         <button
                           type="button"
                           onClick={() => insertHeading(index, 'p')}
-                          className="px-2 py-1 hover:bg-gray-100 rounded transition-colors text-xs font-semibold text-gray-700"
+                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-xs font-semibold text-[#374151]"
                           title="Paragraf Normal"
                         >
                           P
                         </button>
                         
-                        <div className="w-px bg-gray-300 mx-1"></div>
+                        <div className="w-px bg-[#CBD5E1] mx-1"></div>
                         <button
                           type="button"
                           onClick={() => insertList(index, 'ul')}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Poin Bulat (Bullet)"
                         >
-                          <List className="w-4 h-4 text-gray-700" />
+                          <List className="w-4 h-4 text-[#374151]" />
                         </button>
                         <button
                           type="button"
                           onClick={() => insertList(index, 'ol')}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Poin Angka (1, 2, 3)"
                         >
-                          <ListOrdered className="w-4 h-4 text-gray-700" />
+                          <ListOrdered className="w-4 h-4 text-[#374151]" />
                         </button>
                         <button
                           type="button"
                           onClick={() => insertList(index, 'ol-alpha')}
-                          className="px-2 py-1 hover:bg-gray-100 rounded transition-colors text-xs font-bold text-gray-700"
+                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-xs font-bold text-[#374151]"
                           title="Poin Huruf Kecil (a, b, c)"
                         >
                           abc
@@ -588,74 +588,74 @@ const TambahDanEditBerita = ({
                         <button
                           type="button"
                           onClick={() => insertList(index, 'ol-alpha-upper')}
-                          className="px-2 py-1 hover:bg-gray-100 rounded transition-colors text-xs font-bold text-gray-700"
+                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-xs font-bold text-[#374151]"
                           title="Poin Huruf Besar (A, B, C)"
                         >
                           ABC
                         </button>
 
-                        <div className="w-px bg-gray-300 mx-1"></div>
+                        <div className="w-px bg-[#CBD5E1] mx-1"></div>
                         <button
                           type="button"
                           onClick={() => applyFormat(index, 'justifyLeft')}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Rata Kiri"
                         >
-                          <AlignLeft className="w-4 h-4 text-gray-700" />
+                          <AlignLeft className="w-4 h-4 text-[#374151]" />
                         </button>
                         <button
                           type="button"
                           onClick={() => applyFormat(index, 'justifyCenter')}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Rata Tengah"
                         >
-                          <AlignCenter className="w-4 h-4 text-gray-700" />
+                          <AlignCenter className="w-4 h-4 text-[#374151]" />
                         </button>
                         <button
                           type="button"
                           onClick={() => applyFormat(index, 'justifyRight')}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Rata Kanan"
                         >
-                          <AlignRight className="w-4 h-4 text-gray-700" />
+                          <AlignRight className="w-4 h-4 text-[#374151]" />
                         </button>
                         <button
                           type="button"
                           onClick={() => applyFormat(index, 'justifyFull')}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Rata Kanan Kiri (Justify)"
                         >
-                          <AlignJustify className="w-4 h-4 text-gray-700" />
+                          <AlignJustify className="w-4 h-4 text-[#374151]" />
                         </button>
                         
-                        <div className="w-px bg-gray-300 mx-1"></div>
+                        <div className="w-px bg-[#CBD5E1] mx-1"></div>
                         <button
                           type="button"
                           onClick={() => insertLink(index)}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Tambah Link"
                         >
-                          <LinkIcon className="w-4 h-4 text-gray-700" />
+                          <LinkIcon className="w-4 h-4 text-[#374151]" />
                         </button>
                         
-                        <div className="w-px bg-gray-300 mx-1"></div>
+                        <div className="w-px bg-[#CBD5E1] mx-1"></div>
                         <div className="relative">
                           <button
                             type="button"
                             onClick={() => setShowColorPicker(prev => ({ ...prev, [index]: !prev[index] }))}
-                            className="p-2 hover:bg-gray-100 rounded transition-colors"
+                            className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                             title="Warna Teks"
                           >
-                            <Palette className="w-4 h-4 text-gray-700" />
+                            <Palette className="w-4 h-4 text-[#374151]" />
                           </button>
                           
                           {showColorPicker[index] && (
-                            <div className="absolute top-full left-0 mt-2 p-3 bg-white border-2 border-gray-200 rounded-lg shadow-lg z-50">
-                              <p className="text-xs font-semibold text-gray-700 mb-2">Pilih Warna Teks:</p>
+                            <div className="absolute top-full left-0 mt-2 p-3 bg-white border-2 border-[#E2E8F0] rounded-lg shadow-lg z-50">
+                              <p className="text-xs font-semibold text-[#374151] mb-2">Pilih Warna Teks:</p>
                               <div className="grid grid-cols-6 gap-2 mb-3">
                                 {[
                                   { color: '#000000', label: 'Hitam' },
-                                  { color: '#2C3A66', label: 'Biru' },
+                                  { color: '#2D3E6E', label: 'Biru' },
                                   { color: '#DC2626', label: 'Merah' },
                                   { color: '#D97706', label: 'Orange' },
                                   { color: '#7C3AED', label: 'Ungu' },
@@ -669,13 +669,13 @@ const TambahDanEditBerita = ({
                                     key={color}
                                     type="button"
                                     onClick={() => applyTextColor(index, color)}
-                                    className="w-8 h-8 rounded border-2 border-gray-300 hover:border-gray-500 transition-colors"
+                                    className="w-8 h-8 rounded border-2 border-[#CBD5E1] hover:border-[#64748B] transition-colors"
                                     style={{ backgroundColor: color }}
                                     title={label}
                                   />
                                 ))}
                               </div>
-                              <p className="text-xs font-semibold text-gray-700 mb-2">Highlight Background:</p>
+                              <p className="text-xs font-semibold text-[#374151] mb-2">Highlight Background:</p>
                               <div className="grid grid-cols-6 gap-2">
                                 {[
                                   { color: '#FEF3C7', label: 'Kuning' },
@@ -688,7 +688,7 @@ const TambahDanEditBerita = ({
                                     key={color}
                                     type="button"
                                     onClick={() => applyBackgroundColor(index, color)}
-                                    className="w-8 h-8 rounded border-2 border-gray-300 hover:border-gray-500 transition-colors"
+                                    className="w-8 h-8 rounded border-2 border-[#CBD5E1] hover:border-[#64748B] transition-colors"
                                     style={{ backgroundColor: color }}
                                     title={label}
                                   />
@@ -697,7 +697,7 @@ const TambahDanEditBerita = ({
                               <button
                                 type="button"
                                 onClick={() => setShowColorPicker(prev => ({ ...prev, [index]: false }))}
-                                className="w-full mt-3 px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded text-xs font-semibold"
+                                className="w-full mt-3 px-3 py-1 bg-[#E2E8F0] hover:bg-[#CBD5E1] rounded text-xs font-semibold"
                               >
                                 Tutup
                               </button>
@@ -708,7 +708,7 @@ const TambahDanEditBerita = ({
                         <button
                           type="button"
                           onClick={() => clearFormatting(index)}
-                          className="p-2 hover:bg-gray-100 rounded transition-colors"
+                          className="p-2 hover:bg-[#F1F5F9] rounded transition-colors"
                           title="Hapus Format"
                         >
                           <Eraser className="w-4 h-4 text-red-500" />
@@ -729,10 +729,10 @@ const TambahDanEditBerita = ({
                         onPaste={(e) => handleEditorPaste(index, e)}
                         onMouseUp={() => updateActiveFormats(index)}
                         onKeyUp={() => updateActiveFormats(index)}
-                        className="rich-text-editor w-full min-h-[200px] max-h-[400px] overflow-y-auto px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-[#2C3A66] focus:outline-none transition-colors bg-white"
+                        className="rich-text-editor w-full min-h-[200px] max-h-[400px] overflow-y-auto px-4 py-3 rounded-lg border-2 border-[#CBD5E1] focus:border-[#2D3E6E] focus:outline-none transition-colors bg-white"
                         suppressContentEditableWarning
                       />
-                      <p className="text-xs text-gray-500 mt-2">
+                      <p className="text-xs text-[#6B7280] mt-2">
                          Pilih teks dan gunakan toolbar untuk format langsung - hasilnya sama seperti di website publik
                       </p>
                     </div>
@@ -747,14 +747,14 @@ const TambahDanEditBerita = ({
                       />
                       <label
                         htmlFor={`content-image-${index}`}
-                        className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-[#2C3A66] hover:bg-gray-100 transition-colors"
+                        className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-[#CBD5E1] rounded-lg cursor-pointer hover:border-[#2D3E6E] hover:bg-[#F1F5F9] transition-colors"
                       >
                         {block.content ? (
                           <div className="relative w-full h-full">
                             <img
                               src={block.content}
                               alt={`Preview ${index + 1}`}
-                              className="w-full h-full object-contain rounded-lg bg-gray-50"
+                              className="w-full h-full object-contain rounded-lg bg-[#F8FAFC]"
                             />
                             <div className="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
                               <span className="text-white font-semibold text-sm">Klik untuk ganti gambar</span>
@@ -762,9 +762,9 @@ const TambahDanEditBerita = ({
                           </div>
                         ) : (
                           <div className="flex flex-col items-center py-6">
-                            <ImageIcon className="w-12 h-12 text-gray-400 mb-3" />
-                            <p className="text-sm text-gray-600 font-semibold">Klik untuk upload gambar</p>
-                            <p className="text-xs text-gray-500 mt-1">PNG, JPG, GIF hingga 10MB</p>
+                            <ImageIcon className="w-12 h-12 text-[#9CA3AF] mb-3" />
+                            <p className="text-sm text-[#4B5563] font-semibold">Klik untuk upload gambar</p>
+                            <p className="text-xs text-[#6B7280] mt-1">PNG, JPG, GIF hingga 10MB</p>
                           </div>
                         )}
                       </label>
@@ -774,7 +774,7 @@ const TambahDanEditBerita = ({
                           value={block.caption || ''}
                           onChange={(e) => onUpdateContentBlock(index, block.content, e.target.value)}
                           placeholder="Caption gambar (opsional)"
-                          className="w-full mt-3 px-4 py-2 rounded-lg border-2 border-gray-300 focus:border-[#2C3A66] focus:outline-none transition-colors text-sm"
+                          className="w-full mt-3 px-4 py-2 rounded-lg border-2 border-[#CBD5E1] focus:border-[#2D3E6E] focus:outline-none transition-colors text-sm"
                         />
                       )}
                     </div>
@@ -784,17 +784,17 @@ const TambahDanEditBerita = ({
             </div>
           </div>
         </div>
-        <div className="sticky bottom-0 bg-gray-50 border-t border-gray-200 p-4 sm:p-6">
+        <div className="sticky bottom-0 bg-[#F8FAFC] border-t border-[#E2E8F0] p-4 sm:p-6">
           <div className="flex gap-3">
             <button
               onClick={onCancel}
-              className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 rounded-xl transition-colors"
+              className="flex-1 bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#374151] font-semibold py-3 rounded-xl transition-colors"
             >
               Batal
             </button>
             <button
               onClick={handleSubmit}
-              className="flex-1 bg-[#2C3A66] hover:bg-[#1B2345] text-white font-semibold py-3 rounded-xl transition-colors"
+              className="flex-1 bg-[#2D3E6E] hover:bg-[#1E2B4D] text-white font-semibold py-3 rounded-xl transition-colors"
             >
               {editingId ? 'Update Berita' : 'Simpan Berita'}
             </button>

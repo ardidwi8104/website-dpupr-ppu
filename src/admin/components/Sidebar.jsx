@@ -61,14 +61,14 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
     <>
       {isMobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-ink-dark/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#1E2B4D]/50 lg:hidden"
           onClick={() => setIsMobileOpen(false)}
           aria-hidden="true"
         />
       )}
       <aside
         className={`
-          fixed left-0 top-0 z-50 flex h-screen w-64 flex-col bg-ink text-white
+          fixed left-0 top-0 z-50 flex h-screen w-64 flex-col bg-[#2D3E6E] text-white
           transition-transform duration-300
           lg:sticky lg:translate-x-0
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'}
@@ -77,7 +77,7 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
         <button
           type="button"
           onClick={() => setIsMobileOpen(false)}
-          className="absolute right-4 top-4 text-white/70 transition-colors hover:text-gold lg:hidden"
+          className="absolute right-4 top-4 text-white/70 transition-colors hover:text-[#FBC02D] lg:hidden"
           aria-label="Tutup menu"
         >
           <X className="h-5 w-5" strokeWidth={1.5} />
@@ -85,7 +85,7 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
 
         <div className="border-b border-white/10 p-6">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-paper p-1">
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-white p-1">
               <img
                 src="/logo/logo PU.png"
                 alt="Logo DPUPR"
@@ -113,7 +113,7 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                       isActive
-                        ? 'bg-gold font-semibold text-ink-dark'
+                        ? 'bg-[#FBC02D] font-semibold text-[#1E2B4D]'
                         : 'text-white/70 hover:bg-white/10 hover:text-white'
                     }`}
                   >

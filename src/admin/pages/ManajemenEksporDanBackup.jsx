@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import AdminHeader from '../components/AdminHeader';
 import PopupKonfirmasi from '../components/PopupKonfirmasi';
-// import PopupBerhasil from '../components/PopupBerhasil';
+import PopupBerhasil from '../components/PopupBerhasil';
 import { Download, Upload, Trash2, Copy, Save } from 'lucide-react';
 import {
   getBackupData,
@@ -22,7 +22,6 @@ const ManajemenEksporDanBackup = () => {
   const [successMessage, setSuccessMessage] = useState('');
   const [showBackupSuccess, setShowBackupSuccess] = useState(false);
   const [showDeleteBackup, setShowDeleteBackup] = useState(false);
-  const [selectedBackupType, setSelectedBackupType] = useState('all');
 
   useEffect(() => {
     if (!user) {
@@ -137,9 +136,6 @@ const ManajemenEksporDanBackup = () => {
         }
       }, 1000);
     } catch (error) {
-      setPesanBerhasil(error?.message || 'Gagal restore backup.');
-      setPopupType('info');
-      setShowBerhasil(true);
       alert('Gagal restore backup: ' + error.message);
     }
   };
@@ -171,7 +167,7 @@ const ManajemenEksporDanBackup = () => {
   const selectedCount = isAnySelectedBackup() ? Object.keys(backupData.data).length : 0;
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex min-h-screen bg-[#F8FAFC]">
       <Sidebar isMobileOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
 
       <div className="flex-1 min-w-0">
@@ -186,14 +182,14 @@ const ManajemenEksporDanBackup = () => {
             {/* Export Section */}
             <div className="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
               <div className="mb-6">
-                <h3 className="text-lg font-bold text-gray-800 mb-4">Ekspor Data</h3>
+                <h3 className="text-lg font-bold text-[#111827] mb-4">Ekspor Data</h3>
 
-                <div className="flex items-center gap-3 mb-4 p-3 bg-green-50 rounded-lg border border-green-200">
-                  <Download className="w-5 h-5 text-green-600" />
-                  <span className="font-medium text-gray-700">Download backup lengkap dari server</span>
+                <div className="flex items-center gap-3 mb-4 p-3 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0]">
+                  <Download className="w-5 h-5 text-[#1E2B4D]" />
+                  <span className="font-medium text-[#374151]">Download backup lengkap dari server</span>
                 </div>
 
-                <p className="text-sm text-gray-600 mb-4">
+                <p className="text-sm text-[#4B5563] mb-4">
                   Mengunduh backup berisi data berita, halaman konten, buku tamu, dan data pengaduan.
                 </p>
 
@@ -201,14 +197,14 @@ const ManajemenEksporDanBackup = () => {
                   <button
                     onClick={handleExport}
                     disabled={!isAnySelectedBackup()}
-                    className="flex items-center justify-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:bg-gray-400 transition-colors"
+                    className="flex items-center justify-center gap-2 px-4 py-2 bg-[#FBC02D] text-[#2D3E6E] rounded-lg hover:bg-[#E5A910] disabled:bg-[#9CA3AF] transition-colors"
                   >
                     <Download className="w-5 h-5" /> Download Backup
                   </button>
                   <button
                     onClick={handleCopyToClipboard}
                     disabled={!isAnySelectedBackup()}
-                    className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 transition-colors"
+                    className="flex items-center justify-center gap-2 px-4 py-2 bg-[#2D3E6E] text-white rounded-lg hover:bg-[#1E2B4D] disabled:bg-[#9CA3AF] transition-colors"
                   >
                     <Copy className="w-5 h-5" /> Salin ke Clipboard
                   </button>
@@ -218,14 +214,14 @@ const ManajemenEksporDanBackup = () => {
 
             {/* Restore Section */}
             <div className="bg-white rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-bold text-gray-800 mb-4">Restore Backup</h3>
+              <h3 className="text-lg font-bold text-[#111827] mb-4">Restore Backup</h3>
 
               {backupData && (
-                <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mb-4">
-                  <p className="text-sm text-gray-700 mb-2">
+                <div className="bg-[#F8FAFC] p-3 rounded-lg border border-[#E2E8F0] mb-4">
+                  <p className="text-sm text-[#374151] mb-2">
                     <strong>File dipilih:</strong> {Object.keys(backupData.data).length} item
                   </p>
-                  <p className="text-xs text-gray-600 mb-3">
+                  <p className="text-xs text-[#4B5563] mb-3">
                     Tanggal backup: {new Date(backupData.timestamp).toLocaleString('id-ID')}
                   </p>
                 </div>
@@ -233,7 +229,7 @@ const ManajemenEksporDanBackup = () => {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-[#374151] mb-2">
                     Upload File Backup
                   </label>
                   <input
@@ -259,7 +255,7 @@ const ManajemenEksporDanBackup = () => {
                       };
                       reader.readAsText(file);
                     }}
-                    className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                    className="block w-full text-sm text-[#6B7280] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#F8FAFC] file:text-[#2D3E6E] hover:file:bg-[#F1F5F9]"
                   />
                 </div>
 
@@ -268,7 +264,7 @@ const ManajemenEksporDanBackup = () => {
                     <button
                       onClick={handleRestore}
                       disabled={!backupData}
-                      className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#2D3E6E] text-white rounded-lg hover:bg-[#1E2B4D] transition-colors text-sm"
                     >
                       <Upload className="w-4 h-4" /> Restore Data
                     </button>
@@ -276,12 +272,12 @@ const ManajemenEksporDanBackup = () => {
                 )}
 
                 {restoreProgress && (
-                  <div className="bg-green-50 p-3 rounded-lg border border-green-200">
-                    <p className="text-sm text-green-700">{restoreProgress}</p>
+                  <div className="bg-[#F8FAFC] p-3 rounded-lg border border-[#E2E8F0]">
+                    <p className="text-sm text-[#1E2B4D]">{restoreProgress}</p>
                   </div>
                 )}
 
-                <div className="bg-gray-50 p-3 rounded-lg border border-gray-200 text-xs text-gray-600">
+                <div className="bg-[#F8FAFC] p-3 rounded-lg border border-[#E2E8F0] text-xs text-[#4B5563]">
                   <p className="font-semibold mb-1">Tips</p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Download backup untuk menyimpan file ke perangkat lokal</li>
@@ -291,18 +287,17 @@ const ManajemenEksporDanBackup = () => {
                 </div>
               </div>
             </div>
-          </div>
 
             {/* Delete Backup Section */}
             <div className="lg:col-span-1 bg-white rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-bold text-gray-800 mb-4">Hapus Backup</h3>
-              <p className="text-sm text-gray-600 mb-4">
+              <h3 className="text-lg font-bold text-[#111827] mb-4">Hapus Backup</h3>
+              <p className="text-sm text-[#4B5563] mb-4">
                 Menghapus data backup dari server Supabase.
               </p>
               <button
                 onClick={handleClearAll}
                 disabled={!isAnySelectedBackup()}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:bg-gray-400 transition-colors text-sm"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:bg-[#9CA3AF] transition-colors text-sm"
               >
                 <Trash2 className="w-5 h-5" /> Hapus Semua Backup
               </button>
@@ -324,13 +319,12 @@ const ManajemenEksporDanBackup = () => {
         </div>
       </div>
 
-
-
-      <>
-        <PopupBerhasil
-          onClose={() => setShowBackupSuccess(false)}
-        />
-      </>
+      <PopupBerhasil
+        isOpen={showBackupSuccess}
+        message={successMessage}
+        type="success"
+        onClose={() => setShowBackupSuccess(false)}
+      />
     </div>
   );
 };

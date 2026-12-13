@@ -9,22 +9,22 @@ const LandasanHukum = () => {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="text-lg font-semibold text-ink">Landasan hukum</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        <h2 className="text-lg font-semibold text-[#2d3e6e]">Landasan hukum</h2>
+        <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">
           Pelaksanaan tugas dan layanan DPUPR PPU berpedoman pada peraturan perundang-undangan yang
           mengatur urusan pekerjaan umum, penataan ruang, pemerintahan daerah, dan pelayanan publik.
         </p>
       </section>
 
-      <ul className="divide-y divide-line border-y border-line">
+      <ul className="divide-y divide-slate-200 border-y border-slate-200">
         {laws.map((law) => (
-          <li key={law} className="py-3 text-sm leading-relaxed text-ink-soft">
+          <li key={law} className="py-3 text-sm leading-relaxed text-[#4b5563]">
             {law}
           </li>
         ))}
       </ul>
 
-      <p className="text-sm leading-relaxed text-ink-soft">
+      <p className="text-sm leading-relaxed text-[#4b5563]">
         Dengan berpedoman pada regulasi tersebut, DPUPR PPU berupaya memastikan setiap program dan
         layanan dilaksanakan secara tertib, tepat sasaran, serta dapat dipertanggungjawabkan kepada
         masyarakat.

@@ -47,7 +47,7 @@ const TrackingLayananPublik = () => {
       <Header />
       <Navbar />
 
-      <main className="page-surface">
+      <main className="bg-white">
         <PageHeader
           title="Tracking Layanan Publik"
           description="Data pengajuan layanan publik yang telah dikirim masyarakat, lengkap dengan status dan tindak lanjut dari admin."
@@ -59,10 +59,10 @@ const TrackingLayananPublik = () => {
             <div>
               <div className="mb-4">
                 <p className="meta">Data pengajuan</p>
-                <h1 className="mt-2 text-3xl font-semibold tracking-tight c-strong sm:text-4xl lg:text-5xl">
+                <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#2d3e6e] sm:text-4xl lg:text-5xl">
                   Tracking Layanan Publik
                 </h1>
-                <p className="mt-4 text-base leading-relaxed c-sub">
+                <p className="mt-4 text-base leading-relaxed text-[#4b5563]">
                   Data pengajuan layanan publik yang telah dikirim masyarakat, lengkap dengan status dan
                   tindak lanjut dari admin.
                 </p>
@@ -71,41 +71,41 @@ const TrackingLayananPublik = () => {
               <section className="py-12 sm:py-16">
                 <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
                   {isLoading ? (
-                    <div className="flex flex-col items-center border border-line bg-paper-deep px-6 py-16 text-center">
-                      <Loader2 className="h-8 w-8 animate-spin c-faint" strokeWidth={1.5} aria-hidden="true" />
-                      <h2 className="mt-4 text-lg font-semibold c-strong">Memuat data</h2>
-                      <p className="mt-1 max-w-md text-sm leading-relaxed c-faint">
+                    <div className="flex flex-col items-center border border-slate-200 bg-[#f8fafc] px-6 py-16 text-center">
+                      <Loader2 className="h-8 w-8 animate-spin text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
+                      <h2 className="mt-4 text-lg font-semibold text-[#2d3e6e]">Memuat data</h2>
+                      <p className="mt-1 max-w-md text-sm leading-relaxed text-[#6b7280]">
                         Sedang mengambil data pengajuan layanan publik.
                       </p>
                     </div>
                   ) : errorMessage ? (
-                    <div role="alert" className="flex gap-3 border border-line bg-paper-deep p-5">
-                      <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 c-accent" strokeWidth={1.5} aria-hidden="true" />
+                    <div role="alert" className="flex gap-3 border border-slate-200 bg-[#f8fafc] p-5">
+                      <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fbc02d]" strokeWidth={1.5} aria-hidden="true" />
                       <div>
-                        <h2 className="text-sm font-semibold c-strong">Gagal memuat data</h2>
-                        <p className="mt-1 text-sm leading-relaxed c-faint">
+                        <h2 className="text-sm font-semibold text-[#2d3e6e]">Gagal memuat data</h2>
+                        <p className="mt-1 text-sm leading-relaxed text-[#6b7280]">
                           {errorMessage}
                         </p>
                       </div>
                     </div>
                   ) : requests.length === 0 ? (
-                    <div className="flex flex-col items-center border border-dashed border-line bg-paper-deep px-6 py-16 text-center">
-                      <FileSearch className="h-8 w-8 c-faint" strokeWidth={1.5} aria-hidden="true" />
-                      <h2 className="mt-4 text-lg font-semibold c-strong">Belum ada pengajuan</h2>
-                      <p className="mt-1 max-w-md text-sm leading-relaxed c-faint">
+                    <div className="flex flex-col items-center border border-dashed border-slate-200 bg-[#f8fafc] px-6 py-16 text-center">
+                      <FileSearch className="h-8 w-8 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
+                      <h2 className="mt-4 text-lg font-semibold text-[#2d3e6e]">Belum ada pengajuan</h2>
+                      <p className="mt-1 max-w-md text-sm leading-relaxed text-[#6b7280]">
                         Pengajuan layanan publik yang dikirim masyarakat akan muncul di halaman ini.
                       </p>
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[1000px] table-fixed">
-                        <thead className="border-b border-line bg-paper-deep">
+                        <thead className="border-b border-slate-200 bg-[#f8fafc]">
                           <tr>
                             {['Tanggal', 'Nama', 'Instansi', 'WhatsApp', 'Keperluan', 'Status', 'Bukti', 'Keterangan', 'Link form'].map(
                               (label) => (
                                 <th
                                   key={label}
-                                  className="px-4 py-3 text-left text-xs font-semibold c-faint"
+                                  className="px-4 py-3 text-left text-xs font-semibold text-[#6b7280]"
                                 >
                                   {label}
                                 </th>
@@ -113,34 +113,34 @@ const TrackingLayananPublik = () => {
                             )}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-line">
+                        <tbody className="divide-y divide-slate-200">
                           {requests.map((item) => {
                             const status = item.status || 'prosed';
                             return (
-                              <tr key={item.id} className="align-top transition-colors bg-paper-deep">
-                                <td className="whitespace-nowrap px-4 py-3 text-sm c-faint">
+                              <tr key={item.id} className="align-top transition-colors bg-[#f8fafc]">
+                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#6b7280]">
                                   <p className="flex items-center gap-1.5">
                                     <Clock3 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                                     {item.tanggal}
                                   </p>
-                                  <p className="mt-0.5 flex items-center gap-1.5 text-xs c-faint">
+                                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#6b7280]">
                                     <CalendarDays className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                                     {item.jam}
                                   </p>
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm font-medium c-strong">
+                                <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-[#2d3e6e]">
                                   {item.nama}
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm c-faint">
+                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#6b7280]">
                                   {item.instansi}
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm c-faint">
+                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#6b7280]">
                                   {item.whatsappLink ? (
                                     <a
                                       href={item.whatsappLink}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="underline decoration-line underline-offset-2 transition-colors hover:c-strong"
+                                      className="underline decoration-slate-200 underline-offset-2 transition-colors hover:text-[#2d3e6e]"
                                     >
                                       {item.nomorHp}
                                     </a>
@@ -148,7 +148,7 @@ const TrackingLayananPublik = () => {
                                     item.nomorHp
                                   )}
                                 </td>
-                                <td className="min-w-[220px] px-4 py-3 text-sm c-faint">
+                                <td className="min-w-[220px] px-4 py-3 text-sm text-[#6b7280]">
                                   {item.keperluan}
                                 </td>
                                 <td className="whitespace-nowrap px-4 py-3 text-sm">
@@ -156,19 +156,19 @@ const TrackingLayananPublik = () => {
                                     {statusLabelMap[status] || statusLabelMap.prosed}
                                   </span>
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm c-faint">
+                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#6b7280]">
                                   {(item.hasBukti ?? Boolean(item.buktiFileData || item.suratFileData)) ? 'Tersedia' : '-'}
                                 </td>
-                                <td className="min-w-[240px] px-4 py-3 text-sm c-faint">
+                                <td className="min-w-[240px] px-4 py-3 text-sm text-[#6b7280]">
                                   {status !== 'prosed' && item.adminNote ? item.adminNote : '-'}
                                 </td>
-                                <td className="min-w-[180px] px-4 py-3 text-sm c-faint">
+                                <td className="min-w-[180px] px-4 py-3 text-sm text-[#6b7280]">
                                   {status !== 'prosed' && item.assignedFormLink ? (
                                     <a
                                       href={item.assignedFormLink}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="break-all underline decoration-line underline-offset-2 transition-colors hover:c-strong"
+                                      className="break-all underline decoration-slate-200 underline-offset-2 transition-colors hover:text-[#2d3e6e]"
                                     >
                                       {item.assignedFormLink}
                                     </a>
@@ -187,9 +187,9 @@ const TrackingLayananPublik = () => {
               </section>
             </div>
 
-            <aside className="bg-paper-deep p-6 sm:p-10 rounded-md">
-              <h2 className="text-base font-semibold c-strong">Cara melacak</h2>
-              <p className="mt-1 text-sm c-sub">Gunakan kode tiket dari pengiriman formulir Anda untuk melacak status pengajuan.</p>
+            <aside className="bg-[#f8fafc] p-6 sm:p-10 rounded-md">
+              <h2 className="text-base font-semibold text-[#2d3e6e]">Cara melacak</h2>
+              <p className="mt-1 text-sm text-[#4b5563]">Gunakan kode tiket dari pengiriman formulir Anda untuk melacak status pengajuan.</p>
               <div className="mt-4">
                 <div className="flex gap-2">
                   <select className="field pl-9">

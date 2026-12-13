@@ -89,7 +89,7 @@ const Navbar = () => {
   const isGroupActive = (items) => items.some((item) => pathname === item.href);
   const linkClass = (active) =>
     `relative flex h-12 items-center gap-1 px-3 text-sm font-medium transition-colors ${
-      active ? 'c-strong' : 'c-sub hover:c-strong'
+      active ? 'text-[#2d3e6e]' : 'text-[#4b5563] hover:text-[#2d3e6e]'
     }`;
 
   return (
@@ -99,7 +99,7 @@ const Navbar = () => {
           <Link href="/" className={linkClass(pathname === '/')}>
             Beranda
             {pathname === '/' && (
-              <span className="absolute inset-x-2 bottom-0 h-[2px] bg-gold" aria-hidden="true" />
+              <span className="absolute inset-x-2 bottom-0 h-[2px] bg-[#fbc02d]" aria-hidden="true" />
             )}
           </Link>
 
@@ -127,7 +127,7 @@ const Navbar = () => {
                     />
                     {active && (
                       <span
-                        className="absolute inset-x-2 bottom-0 h-[2px] bg-gold"
+                        className="absolute inset-x-2 bottom-0 h-[2px] bg-[#fbc02d]"
                         aria-hidden="true"
                       />
                     )}
@@ -146,8 +146,8 @@ const Navbar = () => {
                               href={item.href}
                               className={`flex items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-sm transition-colors ${
                                 pathname === item.href
-                                  ? 'sunken c-strong'
-                                  : 'c-sub row-hover-deep'
+                                  ? 'bg-[#f8fafc] text-[#2d3e6e]'
+                                  : 'text-[#4b5563] row-hover-deep'
                               }`}
                             >
                               {item.label}
@@ -164,14 +164,14 @@ const Navbar = () => {
             <Link href="/berita" className={linkClass(pathname === '/berita' || pathname.startsWith('/berita/'))}>
               Berita
               {(pathname === '/berita' || pathname.startsWith('/berita/')) && (
-                <span className="absolute inset-x-2 bottom-0 h-[2px] bg-gold" aria-hidden="true" />
+                <span className="absolute inset-x-2 bottom-0 h-[2px] bg-[#fbc02d]" aria-hidden="true" />
               )}
             </Link>
 
             <Link href="/buku-tamu" className={linkClass(pathname === '/buku-tamu')}>
               Buku Tamu
               {pathname === '/buku-tamu' && (
-                <span className="absolute inset-x-2 bottom-0 h-[2px] bg-gold" aria-hidden="true" />
+                <span className="absolute inset-x-2 bottom-0 h-[2px] bg-[#fbc02d]" aria-hidden="true" />
               )}
             </Link>
           </div>
@@ -180,7 +180,7 @@ const Navbar = () => {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             href="/buku-tamu"
-            className="hair c-strong row-hover hidden items-center gap-1 rounded-md px-3 py-2 text-xs font-medium sm:inline-flex"
+            className="hair text-[#2D3E6E] row-hover hidden items-center gap-1 rounded-md px-3 py-2 text-xs font-medium sm:inline-flex"
           >
             Buku Tamu
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -190,7 +190,7 @@ const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
             aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
-            className="hair c-strong row-hover inline-flex h-10 w-10 items-center justify-center rounded-md"
+            className="hair text-[#2D3E6E] row-hover inline-flex h-10 w-10 items-center justify-center rounded-md"
           >
             {isOpen ? (
               <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
@@ -206,17 +206,17 @@ const Navbar = () => {
           <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
             <Link
               href="/"
-              className="row-hover-deep flex h-10 items-center rounded px-3 text-sm font-medium c-strong"
+              className="row-hover-deep flex h-10 items-center rounded px-3 text-sm font-medium text-[#2d3e6e]"
             >
               Beranda
             </Link>
 
             {menus.map((menu) => (
               <details key={menu.label} className="group hair-t">
-                <summary className="flex h-11 cursor-pointer list-none items-center justify-between px-3 text-sm font-medium c-strong marker:hidden">
+                <summary className="flex h-11 cursor-pointer list-none items-center justify-between px-3 text-sm font-medium text-[#2d3e6e] marker:hidden">
                   {menu.label}
                   <ChevronDown
-                    className="h-4 w-4 c-faint transition-transform group-open:rotate-180"
+                    className="h-4 w-4 text-[#6b7280] transition-transform group-open:rotate-180"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
@@ -226,7 +226,7 @@ const Navbar = () => {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="row-hover-deep flex min-h-10 items-center rounded px-5 py-2 text-sm c-sub"
+                        className="row-hover-deep flex min-h-10 items-center rounded px-5 py-2 text-sm text-[#4b5563]"
                       >
                         {item.label}
                       </Link>
@@ -238,14 +238,14 @@ const Navbar = () => {
 
             <Link
               href="/berita"
-              className="hair-t flex h-11 items-center px-3 text-sm font-medium c-strong"
+              className="hair-t flex h-11 items-center px-3 text-sm font-medium text-[#2d3e6e]"
             >
               Berita
             </Link>
 
             <Link
               href="/buku-tamu"
-              className="hair-t flex h-11 items-center px-3 text-sm font-medium c-strong"
+              className="hair-t flex h-11 items-center px-3 text-sm font-medium text-[#2d3e6e]"
             >
               Buku Tamu
             </Link>

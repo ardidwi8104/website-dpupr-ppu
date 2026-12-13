@@ -92,7 +92,7 @@ const TrackingPengaduan = () => {
       <Header />
       <Navbar />
 
-      <main className="page-surface">
+      <main className="bg-white">
         <PageHeader
           title="Tracking Pengaduan"
           description="Lacak status pengaduan Anda menggunakan kode tiket yang diberikan saat formulir berhasil dikirim."
@@ -104,20 +104,20 @@ const TrackingPengaduan = () => {
             <div>
               <div className="mb-4">
                 <p className="meta">Data pengaduan</p>
-                <h1 className="mt-2 text-3xl font-semibold tracking-tight c-strong sm:text-4xl lg:text-5xl">
+                <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#2d3e6e] sm:text-4xl lg:text-5xl">
                   Tracking Pengaduan
                 </h1>
-                <p className="mt-4 text-base leading-relaxed c-sub">
+                <p className="mt-4 text-base leading-relaxed text-[#4b5563]">
                   Lacak status pengaduan Anda menggunakan kode tiket yang diberikan saat formulir berhasil dikirim.
                 </p>
               </div>
 
               <section className="py-12 sm:py-16">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-                  <div className="border border-line bg-paper-deep p-6 sm:p-8 rounded-md">
+                  <div className="border border-slate-200 bg-[#f8fafc] p-6 sm:p-8 rounded-md">
                     <form onSubmit={handleSearch} className="space-y-5">
                       <div>
-                        <label htmlFor="jenis-form" className="mb-1.5 block text-sm font-medium c-strong">
+                        <label htmlFor="jenis-form" className="mb-1.5 block text-sm font-medium text-[#2d3e6e]">
                           Jenis form
                         </label>
                         <select
@@ -136,7 +136,7 @@ const TrackingPengaduan = () => {
                       </div>
 
                       <div>
-                        <label htmlFor="kode-tiket" className="mb-1.5 block text-sm font-medium c-strong">
+                        <label htmlFor="kode-tiket" className="mb-1.5 block text-sm font-medium text-[#2d3e6e]">
                           Kode tiket
                         </label>
                         <div className="flex flex-col gap-3 sm:flex-row">
@@ -161,105 +161,105 @@ const TrackingPengaduan = () => {
                   </div>
                 </div>
 
-                {errorMessage && (
-                  <div role="alert" className="mt-6 border border-line bg-paper-deep p-5">
-                    <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 c-accent" strokeWidth={1.5} aria-hidden="true" />
-                    <div>
-                      <h2 className="text-sm font-semibold c-strong">Gagal memuat data</h2>
-                      <p className="mt-1 text-sm leading-relaxed c-faint">
-                        {errorMessage}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {notFound && (
-                  <div role="alert" className="mt-6 border border-line bg-paper-deep p-5">
-                    <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 c-accent" strokeWidth={1.5} aria-hidden="true" />
-                    <div>
-                      <h2 className="text-sm font-semibold c-strong">Kode tiket tidak ditemukan</h2>
-                      <p className="mt-1 text-sm leading-relaxed c-faint">
-                        Kode tiket &ldquo;{searchCode}&rdquo; tidak tercatat. Periksa kembali kode Anda atau hubungi admin layanan.
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {foundData && (
-                  <div className="mt-6 border border-line bg-paper-deep">
-                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line bg-paper p-6">
+                  {errorMessage && (
+                    <div role="alert" className="mt-6 border border-slate-200 bg-[#f8fafc] p-5">
+                      <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fbc02d]" strokeWidth={1.5} aria-hidden="true" />
                       <div>
-                        <p className="text-xs c-faint">Kode tiket</p>
-                        <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight c-strong">
-                          {foundData.ticketCode}
+                        <h2 className="text-sm font-semibold text-[#2d3e6e]">Gagal memuat data</h2>
+                        <p className="mt-1 text-sm leading-relaxed text-[#6b7280]">
+                          {errorMessage}
                         </p>
-                        <p className="mt-1 text-sm c-faint">{foundData.formType}</p>
                       </div>
-                      <span className={statusClassMap[status] || 'dot-prosed text-prosed-soft'}>
-                        {statusLabelMap[status] || statusLabelMap.prosed}
-                      </span>
                     </div>
+                  )}
 
-                    <div className="p-6">
-                      <h2 className="text-sm font-semibold c-strong">Riwayat</h2>
-                      <div className="mt-4 space-y-5">
-                        <div className="flex gap-4">
-                          <div className="flex flex-col items-center">
-                            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-paper text-sm font-semibold c-strong">
-                              {(foundData.namaPelapor || foundData.namaPemohon || '?').charAt(0).toUpperCase()}
-                            </span>
-                            <div>
-                              <p className="text-sm font-medium c-strong">Formulir dikirim</p>
-                              <p className="mt-1 text-sm c-faint">
-                                {formatDateTimeId(foundData.createdAt).tanggal} ·{' '}
-                                {formatDateTimeId(foundData.createdAt).jam} WIB
-                              </p>
-                            </div>
-                          </div>
+                  {notFound && (
+                    <div role="alert" className="mt-6 border border-slate-200 bg-[#f8fafc] p-5">
+                      <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fbc02d]" strokeWidth={1.5} aria-hidden="true" />
+                      <div>
+                        <h2 className="text-sm font-semibold text-[#2d3e6e]">Kode tiket tidak ditemukan</h2>
+                        <p className="mt-1 text-sm leading-relaxed text-[#6b7280]">
+                          Kode tiket &ldquo;{searchCode}&rdquo; tidak tercatat. Periksa kembali kode Anda atau hubungi admin layanan.
+                        </p>
+                      </div>
+                    </div>
+                  )}
 
+                  {foundData && (
+                    <div className="mt-6 border border-slate-200 bg-[#f8fafc]">
+                      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 bg-white p-6">
+                        <div>
+                          <p className="text-xs text-[#6b7280]">Kode tiket</p>
+                          <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-[#2d3e6e]">
+                            {foundData.ticketCode}
+                          </p>
+                          <p className="mt-1 text-sm text-[#6b7280]">{foundData.formType}</p>
+                        </div>
+                        <span className={statusClassMap[status] || 'dot-prosed text-prosed-soft'}>
+                          {statusLabelMap[status] || statusLabelMap.prosed}
+                        </span>
+                      </div>
+
+                      <div className="p-6">
+                        <h2 className="text-sm font-semibold text-[#2d3e6e]">Riwayat</h2>
+                        <div className="mt-4 space-y-5">
                           <div className="flex gap-4">
-                            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-paper">
-                              {status === 'prosed' ? (
-                                <Clock3 className="h-4 w-4 c-faint" strokeWidth={1.5} aria-hidden="true" />
-                              ) : status === 'diterima' ? (
-                                <Check className="h-4 w-4 c-faint" strokeWidth={1.5} aria-hidden="true" />
-                              ) : (
-                                <X className="h-4 w-4 c-faint" strokeWidth={1.5} aria-hidden="true" />
-                              )}
-                            </span>
-                            <div>
-                              <p className="text-sm font-medium c-strong">
-                                {statusLabelMap[status] || statusLabelMap.prosed}
-                              </p>
-                              {foundData.adminNote && (
-                                <p className="mt-2 rounded border border-line bg-paper p-3 text-sm leading-relaxed c-faint">
-                                  {foundData.adminNote}
+                            <div className="flex flex-col items-center">
+                              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-[#f8fafc] text-sm font-semibold text-[#2d3e6e]">
+                                {(foundData.namaPelapor || foundData.namaPemohon || '?').charAt(0).toUpperCase()}
+                              </span>
+                              <div>
+                                <p className="text-sm font-medium text-[#2d3e6e]">Formulir dikirim</p>
+                                <p className="mt-1 text-sm text-[#6b7280]">
+                                  {formatDateTimeId(foundData.createdAt).tanggal} ·{' '}
+                                  {formatDateTimeId(foundData.createdAt).jam} WIB
                                 </p>
-                              )}
+                              </div>
+                            </div>
+
+                            <div className="flex gap-4">
+                              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-[#f8fafc]">
+                                {status === 'prosed' ? (
+                                  <Clock3 className="h-4 w-4 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
+                                ) : status === 'diterima' ? (
+                                  <Check className="h-4 w-4 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
+                                ) : (
+                                  <X className="h-4 w-4 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
+                                )}
+                              </span>
+                              <div>
+                                <p className="text-sm font-medium text-[#2d3e6e]">
+                                  {statusLabelMap[status] || statusLabelMap.prosed}
+                                </p>
+                                {foundData.adminNote && (
+                                  <p className="mt-2 rounded border border-slate-200 bg-[#f8fafc] p-3 text-sm leading-relaxed text-[#6b7280]">
+                                    {foundData.adminNote}
+                                  </p>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                {!foundData && !notFound && !isLoading && !errorMessage && (
-                  <div className="mt-6 border border-dashed border-line bg-paper-deep px-6 py-14 text-center">
-                    <Search className="h-8 w-8 c-faint" strokeWidth={1.5} aria-hidden="true" />
-                    <h2 className="mt-4 text-lg font-semibold c-strong">Cari pengaduan Anda</h2>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed c-faint">
-                      Masukkan kode tiket yang diberikan saat Anda mengirim formulir pengaduan, misalnya
-                      BM-001 atau PSDA-001.
-                    </p>
-                  </div>
-                )}
+                  {!foundData && !notFound && !isLoading && !errorMessage && (
+                    <div className="mt-6 border border-dashed border-slate-200 bg-[#f8fafc] px-6 py-14 text-center">
+                      <Search className="h-8 w-8 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
+                      <h2 className="mt-4 text-lg font-semibold text-[#2d3e6e]">Cari pengaduan Anda</h2>
+                      <p className="mt-2 max-w-md text-sm leading-relaxed text-[#6b7280]">
+                        Masukkan kode tiket yang diberikan saat Anda mengirim formulir pengaduan, misalnya
+                        BM-001 atau PSDA-001.
+                      </p>
+                    </div>
+                  )}
               </section>
             </div>
 
-            <aside className="bg-paper-deep p-6 sm:p-10 rounded-md">
-              <h2 className="text-base font-semibold c-strong">Cara melacak</h2>
-              <p className="mt-1 text-sm c-sub">Gunakan kode tiket dari pengiriman formulir Anda untuk melacak status pengaduan.</p>
+            <aside className="bg-[#f8fafc] p-6 sm:p-10 rounded-md">
+              <h2 className="text-base font-semibold text-[#2d3e6e]">Cara melacak</h2>
+              <p className="mt-1 text-sm text-[#4b5563]">Gunakan kode tiket dari pengiriman formulir Anda untuk melacak status pengaduan.</p>
               <div className="mt-4 space-y-3">
                 <div className="flex gap-2">
                   <select className="field pl-9">

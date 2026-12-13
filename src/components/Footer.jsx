@@ -17,7 +17,7 @@ const socialLinks = [
 
 const Footer = () => {
   return (
-    <footer className="bg-ink-dark text-white">
+    <footer className="bg-[#1e2b4d] text-white">
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
         <div className="rule-road w-full opacity-80" aria-hidden="true" />
       </div>
@@ -25,7 +25,7 @@ const Footer = () => {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr_1fr]">
           <div>
-            <div className="inline-flex bg-[#F7F5EF] p-2.5">
+            <div className="inline-flex bg-white p-2.5">
               <img
                 src="/logo/logo PUPR.png"
                 alt="Logo DPUPR PPU"
@@ -49,7 +49,7 @@ const Footer = () => {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-8 items-center text-sm text-white/70 transition-colors hover:text-gold"
+                    className="inline-flex min-h-8 items-center text-sm text-white/70 transition-colors hover:text-[#fbc02d]"
                   >
                     {link.label}
                   </Link>
@@ -63,7 +63,7 @@ const Footer = () => {
             <ul className="mt-4 space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2.5">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold"
+                  className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#fbc02d]"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
@@ -71,20 +71,20 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail
-                  className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold"
+                  className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#fbc02d]"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <a
                   href="mailto:puprpenajamkab@gmail.com"
-                  className="inline-flex min-h-6 items-center transition-colors hover:text-gold"
+                  className="inline-flex min-h-6 items-center transition-colors hover:text-[#fbc02d]"
                 >
                   puprpenajamkab@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock3
-                  className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold"
+                  className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#fbc02d]"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
@@ -106,7 +106,7 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={link.label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/15 text-white/70 transition-colors hover:border-gold hover:text-gold"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/15 text-white/70 transition-colors hover:border-[#fbc02d] hover:text-[#fbc02d]"
                   >
                     <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </a>

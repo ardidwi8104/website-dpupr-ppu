@@ -8,55 +8,65 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Exact palette of the PUPR logo: navy #304070 and gold #F0D050.
-        ink: {
-          DEFAULT: '#304070',
-          dark: '#1E2544',
-          soft: '#4A5378',
-          muted: '#666C82',
+        // PUPR Navy Blue primary (#2D3E6E) and dark variant (#1E2B4D).
+        pupr: {
+          navy: '#2D3E6E',
+          'navy-dark': '#1E2B4D',
         },
+        // PUPR Golden Yellow accent (#FBC02D) and hover variant (#E5A910).
         gold: {
-          DEFAULT: '#F0D050',
-          dark: '#D9B93C',
-          ink: '#7A5E10',
-          pale: '#FAF1CC',
+          DEFAULT: '#FBC02D',
+          hover: '#E5A910',
+          ink: '#2D3E6E',
         },
+        // Neutral text and backgrounds.
+        neutral: {
+          text: '#111827',
+          muted: '#4B5563',
+          bg: '#FFFFFF',
+          surface: '#F8FAFC',
+          border: '#E2E8F0',
+        },
+        // Legacy aliases kept for backward compatibility.
+        ink: {
+          DEFAULT: '#2D3E6E',
+          dark: '#1E2B4D',
+          soft: '#4B5563',
+          muted: '#6B7280',
+        },
+        'dpupr-blue': '#2D3E6E',
+        'dpupr-blue-dark': '#1E2B4D',
+        'dpupr-yellow': '#FBC02D',
+        'dpupr-yellow-hover': '#E5A910',
         paper: {
-          DEFAULT: '#F7F5EF',
-          deep: '#EFEBE0',
+          DEFAULT: '#FFFFFF',
+          deep: '#F8FAFC',
         },
-        line: '#DCD7C9',
-        'line-strong': '#C7C1AF',
-        // Legacy aliases so existing screens follow the brand automatically.
-        'dpupr-blue': '#304070',
-        'dpupr-blue-dark': '#1E2544',
-        'dpupr-yellow': '#F0D050',
-        'dpupr-yellow-dark': '#D9B93C',
-        // One navy ramp replaces Tailwind's default blue across the app.
+        line: '#E2E8F0',
+        'line-strong': '#CBD5E1',
         blue: {
-          50: '#F2F3F8',
-          100: '#E3E6EF',
-          200: '#C8CEDF',
-          300: '#A3ADC7',
-          400: '#7683A6',
-          500: '#55638B',
-          600: '#404E78',
-          700: '#304070',
-          800: '#263359',
-          900: '#1E2544',
+          50: '#F8FAFC',
+          100: '#F1F5F9',
+          200: '#E2E8F0',
+          300: '#CBD5E1',
+          400: '#94A3B8',
+          500: '#64748B',
+          600: '#475569',
+          700: '#2D3E6E',
+          800: '#1E2B4D',
+          900: '#1E2B4D',
         },
-        // Warm neutral ramp tinted toward paper and ink.
         gray: {
-          50: '#F8F7F3',
-          100: '#F1EFE8',
-          200: '#E6E2D7',
-          300: '#D5D0C3',
-          400: '#A8A395',
-          500: '#7E7A6F',
-          600: '#5C5850',
-          700: '#403D37',
-          800: '#2A2823',
-          900: '#1B1A17',
+          50: '#F8FAFC',
+          100: '#F1F5F9',
+          200: '#E2E8F0',
+          300: '#CBD5E1',
+          400: '#94A3B8',
+          500: '#64748B',
+          600: '#4B5563',
+          700: '#334155',
+          800: '#1E293B',
+          900: '#111827',
         },
       },
       fontFamily: {

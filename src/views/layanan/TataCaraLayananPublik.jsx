@@ -20,7 +20,7 @@ const TataCaraLayananPublik = () => {
       <Header />
       <Navbar />
 
-      <main className="page-surface">
+      <main className="bg-white">
         <PageHeader
           title="Tata cara isi Buku Tamu Digital"
           description="Panduan singkat agar data kunjungan Anda tercatat dengan benar, tertib, dan mudah ditindaklanjuti."
@@ -30,13 +30,13 @@ const TataCaraLayananPublik = () => {
           <div className="flex flex-col lg:grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-end">
 
             <div>
-              <ol className="mt-6 divide-y divide-line border-t border-line">
+              <ol className="mt-6 divide-y divide-slate-200 border-t border-slate-200">
                 {steps.map((step, index) => (
                   <li key={step} className="flex items-start gap-4 py-4">
-                    <span className="w-8 flex-shrink-0 text-sm font-semibold tabular-nums c-accent">
+                    <span className="w-8 flex-shrink-0 text-sm font-semibold tabular-nums text-[#fbc02d]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <p className="text-sm leading-relaxed c-sub sm:text-base">{step}</p>
+                    <p className="text-sm leading-relaxed text-[#4b5563] sm:text-base">{step}</p>
                   </li>
                 ))}
               </ol>
@@ -44,14 +44,14 @@ const TataCaraLayananPublik = () => {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/buku-tamu"
-                  className="btn btn-primary rounded-lg px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-dark"
+                  className="btn btn-primary rounded-lg px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1e2b4d]"
                 >
                   Buka buku tamu
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
                 <Link
                   href="/layanan-publik/tracking"
-                  className="btn btn-quiet rounded-lg border border-line px-5 py-3 text-sm font-semibold text-c-strong transition-colors hover:border-ink/30 hover:bg-paper"
+                  className="btn btn-quiet rounded-lg border border-slate-200 px-5 py-3 text-sm font-semibold text-[#2d3e6e] transition-colors hover:border-[#2d3e6e]/30 hover:bg-[#f8fafc]"
                 >
                   Tracking layanan
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -59,15 +59,15 @@ const TataCaraLayananPublik = () => {
               </div>
             </div>
 
-            <div className="bg-paper-deep p-6 sm:p-10 rounded-md">
-              <h2 className="text-xl font-semibold c-strong">Langkah pengisian</h2>
+            <div className="bg-[#f8fafc] p-6 sm:p-10 rounded-md">
+              <h2 className="text-xl font-semibold text-[#2d3e6e]">Langkah pengisian</h2>
               <ol className="mt-4 space-y-3">
                 {steps.map((step, index) => (
                   <li key={step} className="flex items-start gap-3">
-                    <span className="w-6 flex-shrink-0 text-sm font-medium tabular-nums c-accent capitalize">
+                    <span className="w-6 flex-shrink-0 text-sm font-medium tabular-nums text-[#fbc02d] capitalize">
                       {String(index + 1)}
                     </span>
-                    <p className="text-sm leading-relaxed c-sub">{step}</p>
+                    <p className="text-sm leading-relaxed text-[#4b5563]">{step}</p>
                   </li>
                 ))}
               </ol>

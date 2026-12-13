@@ -24,7 +24,7 @@ const renderTextWithBoldLocation = (text = '', isFirstParagraph) => {
       const restOfText = text.substring(locationMatch[0].length);
       return (
         <>
-          <strong className="font-semibold text-ink">{location}.</strong> {restOfText}
+          <strong className="font-semibold text-[#2d3e6e]">{location}.</strong> {restOfText}
         </>
       );
     }
@@ -72,13 +72,13 @@ const Berita = () => {
       })
     : [];
 
-  if (loading) {
+    if (loading) {
     return (
       <>
         <Header />
         <Navbar />
-        <main className="page-surface flex min-h-[60vh] items-center justify-center px-4 py-16">
-          <p className="text-sm font-medium c-strong">Memuat berita…</p>
+        <main className="bg-white flex min-h-[60vh] items-center justify-center px-4 py-16">
+          <p className="text-sm font-medium text-[#2d3e6e]">Memuat berita…</p>
         </main>
         <Footer />
       </>
@@ -90,13 +90,13 @@ const Berita = () => {
       <>
         <Header />
         <Navbar />
-        <main className="page-surface flex min-h-[60vh] items-center justify-center px-4 py-16">
+        <main className="bg-white flex min-h-[60vh] items-center justify-center px-4 py-16">
           <div className="max-w-md text-center">
             <p className="meta">Berita</p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight c-strong">
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#2d3e6e]">
               Berita tidak ditemukan
             </h1>
-            <p className="mt-3 text-base leading-relaxed c-sub">
+            <p className="mt-3 text-base leading-relaxed text-[#4b5563]">
               Berita yang Anda cari mungkin sudah dihapus atau alamatnya berubah.
             </p>
             <Link href="/" className="btn btn-primary mt-8">
@@ -115,13 +115,13 @@ const Berita = () => {
       <Header />
       <Navbar />
 
-      <main className="page-surface">
+      <main className="bg-white">
         <div className="hair-b">
           <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <li>
-                  <Link href="/" className="meta transition-colors hover:c-strong">
+                  <Link href="/" className="meta transition-colors hover:text-[#2d3e6e]">
                     Beranda
                   </Link>
                 </li>
@@ -129,7 +129,7 @@ const Berita = () => {
                   <span className="meta" aria-hidden="true">
                     /
                   </span>
-                  <Link href="/berita" className="meta transition-colors hover:c-strong">
+                  <Link href="/berita" className="meta transition-colors hover:text-[#2d3e6e]">
                     Berita
                   </Link>
                 </li>
@@ -148,7 +148,7 @@ const Berita = () => {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
             <article className="sheet">
               {currentNews.image && (
-                <div className="aspect-[16/9] overflow-hidden bg-paper-deep">
+                <div className="aspect-[16/9] overflow-hidden bg-[#f8fafc]">
                   <img
                     src={currentNews.image}
                     alt={currentNews.title}
@@ -163,12 +163,12 @@ const Berita = () => {
                   {currentNews.location ? <span> · {currentNews.location}</span> : null}
                 </p>
 
-                <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight c-strong sm:text-4xl">
+                <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-[#2d3e6e] sm:text-4xl">
                   {currentNews.title}
                 </h1>
 
                 {currentNews.excerpt && (
-                  <p className="mt-4 border-l-2 border-gold pl-4 text-base leading-relaxed c-sub">
+                  <p className="mt-4 border-l-2 border-[#fbc02d] pl-4 text-base leading-relaxed text-[#4b5563]">
                     {excerptOf(currentNews)}
                   </p>
                 )}
@@ -227,7 +227,7 @@ const Berita = () => {
                 <div className="hair-t mt-10 pt-6">
                   <Link
                     href="/berita"
-                    className="inline-flex min-h-9 items-center gap-2 text-sm font-medium c-strong transition-colors hover:c-accent"
+                    className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-[#2d3e6e] transition-colors hover:text-[#fbc02d]"
                   >
                     <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                     Semua berita
@@ -243,7 +243,7 @@ const Berita = () => {
                 </label>
                 <div className="relative mt-2">
                   <Search
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 c-faint"
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
@@ -264,9 +264,9 @@ const Berita = () => {
                         <li key={news.id}>
                           <Link
                             href={`/berita/${news.id}`}
-                            className="block min-h-10 py-3 transition-colors hover:c-strong"
+                            className="block min-h-10 py-3 transition-colors hover:text-[#2d3e6e]"
                           >
-                            <span className="line-clamp-2 text-sm font-medium c-strong">
+                            <span className="line-clamp-2 text-sm font-medium text-[#2d3e6e]">
                               {news.title}
                             </span>
                             <span className="meta mt-1 block">
@@ -277,14 +277,14 @@ const Berita = () => {
                         </li>
                       ))
                     ) : (
-                      <li className="py-3 text-sm c-faint">Tidak ada berita yang cocok.</li>
+                      <li className="py-3 text-sm text-[#6b7280]">Tidak ada berita yang cocok.</li>
                     )}
                   </ul>
                 )}
               </div>
 
               <div className="sheet p-5">
-                <h2 className="text-base font-semibold c-strong">Berita lainnya</h2>
+                <h2 className="text-base font-semibold text-[#2d3e6e]">Berita lainnya</h2>
                 <div className="mt-4 space-y-4">
                   {otherNews.map((news) => (
                     <Link
@@ -292,13 +292,13 @@ const Berita = () => {
                       href={`/berita/${news.id}`}
                       className="group flex gap-3"
                     >
-                      <div className="h-16 w-20 flex-shrink-0 overflow-hidden bg-paper-deep">
+                      <div className="h-16 w-20 flex-shrink-0 overflow-hidden bg-[#f8fafc]">
                         {news.image ? (
                           <img src={news.image} alt="" className="h-full w-full object-cover" />
                         ) : null}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="line-clamp-2 text-sm font-medium leading-snug c-strong transition-colors group-hover:c-accent">
+                        <h3 className="line-clamp-2 text-sm font-medium leading-snug text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
                           {news.title}
                         </h3>
                         <p className="meta mt-1">
@@ -312,13 +312,13 @@ const Berita = () => {
               </div>
 
               <div className="sheet p-5">
-                <h2 className="text-base font-semibold c-strong">Menu informasi</h2>
+                <h2 className="text-base font-semibold text-[#2d3e6e]">Menu informasi</h2>
                 <ul className="divide-hair mt-2">
                   {menuInformasi.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="flex min-h-10 items-center justify-between gap-3 py-3 text-sm c-sub transition-colors hover:c-strong"
+                        className="flex min-h-10 items-center justify-between gap-3 py-3 text-sm text-[#4b5563] transition-colors hover:text-[#2d3e6e]"
                       >
                         {item.label}
                         <ArrowRight className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />

@@ -80,7 +80,7 @@ const BukuTamu = () => {
       <Header />
       <Navbar />
 
-      <main className="page-surface">
+      <main className="bg-white">
         <PageHeader
           title="Buku Tamu Digital"
           description="Catat kunjungan Anda ke Dinas Pekerjaan Umum dan Penataan Ruang Kabupaten Penajam Paser Utara."
@@ -92,20 +92,20 @@ const BukuTamu = () => {
             <section aria-labelledby="form-title" className="sheet">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h2 id="form-title" className="text-xl font-semibold c-strong">
+                  <h2 id="form-title" className="text-xl font-semibold text-[#2d3e6e]">
                     Formulir kunjungan
                   </h2>
-                  <p className="mt-1 text-sm c-sub">
+                  <p className="mt-1 text-sm text-[#4b5563]">
                     Isian bertanda wajib perlu dilengkapi sebelum mengirim.
                   </p>
                 </div>
-                <ClipboardList className="h-5 w-5 flex-shrink-0 c-faint" strokeWidth={1.5} aria-hidden="true" />
+                <ClipboardList className="h-5 w-5 flex-shrink-0 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
               </div>
 
               {submitted && (
                 <div
                   role="status"
-                  className="mt-6 rounded-lg sheet-mt border border-line bg-paper-deep px-4 py-3 text-sm c-strong"
+                  className="mt-6 rounded-lg sheet-mt border border-slate-200 bg-[#f8fafc] px-4 py-3 text-sm text-[#2d3e6e]"
                 >
                   Buku tamu berhasil dikirim. Terima kasih.
                 </div>
@@ -114,7 +114,7 @@ const BukuTamu = () => {
               {errorMessage && (
                 <div
                   role="alert"
-                  className="mt-6 rounded-lg sheet-mt border border-line bg-paper-deep px-4 py-3 text-sm"
+                  className="mt-6 rounded-lg sheet-mt border border-slate-200 bg-[#f8fafc] px-4 py-3 text-sm"
                 >
                   {errorMessage}
                 </div>
@@ -123,7 +123,7 @@ const BukuTamu = () => {
               <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <span className="meta">Nama lengkap <span className="text-ink-muted">*</span></span>
+                    <span className="meta">Nama lengkap <span className="text-[#6b7280]">*</span></span>
                     <input
                       id="nama"
                       name="nama"
@@ -174,7 +174,7 @@ const BukuTamu = () => {
                 </div>
 
                 <div>
-                  <span className="meta">Keperluan <span className="text-ink-muted">*</span></span>
+                  <span className="meta">Keperluan <span className="text-[#6b7280]">*</span></span>
                   <input
                     id="keperluan"
                     name="keperluan"
@@ -200,16 +200,16 @@ const BukuTamu = () => {
                   />
                 </div>
 
-                <div className="mt-4 rounded-lg border border-line bg-paper-deep p-4">
+                <div className="mt-4 rounded-lg border border-slate-200 bg-[#f8fafc] p-4">
                   <span className="meta">Lampiran bukti</span>
                   <input
                     id="bukti"
                     type="file"
                     onChange={handleFileChange}
-                    className="mt-2 block w-full text-sm c-faint file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-ink-dark"
+                    className="mt-2 block w-full text-sm text-[#6b7280] file:mr-3 file:rounded-md file:border-0 file:bg-[#2d3e6e] file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-[#1e2b4d]"
                   />
                   {formData.buktiName && (
-                    <p className="mt-2 text-xs c-faint">Terpilih: {formData.buktiName}</p>
+                    <p className="mt-2 text-xs text-[#6b7280]">Terpilih: {formData.buktiName}</p>
                   )}
                 </div>
 
@@ -225,23 +225,23 @@ const BukuTamu = () => {
             </section>
 
             <aside className="sheet">
-              <h2 className="text-xl font-semibold c-strong">Kunjungan terakhir</h2>
-              <p className="mt-1 text-sm c-sub">Lima catatan terbaru yang tersimpan di perangkat ini.</p>
+              <h2 className="text-xl font-semibold text-[#2d3e6e]">Kunjungan terakhir</h2>
+              <p className="mt-1 text-sm text-[#4b5563]">Lima catatan terbaru yang tersimpan di perangkat ini.</p>
 
               <div className="mt-5 divide-hair hair-t">
                 {recentGuests.length > 0 ? (
                   recentGuests.map((tamu) => (
                     <div key={tamu.id} className="py-4">
                       <div className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-paper text-sm font-semibold c-strong">
+                        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-[#f8fafc] text-sm font-semibold text-[#2d3e6e]">
                           {(tamu.nama || '?').charAt(0).toUpperCase()}
                         </span>
                         <div className="min-w-0">
-                          <p className="font-medium c-strong">{tamu.nama}</p>
-                          {tamu.instansi && <p className="text-sm c-faint">{tamu.instansi}</p>}
-                          <p className="mt-1 text-sm c-faint">{tamu.keperluan}</p>
+                          <p className="font-medium text-[#2d3e6e]">{tamu.nama}</p>
+                          {tamu.instansi && <p className="text-sm text-[#6b7280]">{tamu.instansi}</p>}
+                          <p className="mt-1 text-sm text-[#6b7280]">{tamu.keperluan}</p>
                           {tamu.buktiName && (
-                            <p className="mt-1 flex items-center gap-1 text-xs c-faint">
+                            <p className="mt-1 flex items-center gap-1 text-xs text-[#6b7280]">
                               <Paperclip className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
                               {tamu.buktiName}
                             </p>
@@ -251,7 +251,7 @@ const BukuTamu = () => {
                     </div>
                   ))
                 ) : (
-                  <p className="py-6 c-faint">Belum ada kunjungan yang tercatat.</p>
+                  <p className="py-6 text-[#6b7280]">Belum ada kunjungan yang tercatat.</p>
                 )}
               </div>
             </aside>

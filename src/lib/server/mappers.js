@@ -180,15 +180,15 @@ export const mapPengaduanRow = (row) => ({
 
 export const pengaduanPayloadToRow = (payload = {}) => {
   const {
-    id,
+    id: _id,
     category,
     ticketCode,
     status,
     adminNote,
     history,
-    historyAction,
-    createdAt,
-    updatedAt,
+    historyAction: _historyAction,
+    createdAt: _createdAt,
+    updatedAt: _updatedAt,
     ...rest
   } = payload;
 

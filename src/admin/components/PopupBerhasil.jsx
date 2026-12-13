@@ -11,7 +11,7 @@ const PopupBerhasil = ({ isOpen, message, onClose, type = 'success' }) => {
 
   if (!isOpen) return null;
 
-  const bgColor = type === 'success' ? 'bg-[#2C3A66]' : 'bg-blue-500';
+  const bgColor = type === 'success' ? 'bg-[#2D3E6E]' : 'bg-[#4B5563]';
   const title = type === 'success' ? 'Berhasil!' : 'Informasi';
 
   return (

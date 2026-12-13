@@ -78,8 +78,8 @@ const categoryLabels = {
 };
 
 const EmptyContent = () => (
-  <div className="hair mt-8 bg-paper px-6 py-12 text-center">
-    <p className="text-sm font-medium c-strong">
+  <div className="hair mt-8 bg-white px-6 py-12 text-center">
+    <p className="text-sm font-medium text-[#2D3E6E]">
       Konten sedang dalam proses pengembangan.
     </p>
   </div>
@@ -143,13 +143,13 @@ const DynamicPage = function DynamicPage() {
     }
   }, [pageData, loading, router]);
 
-  if (loading) {
+    if (loading) {
     return (
       <>
         <Header />
         <Navbar />
-        <main className="page-surface flex min-h-[60vh] items-center justify-center px-4 py-16">
-          <p className="text-sm font-medium c-strong">Memuat halaman…</p>
+        <main className="bg-white flex min-h-[60vh] items-center justify-center px-4 py-16">
+          <p className="text-sm font-medium text-[#2d3e6e]">Memuat halaman…</p>
         </main>
         <Footer />
       </>
@@ -161,13 +161,13 @@ const DynamicPage = function DynamicPage() {
       <>
         <Header />
         <Navbar />
-        <main className="page-surface flex min-h-[60vh] items-center justify-center px-4 py-16">
+        <main className="bg-white flex min-h-[60vh] items-center justify-center px-4 py-16">
           <div className="max-w-md text-center">
             <p className="meta">Halaman</p>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight c-strong">
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#2d3e6e]">
               Halaman tidak tersedia
             </h1>
-            <p className="mt-3 text-sm leading-relaxed c-sub">
+            <p className="mt-3 text-sm leading-relaxed text-[#4b5563]">
               Halaman yang Anda cari belum dipublikasikan.
             </p>
             <Link
@@ -271,7 +271,7 @@ const DynamicPage = function DynamicPage() {
       <Header />
       <Navbar />
 
-      <main className="page-surface">
+      <main className="bg-white">
         <PageHeader
           section={categoryLabels[category] || 'Informasi'}
           title={pageData.title || pageData.name}

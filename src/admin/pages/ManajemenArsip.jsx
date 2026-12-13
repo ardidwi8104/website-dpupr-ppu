@@ -13,9 +13,6 @@ const ManajemenArsip = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [newsData, setNewsData] = useState([]);
   const [selectedMonth, setSelectedMonth] = useState(null);
-  const [showBerhasil, setShowBerhasil] = useState(false);
-  const [pesanBerhasil, setPesanBerhasil] = useState('');
-  const [popupType, setPopupType] = useState('success');
 
   useEffect(() => {
     if (!user) {
@@ -88,19 +85,8 @@ const ManajemenArsip = () => {
 
   const monthsList = getMonthsList();
 
-  const getArticlesForMonth = (monthKey) => {
-    return newsData.filter(item => {
-      const dateObj = parseNewsDate(item.date);
-      return `${dateObj.monthNumber}-${dateObj.year}` === monthKey;
-    }).sort((a, b) => {
-      const dateA = new Date(parseNewsDate(a.date).year, parseNewsDate(a.date).monthNumber - 1, parseNewsDate(a.date).day);
-      const dateB = new Date(parseNewsDate(b.date).year, parseNewsDate(b.date).monthNumber - 1, parseNewsDate(b.date).day);
-      return dateB - dateA;
-    });
-  };
-
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex min-h-screen bg-[#F8FAFC]">
       <Sidebar isMobileOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
       
       <div className="flex-1 min-w-0">
@@ -112,11 +98,11 @@ const ManajemenArsip = () => {
         <div className="p-4 sm:p-6">
           {selectedMonth === null ? (
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Arsip Berita</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111827] mb-4 sm:mb-6">Arsip Berita</h2>
               {monthsList.length === 0 ? (
                 <div className="bg-white rounded-xl shadow-md p-6 sm:p-8 text-center">
-                  <Calendar className="w-10 h-10 sm:w-12 sm:h-12 mx-auto text-gray-400 mb-4" />
-                  <p className="text-sm sm:text-base text-gray-500">Belum ada berita yang diarsipkan</p>
+                  <Calendar className="w-10 h-10 sm:w-12 sm:h-12 mx-auto text-[#9CA3AF] mb-4" />
+                  <p className="text-sm sm:text-base text-[#6B7280]">Belum ada berita yang diarsipkan</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
@@ -128,16 +114,16 @@ const ManajemenArsip = () => {
                     >
                       <div className="flex items-center justify-between mb-3">
                         <div>
-                          <h3 className="text-xl font-bold text-[#2C3A66]">
+                          <h3 className="text-xl font-bold text-[#2D3E6E]">
                             {month.monthName} {month.year}
                           </h3>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-[#6B7280]">
                             {month.count} artikel
                           </p>
                         </div>
-                        <Calendar className="w-8 h-8 text-[#E8C84E]" />
+                        <Calendar className="w-8 h-8 text-[#FBC02D]" />
                       </div>
-                      <div className="flex items-center gap-2 text-[#2C3A66] font-semibold">
+                      <div className="flex items-center gap-2 text-[#2D3E6E] font-semibold">
                         Lihat Detail <ChevronRight className="w-4 h-4" />
                       </div>
                     </button>
@@ -149,13 +135,13 @@ const ManajemenArsip = () => {
             <div>
               <button
                 onClick={() => setSelectedMonth(null)}
-                className="flex items-center gap-2 text-[#2C3A66] font-semibold mb-6 hover:text-[#1B2345]"
+                className="flex items-center gap-2 text-[#2D3E6E] font-semibold mb-6 hover:text-[#1E2B4D]"
               >
                 <ArrowLeft className="w-5 h-5" /> Kembali ke Arsip
               </button>
 
               <div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-6">
+                <h2 className="text-2xl font-bold text-[#111827] mb-6">
                   Berita {monthsList.find(m => m.monthKey === selectedMonth)?.monthName} {monthsList.find(m => m.monthKey === selectedMonth)?.year}
                 </h2>
               </div>
@@ -179,23 +165,23 @@ const ManajemenArsip = () => {
                         />
                       </div>
                       <div className="flex-1 p-4 sm:p-6">
-                        <div className="flex items-center gap-2 text-gray-500 mb-2 text-xs sm:text-sm">
+                        <div className="flex items-center gap-2 text-[#6B7280] mb-2 text-xs sm:text-sm">
                           <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
                           {article.date}
                         </div>
-                        <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-2 line-clamp-2">
+                        <h3 className="text-base sm:text-lg font-bold text-[#111827] mb-2 line-clamp-2">
                           {article.title}
                         </h3>
-                        <p className="text-gray-600 text-xs sm:text-sm line-clamp-2 mb-3">
+                        <p className="text-[#4B5563] text-xs sm:text-sm line-clamp-2 mb-3">
                           {article.excerpt}
                         </p>
-                        <span className="inline-block px-2 sm:px-3 py-1 bg-[#E8C84E] text-[#2C3A66] text-xs font-semibold rounded-full">
+                        <span className="inline-block px-2 sm:px-3 py-1 bg-[#FBC02D] text-[#2D3E6E] text-xs font-semibold rounded-full">
                           {article.location}
                         </span>
                       </div>
                     </div>
                   </div>
-                ))
+                ))}
               </div>
             </div>
           )}

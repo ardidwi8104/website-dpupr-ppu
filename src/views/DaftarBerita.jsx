@@ -58,7 +58,7 @@ const DaftarBerita = () => {
       <Header />
       <Navbar />
 
-      <main className="page-surface">
+      <main className="bg-white">
         <PageHeader
           section="Kabar terbaru"
           title="Berita dinas"
@@ -74,7 +74,7 @@ const DaftarBerita = () => {
               </label>
               <div className="relative mt-2">
                 <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 c-faint"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
@@ -94,18 +94,18 @@ const DaftarBerita = () => {
           </div>
 
           {loading ? (
-            <div className="hair mt-8 bg-paper px-6 py-16 text-center">
-              <p className="text-sm font-medium c-strong">Memuat berita…</p>
+            <div className="hair mt-8 bg-[#f8fafc] px-6 py-16 text-center">
+              <p className="text-sm font-medium text-[#2d3e6e]">Memuat berita…</p>
             </div>
           ) : results.length > 0 ? (
-            <ul className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid gap-px border border-slate-200 bg-slate-50 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((news) => (
-                <li key={news.id} className="bg-surface">
+                <li key={news.id} className="bg-white">
                   <Link
                     href={`/berita/${news.id}`}
                     className="group flex h-full flex-col"
                   >
-                    <div className="aspect-[4/3] overflow-hidden bg-paper-deep">
+                    <div className="aspect-[4/3] overflow-hidden bg-[#f8fafc]">
                       {news.image ? (
                         <img
                           src={news.image}
@@ -119,13 +119,13 @@ const DaftarBerita = () => {
                         {news.date}
                         {news.location ? <span> · {news.location}</span> : null}
                       </p>
-                      <h2 className="mt-2 line-clamp-2 text-base font-semibold leading-snug c-strong">
+                      <h2 className="mt-2 line-clamp-2 text-base font-semibold leading-snug text-[#2d3e6e]">
                         {news.title}
                       </h2>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed c-sub">
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#4b5563]">
                         {excerptOf(news)}
                       </p>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium c-strong transition-colors group-hover:c-accent">
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
                         Baca
                         <ArrowRight
                           className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -139,13 +139,13 @@ const DaftarBerita = () => {
               ))}
             </ul>
           ) : (
-            <div className="hair mt-8 bg-paper px-6 py-16 text-center">
-              <p className="text-sm font-medium c-strong">
+            <div className="hair mt-8 bg-[#f8fafc] px-6 py-16 text-center">
+              <p className="text-sm font-medium text-[#2d3e6e]">
                 {query.trim()
                   ? 'Tidak ada berita yang cocok dengan pencarian.'
                   : 'Belum ada berita yang dipublikasikan.'}
               </p>
-              <p className="mt-1 text-sm c-sub">
+              <p className="mt-1 text-sm text-[#4b5563]">
                 Berita akan tampil di sini setelah diterbitkan melalui panel admin.
               </p>
             </div>
@@ -154,7 +154,7 @@ const DaftarBerita = () => {
           <div className="hair-t mt-10 pt-6">
             <Link
               href="/"
-              className="inline-flex min-h-9 items-center gap-2 text-sm font-medium c-strong transition-colors hover:c-accent"
+              className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-[#2d3e6e] transition-colors hover:text-[#fbc02d]"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Kembali ke beranda

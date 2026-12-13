@@ -38,10 +38,10 @@ export default function AppShell({ children }) {
 
   if (!mounted) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper">
+      <div className="flex min-h-screen items-center justify-center bg-white">
         <div className="flex items-center gap-3">
           <img src="/logo/logo PU.png" alt="" className="h-8 w-8 object-contain opacity-70" />
-          <span className="text-sm font-medium text-ink">DPUPR PPU</span>
+          <span className="text-sm font-medium text-[#2D3E6E]">DPUPR PPU</span>
         </div>
       </div>
     );

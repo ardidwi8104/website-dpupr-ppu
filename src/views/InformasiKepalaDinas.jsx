@@ -5,15 +5,15 @@ import KepalaDinas from '../components/KepalaDinas';
 
 function InformasiKepalaDinas() {
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
+    <div className="flex min-h-screen flex-col bg-[#f8fafc]">
       <Header />
       <Navbar />
 
       <main className="flex-grow">
-        <div className="border-b border-line bg-ink">
+        <div className="border-b border-slate-200 bg-[#2d3e6e]">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-            <p className="flex items-center gap-3 text-sm font-medium text-gold">
-              <span className="h-px w-8 bg-gold" aria-hidden="true" />
+            <p className="flex items-center gap-3 text-sm font-medium text-[#fbc02d]">
+              <span className="h-px w-8 bg-[#fbc02d]" aria-hidden="true" />
               Profil
             </p>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">

@@ -14,25 +14,25 @@ const JamLayanan = () => {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="text-lg font-semibold text-ink">Jadwal pelayanan PPID</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        <h2 className="text-lg font-semibold text-[#2d3e6e]">Jadwal pelayanan PPID</h2>
+        <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">
           Layanan informasi publik dibuka pada hari kerja di kantor DPUPR Kabupaten Penajam Paser
           Utara.
         </p>
       </section>
 
-      <dl className="divide-y divide-line border-y border-line">
+      <dl className="divide-y divide-slate-200 border-y border-slate-200">
         {schedule.map((item) => (
           <div key={item.day} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
-            <dt className="text-sm font-medium text-ink">{item.day}</dt>
-            <dd className="text-sm font-semibold tabular-nums text-ink-soft">{item.time}</dd>
+            <dt className="text-sm font-medium text-[#2d3e6e]">{item.day}</dt>
+            <dd className="text-sm font-semibold tabular-nums text-[#4b5563]">{item.time}</dd>
           </div>
         ))}
       </dl>
 
-      <aside className="border-l-2 border-gold bg-paper px-5 py-4">
-        <h2 className="text-sm font-semibold text-ink">Catatan layanan</h2>
-        <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink-soft">
+      <aside className="border-l-2 border-[#fbc02d] bg-[#f8fafc] px-5 py-4">
+        <h2 className="text-sm font-semibold text-[#2d3e6e]">Catatan layanan</h2>
+        <ul className="mt-2 space-y-2 text-sm leading-relaxed text-[#4b5563]">
           {notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
