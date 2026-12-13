@@ -38,7 +38,7 @@ const ListSection = ({ title, items }) => (
 const KepalaDinas = () => {
   return (
     <section className="bg-slate-50 py-12 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <p className="text-sm font-medium text-[#fbc02d]">Profil pejabat</p>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#2d3e6e] sm:text-3xl">
           Plt. Kepala Dinas

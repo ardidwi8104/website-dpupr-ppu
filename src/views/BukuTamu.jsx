@@ -77,16 +77,18 @@ const BukuTamu = () => {
 
   return (
     <>
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main className="bg-white">
+      <main className="bg-white animate-fadeInUp">
         <PageHeader
           title="Buku Tamu Digital"
           description="Catat kunjungan Anda ke Dinas Pekerjaan Umum dan Penataan Ruang Kabupaten Penajam Paser Utara."
         />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:px-8 lg:py-16">
 
             <section aria-labelledby="form-title" className="sheet rounded-xl p-6 sm:p-8">

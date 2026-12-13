@@ -146,9 +146,11 @@ const DynamicPage = function DynamicPage() {
     if (loading) {
     return (
       <>
-        <Header />
-        <Navbar />
-        <main className="bg-white flex min-h-[60vh] items-center justify-center px-4 py-16">
+        <div className="sticky top-0 z-50">
+          <Header />
+          <Navbar />
+        </div>
+        <main className="bg-white animate-fadeInUp flex min-h-[60vh] items-center justify-center px-4 py-16">
           <p className="text-sm font-medium text-[#2d3e6e]">Memuat halaman…</p>
         </main>
         <Footer />
@@ -159,9 +161,11 @@ const DynamicPage = function DynamicPage() {
   if (!pageData || !pageData.isPublished) {
     return (
       <>
-        <Header />
-        <Navbar />
-        <main className="bg-white flex min-h-[60vh] items-center justify-center px-4 py-16">
+        <div className="sticky top-0 z-50">
+          <Header />
+          <Navbar />
+        </div>
+        <main className="bg-white animate-fadeInUp flex min-h-[60vh] items-center justify-center px-4 py-16">
           <div className="max-w-md text-center">
             <p className="meta">Halaman</p>
             <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#2d3e6e]">
@@ -268,10 +272,12 @@ const DynamicPage = function DynamicPage() {
 
   return (
     <>
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main className="bg-white">
+      <main className="bg-white animate-fadeInUp">
         <PageHeader
           section={categoryLabels[category] || 'Informasi'}
           title={pageData.title || pageData.name}
@@ -282,7 +288,7 @@ const DynamicPage = function DynamicPage() {
         />
 
         <section className="py-12 sm:py-16">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-8">
             <div>{renderContentBlocks()}</div>
           </div>
         </section>

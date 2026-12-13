@@ -42,7 +42,7 @@ const Login = () => {
   };
 
   return (
-    <main className="flex min-h-screen bg-[#f8fafc]">
+    <main className="animate-fadeInUp flex min-h-screen bg-[#f8fafc]">
       {/* Brand panel */}
       <aside className="relative hidden w-[46%] flex-col justify-between bg-[#1e2b4d] p-12 text-white lg:flex">
         <div className="flex items-center gap-3">

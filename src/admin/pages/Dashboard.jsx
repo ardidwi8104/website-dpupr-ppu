@@ -70,7 +70,7 @@ const Dashboard = () => {
     <div className="flex min-h-screen bg-[#f8fafc]">
       <Sidebar isMobileOpen={isMobileMenuOpen} setIsMobileOpen={setIsMobileMenuOpen} />
       
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 animate-fadeInUp">
         <AdminHeader 
           title="Dashboard Administrator" 
           subtitle="Selamat datang di panel admin DPUPR PPU"

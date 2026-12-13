@@ -89,16 +89,18 @@ const TrackingPengaduan = () => {
 
   return (
     <>
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main className="bg-white">
+      <main className="bg-white animate-fadeInUp">
         <PageHeader
           title="Tracking Pengaduan"
           description="Lacak status pengaduan Anda menggunakan kode tiket yang diberikan saat formulir berhasil dikirim."
         />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="flex flex-col lg:grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-end">
 
             <div>
@@ -113,7 +115,7 @@ const TrackingPengaduan = () => {
               </div>
 
               <section className="py-12 sm:py-16">
-                <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                <div className="w-full px-4 sm:px-6 lg:px-8">
                   <div className="border border-slate-200 bg-[#f8fafc] p-6 sm:p-8 rounded-md">
                     <form onSubmit={handleSearch} className="space-y-5">
                       <div>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white px-6">
+    <main className="animate-fadeInUp flex min-h-screen items-center justify-center bg-white px-6">
       <div className="max-w-md text-center">
         <p className="text-sm font-medium text-[#FBC02D]">404</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#2D3E6E]">Halaman tidak ditemukan</h1>

@@ -18,11 +18,11 @@ const socialLinks = [
 const Footer = () => {
   return (
     <footer className="bg-[#1e2b4d] text-white">
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div className="w-full px-4 pt-10 sm:px-6 lg:px-8">
         <div className="rule-road w-full opacity-80" aria-hidden="true" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="w-full px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr_1fr]">
           <div>
             <div className="inline-flex bg-white p-2.5">
@@ -118,7 +118,7 @@ const Footer = () => {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="flex w-full flex-col gap-2 px-4 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© 2026 Dinas Pekerjaan Umum dan Penataan Ruang Kabupaten Penajam Paser Utara</p>
         </div>
       </div>

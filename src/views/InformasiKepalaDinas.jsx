@@ -6,12 +6,14 @@ import KepalaDinas from '../components/KepalaDinas';
 function InformasiKepalaDinas() {
   return (
     <div className="flex min-h-screen flex-col bg-[#f8fafc]">
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main className="flex-grow">
+      <main className="flex-grow animate-fadeInUp">
         <div className="border-b border-slate-200 bg-[#2d3e6e]">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
             <p className="flex items-center gap-3 text-sm font-medium text-[#fbc02d]">
               <span className="h-px w-8 bg-[#fbc02d]" aria-hidden="true" />
               Profil

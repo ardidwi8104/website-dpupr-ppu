@@ -3,7 +3,7 @@ import Link from 'next/link';
 const PageHeader = ({ section, title, description, breadcrumb = [] }) => {
   return (
     <header className="page-surface hair-b">
-      <div className="mx-auto max-w-7xl px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8">
+      <div className="w-full px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li>

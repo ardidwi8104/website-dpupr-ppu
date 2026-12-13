@@ -170,7 +170,7 @@ const ManajemenEksporDanBackup = () => {
     <div className="flex min-h-screen bg-[#F8FAFC]">
       <Sidebar isMobileOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
 
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 animate-fadeInUp">
         <AdminHeader
           title="Manajemen Ekspor & Backup"
           subtitle="Kelola backup dan ekspor data website DPUPR PPU"
@@ -319,20 +319,12 @@ const ManajemenEksporDanBackup = () => {
         </div>
       </div>
 
-<<<<<<< HEAD
       <PopupBerhasil
         isOpen={showBackupSuccess}
         message={successMessage}
         type="success"
         onClose={() => setShowBackupSuccess(false)}
       />
-=======
-      {showBackupSuccess && (
-        <PopupBerhasil
-          onClose={() => setShowBackupSuccess(false)}
-        />
-      )}
->>>>>>> fe9dc40279f31ce17ab516ef48a2b8c984cd4bf0
     </div>
   );
 };

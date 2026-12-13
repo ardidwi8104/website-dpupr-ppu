@@ -1,11 +1,9 @@
 import Link from 'next/link';
-import { LockKeyhole, Mail, MapPin } from 'lucide-react';
-import ThemeToggle from '@/components/ThemeToggle';
 
 const Header = () => {
   return (
     <header className="page-surface hair-b">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="flex w-full items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex min-w-0 items-center gap-3">
           <img
             src="/logo/logo PUPR.png"
@@ -25,25 +23,6 @@ const Header = () => {
             </span>
           </span>
         </Link>
-
-        <div className="flex flex-shrink-0 items-center gap-2 sm:gap-3">
-          <div className="hidden items-center gap-5 lg:flex">
-            <span className="flex items-center gap-1.5 text-xs text-[#4b5563]">
-              <MapPin className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              Jl. Provinsi KM 09, Nipah-nipah
-            </span>
-            <a
-              href="mailto:puprpenajamkab@gmail.com"
-              className="flex items-center gap-1.5 text-xs text-[#4b5563] transition-colors hover:text-[#2d3e6e]"
-            >
-              <Mail className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              puprpenajamkab@gmail.com
-            </a>
-            <span className="v-rule h-6" aria-hidden="true" />
-          </div>
-
-          <ThemeToggle />
-        </div>
       </div>
     </header>
   );

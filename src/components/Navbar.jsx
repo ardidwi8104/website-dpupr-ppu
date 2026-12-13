@@ -93,8 +93,8 @@ const Navbar = () => {
     }`;
 
   return (
-    <nav ref={navRef} className="page-surface hair-b sticky top-0 z-50">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <nav ref={navRef} className="page-surface hair-b">
+      <div className="flex w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center">
           <Link href="/" className={linkClass(pathname === '/')}>
             Beranda
@@ -203,7 +203,7 @@ const Navbar = () => {
 
       {isOpen && (
         <div className="page-surface hair-t lg:hidden">
-          <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
+          <div className="w-full px-4 py-2 sm:px-6">
             <Link
               href="/"
               className="row-hover-deep flex h-10 items-center rounded px-3 text-sm font-medium text-[#2d3e6e]"

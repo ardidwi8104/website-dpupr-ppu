@@ -55,10 +55,12 @@ const DaftarBerita = () => {
 
   return (
     <>
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main className="bg-white">
+      <main className="bg-white animate-fadeInUp">
         <PageHeader
           section="Kabar terbaru"
           title="Berita dinas"
@@ -66,7 +68,7 @@ const DaftarBerita = () => {
           breadcrumb={[{ label: 'Berita' }]}
         />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="w-full max-w-sm">
               <label htmlFor="cari-berita" className="meta">

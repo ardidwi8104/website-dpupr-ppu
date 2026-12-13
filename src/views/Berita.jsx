@@ -75,9 +75,11 @@ const Berita = () => {
     if (loading) {
     return (
       <>
-        <Header />
-        <Navbar />
-        <main className="bg-white flex min-h-[60vh] items-center justify-center px-4 py-16">
+        <div className="sticky top-0 z-50">
+          <Header />
+          <Navbar />
+        </div>
+        <main className="bg-white animate-fadeInUp flex min-h-[60vh] items-center justify-center px-4 py-16">
           <p className="text-sm font-medium text-[#2d3e6e]">Memuat berita…</p>
         </main>
         <Footer />
@@ -88,9 +90,11 @@ const Berita = () => {
   if (!currentNews) {
     return (
       <>
-        <Header />
-        <Navbar />
-        <main className="bg-white flex min-h-[60vh] items-center justify-center px-4 py-16">
+        <div className="sticky top-0 z-50">
+          <Header />
+          <Navbar />
+        </div>
+        <main className="bg-white animate-fadeInUp flex min-h-[60vh] items-center justify-center px-4 py-16">
           <div className="max-w-md text-center">
             <p className="meta">Berita</p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#2d3e6e]">
@@ -112,12 +116,14 @@ const Berita = () => {
 
   return (
     <>
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main className="bg-white">
+      <main className="bg-white animate-fadeInUp">
         <div className="hair-b">
-          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 py-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <li>
@@ -144,7 +150,7 @@ const Berita = () => {
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div className="w-full px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
             <article className="sheet">
               {currentNews.image && (

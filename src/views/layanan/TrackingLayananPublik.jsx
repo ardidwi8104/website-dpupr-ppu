@@ -44,16 +44,18 @@ const TrackingLayananPublik = () => {
 
   return (
     <>
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main className="bg-white">
+      <main className="bg-white animate-fadeInUp">
         <PageHeader
           title="Tracking Layanan Publik"
           description="Data pengajuan layanan publik yang telah dikirim masyarakat, lengkap dengan status dan tindak lanjut dari admin."
         />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="flex flex-col lg:grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-end">
 
             <div>
@@ -69,7 +71,7 @@ const TrackingLayananPublik = () => {
               </div>
 
               <section className="py-12 sm:py-16">
-                <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+                <div className="w-full px-4 sm:px-6 lg:px-8">
                   {isLoading ? (
                     <div className="flex flex-col items-center border border-slate-200 bg-[#f8fafc] px-6 py-16 text-center">
                       <Loader2 className="h-8 w-8 animate-spin text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />

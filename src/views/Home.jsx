@@ -84,10 +84,12 @@ const Home = () => {
 
   return (
     <>
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main>
+      <main className="animate-fadeInUp">
         {/* Hero: video di atas, konten di bawahnya */}
         <section className="relative overflow-hidden bg-[#1e2b4d]">
           <div className="relative z-10 w-full">
@@ -108,7 +110,7 @@ const Home = () => {
           </div>
           <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-[#1e2b4d] via-[#1e2b4d]/40 to-transparent pointer-events-none" />
 
-          <div className="relative z-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 text-white">
+          <div className="relative z-20 w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16 text-white">
             <div className="rule-road w-full opacity-80" aria-hidden="true" />
             <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
@@ -161,7 +163,7 @@ const Home = () => {
 
         {/* Bagian-bagian DPUPR PPU */}
         <section className="bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <div className="w-full px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-12">
               <div>
                 <p className="meta">Tentang kami</p>
@@ -207,7 +209,7 @@ const Home = () => {
 
         {/* Layanan / Pengaduan CTA */}
         <section className="bg-[#1e2b4d] border-t border-white/10">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+          <div className="w-full px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
             <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
               <div>
                 <p className="meta text-[#fbc02d]">Layanan dan pengaduan</p>
@@ -234,7 +236,7 @@ const Home = () => {
 
         {/* Berita */}
         <section className="bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <div className="w-full px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="meta">Kabar terbaru</p>

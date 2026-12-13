@@ -85,8 +85,6 @@ const ManajemenArsip = () => {
 
   const monthsList = getMonthsList();
 
-<<<<<<< HEAD
-=======
   const getArticlesForMonth = (monthKey) => {
     return newsData.filter(item => {
       const dateObj = parseNewsDate(item.date);
@@ -101,13 +99,11 @@ const ManajemenArsip = () => {
   const articlesForSelectedMonth = selectedMonth
     ? (monthsList.find(m => m.monthKey === selectedMonth)?.articles || getArticlesForMonth(selectedMonth))
     : [];
-
->>>>>>> fe9dc40279f31ce17ab516ef48a2b8c984cd4bf0
   return (
     <div className="flex min-h-screen bg-[#F8FAFC]">
       <Sidebar isMobileOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
       
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 animate-fadeInUp">
         <AdminHeader 
           title="Manajemen Arsip Berita" 
           subtitle="Lihat berita berdasarkan bulan dan tahun" 

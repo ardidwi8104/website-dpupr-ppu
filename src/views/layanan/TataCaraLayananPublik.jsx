@@ -17,16 +17,18 @@ const steps = [
 const TataCaraLayananPublik = () => {
   return (
     <>
-      <Header />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Header />
+        <Navbar />
+      </div>
 
-      <main className="bg-white">
+      <main className="bg-white animate-fadeInUp">
         <PageHeader
           title="Tata cara isi Buku Tamu Digital"
           description="Panduan singkat agar data kunjungan Anda tercatat dengan benar, tertib, dan mudah ditindaklanjuti."
         />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="flex flex-col lg:grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-end">
 
             <div>

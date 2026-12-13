@@ -126,7 +126,7 @@ const ManajemenBukuTamu = () => {
     <div className="flex min-h-screen bg-[#F8FAFC]">
       <Sidebar isMobileOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
 
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 animate-fadeInUp">
         <AdminHeader
           title="Manajemen Buku Tamu Digital"
           subtitle="Daftar pengunjung lengkap dengan pemisahan nama & instansi, nomor WhatsApp, serta status"

@@ -3,8 +3,6 @@ export default {
   content: [
     './src/**/*.{js,jsx,mdx}',
   ],
-  // Theme is swapped by toggling `.theme-dark` on the public layout wrapper.
-  darkMode: ['class', '.theme-dark'],
   theme: {
     extend: {
       colors: {

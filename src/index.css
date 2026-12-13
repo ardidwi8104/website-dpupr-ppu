@@ -22,30 +22,6 @@
     --gold-ink: #2d3e6e;
   }
 
-  /*
-   * One theme switch, two neutral ramps. Brand navy and gold never change, so a
-   * dark screen still reads as DPUPR. Semantic variables are scoped to the
-   * public layout wrapper, which keeps the admin screens on their light ramp.
-   */
-  .theme-dark {
-    color-scheme: dark;
-    --page: #0e1220;
-    --paper-deep: #151a29;
-    --surface: #171c2b;
-    --surface-sunken: #121725;
-    --line: rgba(255, 255, 255, 0.12);
-    --line-strong: rgba(255, 255, 255, 0.24);
-    --text: #e8ebf4;
-    --text-strong: #ffffff;
-    --text-soft: #a9b0c4;
-    --text-muted: #8a92a8;
-    --field: #121725;
-    --focus: #fbc02d;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --gold: #fbc02d;
-    --gold-hover: #e5a910;
-    --gold-ink: #fbc02d;
-  }
 
   html {
     scroll-behavior: smooth;
@@ -59,11 +35,6 @@
     background-color: var(--page);
     font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
     text-rendering: optimizeLegibility;
-  }
-
-  /* Keep the scroll background in step with the public theme. */
-  body:has(.theme-dark) {
-    background-color: #0e1220;
   }
 
   * {
@@ -159,12 +130,11 @@
     color: var(--gold-ink);
   }
 
-  /* Mono metadata: dates, codes, counts, addresses */
+  /* Metadata: dates, codes, counts, addresses */
   .meta {
-    font-family: ui-monospace, SFMono-Regular, 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas,
-      monospace;
-    font-size: 11px;
-    line-height: 1rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.35rem;
     font-variant-numeric: tabular-nums;
     color: var(--text-muted);
   }
@@ -204,10 +174,6 @@
     border: 1px solid var(--line);
     background-color: var(--surface);
     box-shadow: 0 10px 28px rgba(45, 62, 110, 0.08);
-  }
-
-  .theme-dark .panel {
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   }
 
   /* Controls */
@@ -389,58 +355,6 @@
   .rich-text-editor br {
     display: block;
     margin: 0.5rem 0;
-  }
-}
-
-@layer utilities {
-  /*
-   * Older screens still use the raw token utilities. Bridge them to the theme
-   * variables so every public view follows the light/dark switch.
-   */
-  .theme-dark .text-ink {
-    color: var(--text);
-  }
-
-  .theme-dark .text-ink-soft {
-    color: var(--text-soft);
-  }
-
-  .theme-dark .text-ink-muted {
-    color: var(--text-muted);
-  }
-
-  .theme-dark .bg-white {
-    background-color: var(--surface);
-  }
-
-  .theme-dark .bg-paper {
-    background-color: var(--surface-sunken);
-  }
-
-  .theme-dark .bg-paper-deep {
-    background-color: var(--paper-deep);
-  }
-
-  .theme-dark .border-line {
-    border-color: var(--line);
-  }
-
-  .theme-dark .divide-line > :not([hidden]) ~ :not([hidden]) {
-    border-color: var(--line);
-  }
-
-  .theme-dark .text-gold-dark {
-    color: var(--gold);
-  }
-
-  .theme-dark .bg-gold {
-    background-color: var(--gold);
-    color: var(--gold-ink);
-  }
-
-  .theme-dark .bg-gold-hover {
-    background-color: var(--gold-hover);
-    color: var(--gold-ink);
   }
 }
 
