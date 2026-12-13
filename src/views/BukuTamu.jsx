@@ -89,7 +89,7 @@ const BukuTamu = () => {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:px-8 lg:py-16">
 
-            <section aria-labelledby="form-title" className="sheet">
+            <section aria-labelledby="form-title" className="sheet rounded-xl p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h2 id="form-title" className="text-xl font-semibold text-[#2d3e6e]">
@@ -224,7 +224,7 @@ const BukuTamu = () => {
               </form>
             </section>
 
-            <aside className="sheet">
+            <aside className="sheet rounded-xl p-6 sm:p-8">
               <h2 className="text-xl font-semibold text-[#2d3e6e]">Kunjungan terakhir</h2>
               <p className="mt-1 text-sm text-[#4b5563]">Lima catatan terbaru yang tersimpan di perangkat ini.</p>
 

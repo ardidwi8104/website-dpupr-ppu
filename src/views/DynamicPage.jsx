@@ -277,7 +277,6 @@ const DynamicPage = function DynamicPage() {
           title={pageData.title || pageData.name}
           description={pageData.description}
           breadcrumb={[
-            { label: 'Beranda' },
             { label: categoryLabels[category] || 'Informasi' },
           ]}
         />

@@ -85,6 +85,24 @@ const ManajemenArsip = () => {
 
   const monthsList = getMonthsList();
 
+<<<<<<< HEAD
+=======
+  const getArticlesForMonth = (monthKey) => {
+    return newsData.filter(item => {
+      const dateObj = parseNewsDate(item.date);
+      return `${dateObj.monthNumber}-${dateObj.year}` === monthKey;
+    }).sort((a, b) => {
+      const dateA = new Date(parseNewsDate(a.date).year, parseNewsDate(a.date).monthNumber - 1, parseNewsDate(a.date).day);
+      const dateB = new Date(parseNewsDate(b.date).year, parseNewsDate(b.date).monthNumber - 1, parseNewsDate(b.date).day);
+      return dateB - dateA;
+    });
+  };
+
+  const articlesForSelectedMonth = selectedMonth
+    ? (monthsList.find(m => m.monthKey === selectedMonth)?.articles || getArticlesForMonth(selectedMonth))
+    : [];
+
+>>>>>>> fe9dc40279f31ce17ab516ef48a2b8c984cd4bf0
   return (
     <div className="flex min-h-screen bg-[#F8FAFC]">
       <Sidebar isMobileOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} />
@@ -147,14 +165,7 @@ const ManajemenArsip = () => {
               </div>
 
               <div>
-                {(monthsList.find(m => m.monthKey === selectedMonth) || {}).articles || newsData.filter(item => {
-                  const dateObj = parseNewsDate(item.date);
-                  return `${dateObj.monthNumber}-${dateObj.year}` === selectedMonth;
-                }).sort((a, b) => {
-                  const dateA = new Date(parseNewsDate(a.date).year, parseNewsDate(a.date).monthNumber - 1, parseNewsDate(a.date).day);
-                  const dateB = new Date(parseNewsDate(b.date).year, parseNewsDate(b.date).monthNumber - 1, parseNewsDate(b.date).day);
-                  return dateB - dateA;
-                }).map((article) => (
+                {articlesForSelectedMonth.map((article) => (
                   <div key={article.id} className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden">
                     <div className="flex flex-col sm:flex-row">
                       <div className="w-full sm:w-40 h-40 flex-shrink-0">

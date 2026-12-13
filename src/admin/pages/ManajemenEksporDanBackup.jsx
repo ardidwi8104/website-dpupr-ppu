@@ -319,12 +319,20 @@ const ManajemenEksporDanBackup = () => {
         </div>
       </div>
 
+<<<<<<< HEAD
       <PopupBerhasil
         isOpen={showBackupSuccess}
         message={successMessage}
         type="success"
         onClose={() => setShowBackupSuccess(false)}
       />
+=======
+      {showBackupSuccess && (
+        <PopupBerhasil
+          onClose={() => setShowBackupSuccess(false)}
+        />
+      )}
+>>>>>>> fe9dc40279f31ce17ab516ef48a2b8c984cd4bf0
     </div>
   );
 };
