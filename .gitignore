@@ -21,3 +21,11 @@ yarn-error.log*
 
 # supabase sql (jangan di-commit)
 supabase/*.sql
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
