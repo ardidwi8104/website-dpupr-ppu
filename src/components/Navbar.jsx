@@ -88,7 +88,7 @@ const Navbar = () => {
 
   const isGroupActive = (items) => items.some((item) => pathname === item.href);
   const linkClass = (active) =>
-    `relative flex h-12 items-center gap-1 px-3 text-sm font-medium transition-colors ${
+    `relative flex h-12 items-center gap-1 px-3 text-lg font-medium transition-colors ${
       active ? 'text-[#2d3e6e]' : 'text-[#4b5563] hover:text-[#2d3e6e]'
     }`;
 
@@ -144,7 +144,7 @@ const Navbar = () => {
                           <li key={item.href}>
                             <Link
                               href={item.href}
-                              className={`flex items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-sm transition-colors ${
+                              className={`flex items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-lg transition-colors ${
                                 pathname === item.href
                                   ? 'bg-[#f8fafc] text-[#2d3e6e]'
                                   : 'text-[#4b5563] row-hover-deep'
@@ -180,7 +180,7 @@ const Navbar = () => {
         <div className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-2 sm:right-6 lg:hidden">
           <Link
             href="/buku-tamu"
-            className="hair text-[#2D3E6E] row-hover hidden items-center gap-1 rounded-md px-3 py-2 text-xs font-medium sm:inline-flex"
+            className="hair text-[#2D3E6E] row-hover hidden items-center gap-1 rounded-md px-3 py-2 text-lg font-medium sm:inline-flex"
           >
             Buku Tamu
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -206,14 +206,14 @@ const Navbar = () => {
           <div className="w-full px-4 py-2 sm:px-6">
             <Link
               href="/"
-              className="row-hover-deep flex h-10 items-center rounded px-3 text-sm font-medium text-[#2d3e6e]"
+              className="row-hover-deep flex h-10 items-center rounded px-3 text-lg font-medium text-[#2d3e6e]"
             >
               Beranda
             </Link>
 
             {menus.map((menu) => (
               <details key={menu.label} className="group hair-t">
-                <summary className="flex h-11 cursor-pointer list-none items-center justify-between px-3 text-sm font-medium text-[#2d3e6e] marker:hidden">
+                <summary className="flex h-11 cursor-pointer list-none items-center justify-between px-3 text-lg font-medium text-[#2d3e6e] marker:hidden">
                   {menu.label}
                   <ChevronDown
                     className="h-4 w-4 text-[#6b7280] transition-transform group-open:rotate-180"
@@ -226,7 +226,7 @@ const Navbar = () => {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="row-hover-deep flex min-h-10 items-center rounded px-5 py-2 text-sm text-[#4b5563]"
+                        className="row-hover-deep flex min-h-10 items-center rounded px-5 py-2 text-lg text-[#4b5563]"
                       >
                         {item.label}
                       </Link>
@@ -238,14 +238,14 @@ const Navbar = () => {
 
             <Link
               href="/berita"
-              className="hair-t flex h-11 items-center px-3 text-sm font-medium text-[#2d3e6e]"
+              className="hair-t flex h-11 items-center px-3 text-lg font-medium text-[#2d3e6e]"
             >
               Berita
             </Link>
 
             <Link
               href="/buku-tamu"
-              className="hair-t flex h-11 items-center px-3 text-sm font-medium text-[#2d3e6e]"
+              className="hair-t flex h-11 items-center px-3 text-lg font-medium text-[#2d3e6e]"
             >
               Buku Tamu
             </Link>

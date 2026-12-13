@@ -97,7 +97,7 @@ const DaftarBerita = () => {
 
           {loading ? (
             <div className="hair mt-8 bg-[#f8fafc] px-6 py-16 text-center">
-              <p className="text-sm font-medium text-[#2d3e6e]">Memuat berita…</p>
+              <p className="text-lg font-medium text-[#2d3e6e]">Memuat berita…</p>
             </div>
           ) : results.length > 0 ? (
             <ul className="mt-8 grid gap-px border border-slate-200 bg-slate-50 sm:grid-cols-2 lg:grid-cols-3">
@@ -121,13 +121,13 @@ const DaftarBerita = () => {
                         {news.date}
                         {news.location ? <span> · {news.location}</span> : null}
                       </p>
-                      <h2 className="mt-2 line-clamp-2 text-base font-semibold leading-snug text-[#2d3e6e]">
+                      <h2 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[#2d3e6e]">
                         {news.title}
                       </h2>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#4b5563]">
+                      <p className="mt-2 line-clamp-3 text-lg leading-relaxed text-[#4b5563]">
                         {excerptOf(news)}
                       </p>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-medium text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
                         Baca
                         <ArrowRight
                           className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -142,12 +142,12 @@ const DaftarBerita = () => {
             </ul>
           ) : (
             <div className="hair mt-8 bg-[#f8fafc] px-6 py-16 text-center">
-              <p className="text-sm font-medium text-[#2d3e6e]">
+              <p className="text-lg font-medium text-[#2d3e6e]">
                 {query.trim()
                   ? 'Tidak ada berita yang cocok dengan pencarian.'
                   : 'Belum ada berita yang dipublikasikan.'}
               </p>
-              <p className="mt-1 text-sm text-[#4b5563]">
+              <p className="mt-1 text-lg text-[#4b5563]">
                 Berita akan tampil di sini setelah diterbitkan melalui panel admin.
               </p>
             </div>
@@ -156,7 +156,7 @@ const DaftarBerita = () => {
           <div className="hair-t mt-10 pt-6">
             <Link
               href="/"
-              className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-[#2d3e6e] transition-colors hover:text-[#fbc02d]"
+              className="inline-flex min-h-9 items-center gap-2 text-lg font-medium text-[#2d3e6e] transition-colors hover:text-[#fbc02d]"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Kembali ke beranda

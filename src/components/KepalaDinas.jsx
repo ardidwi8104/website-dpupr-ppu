@@ -26,8 +26,8 @@ const hobbies = ['Badminton', 'Pickle ball', 'Jogging'];
 
 const ListSection = ({ title, items }) => (
   <section className="border-t border-slate-200 pt-5">
-    <h3 className="text-base font-semibold text-[#2d3e6e]">{title}</h3>
-    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#4b5563]">
+    <h3 className="text-lg font-semibold text-[#2d3e6e]">{title}</h3>
+    <ul className="mt-3 space-y-2 text-lg leading-relaxed text-[#4b5563]">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -39,7 +39,7 @@ const KepalaDinas = () => {
   return (
     <section className="bg-slate-50 py-12 sm:py-16 lg:py-20">
       <div className="w-full px-4 sm:px-6 lg:px-8">
-        <p className="text-sm font-medium text-[#fbc02d]">Profil pejabat</p>
+        <p className="text-lg font-medium text-[#fbc02d]">Profil pejabat</p>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#2d3e6e] sm:text-3xl">
           Plt. Kepala Dinas
         </h2>
@@ -52,10 +52,10 @@ const KepalaDinas = () => {
               className="aspect-[4/5] w-full object-cover"
             />
             <div className="mt-5">
-              <p className="text-base font-semibold leading-snug text-[#2d3e6e]">
+              <p className="text-lg font-semibold leading-snug text-[#2d3e6e]">
                 Muhajir, S.E., S.Kom., M.E., M.Ling.
               </p>
-              <dl className="mt-4 space-y-2 text-sm text-[#4b5563]">
+              <dl className="mt-4 space-y-2 text-lg text-[#4b5563]">
                 <div className="flex justify-between gap-3 border-t border-slate-200 pt-2">
                   <dt className="text-[#6b7280]">Lahir</dt>
                   <dd className="text-right">Balikpapan, 5 Januari 1983</dd>
@@ -74,8 +74,8 @@ const KepalaDinas = () => {
             <ListSection title="Penghargaan" items={awards} />
 
             <section className="border-t border-slate-200 pt-5">
-              <h3 className="text-base font-semibold text-[#2d3e6e]">Hobi</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">{hobbies.join(' · ')}</p>
+              <h3 className="text-lg font-semibold text-[#2d3e6e]">Hobi</h3>
+              <p className="mt-2 text-lg leading-relaxed text-[#4b5563]">{hobbies.join(' · ')}</p>
             </section>
           </div>
         </div>

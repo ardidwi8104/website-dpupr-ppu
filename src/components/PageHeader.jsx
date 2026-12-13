@@ -36,7 +36,7 @@ const PageHeader = ({ section, title, description, breadcrumb = [] }) => {
             </h1>
           </div>
           {description ? (
-            <p className="max-w-md text-sm leading-relaxed text-[#4b5563] lg:pb-1">{description}</p>
+            <p className="max-w-md text-lg leading-relaxed text-[#4b5563] lg:pb-1">{description}</p>
           ) : null}
         </div>
 

@@ -79,7 +79,7 @@ const categoryLabels = {
 
 const EmptyContent = () => (
   <div className="hair mt-8 bg-white px-6 py-12 text-center">
-    <p className="text-sm font-medium text-[#2D3E6E]">
+    <p className="text-lg font-medium text-[#2D3E6E]">
       Konten sedang dalam proses pengembangan.
     </p>
   </div>
@@ -151,7 +151,7 @@ const DynamicPage = function DynamicPage() {
           <Navbar />
         </div>
         <main className="bg-white animate-fadeInUp flex min-h-[60vh] items-center justify-center px-4 py-16">
-          <p className="text-sm font-medium text-[#2d3e6e]">Memuat halaman…</p>
+          <p className="text-lg font-medium text-[#2d3e6e]">Memuat halaman…</p>
         </main>
         <Footer />
       </>
@@ -171,7 +171,7 @@ const DynamicPage = function DynamicPage() {
             <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#2d3e6e]">
               Halaman tidak tersedia
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#4b5563]">
+            <p className="mt-3 text-lg leading-relaxed text-[#4b5563]">
               Halaman yang Anda cari belum dipublikasikan.
             </p>
             <Link

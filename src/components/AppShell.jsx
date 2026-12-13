@@ -26,7 +26,7 @@ export default function AppShell({ children }) {
       <div className="flex min-h-screen items-center justify-center bg-white">
         <div className="flex items-center gap-3">
           <img src="/logo/logo PU.png" alt="" className="h-8 w-8 object-contain opacity-70" />
-          <span className="text-sm font-medium text-[#2D3E6E]">DPUPR PPU</span>
+          <span className="text-lg font-medium text-[#2D3E6E]">DPUPR PPU</span>
         </div>
       </div>
     );

@@ -64,7 +64,7 @@ const TrackingLayananPublik = () => {
                 <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#2d3e6e] sm:text-4xl lg:text-5xl">
                   Tracking Layanan Publik
                 </h1>
-                <p className="mt-4 text-base leading-relaxed text-[#4b5563]">
+                <p className="mt-4 text-lg leading-relaxed text-[#4b5563]">
                   Data pengajuan layanan publik yang telah dikirim masyarakat, lengkap dengan status dan
                   tindak lanjut dari admin.
                 </p>
@@ -76,7 +76,7 @@ const TrackingLayananPublik = () => {
                     <div className="flex flex-col items-center border border-slate-200 bg-[#f8fafc] px-6 py-16 text-center">
                       <Loader2 className="h-8 w-8 animate-spin text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
                       <h2 className="mt-4 text-lg font-semibold text-[#2d3e6e]">Memuat data</h2>
-                      <p className="mt-1 max-w-md text-sm leading-relaxed text-[#6b7280]">
+                      <p className="mt-1 max-w-md text-lg leading-relaxed text-[#6b7280]">
                         Sedang mengambil data pengajuan layanan publik.
                       </p>
                     </div>
@@ -84,8 +84,8 @@ const TrackingLayananPublik = () => {
                     <div role="alert" className="flex gap-3 border border-slate-200 bg-[#f8fafc] p-5">
                       <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fbc02d]" strokeWidth={1.5} aria-hidden="true" />
                       <div>
-                        <h2 className="text-sm font-semibold text-[#2d3e6e]">Gagal memuat data</h2>
-                        <p className="mt-1 text-sm leading-relaxed text-[#6b7280]">
+                        <h2 className="text-lg font-semibold text-[#2d3e6e]">Gagal memuat data</h2>
+                        <p className="mt-1 text-lg leading-relaxed text-[#6b7280]">
                           {errorMessage}
                         </p>
                       </div>
@@ -94,7 +94,7 @@ const TrackingLayananPublik = () => {
                     <div className="flex flex-col items-center border border-dashed border-slate-200 bg-[#f8fafc] px-6 py-16 text-center">
                       <FileSearch className="h-8 w-8 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
                       <h2 className="mt-4 text-lg font-semibold text-[#2d3e6e]">Belum ada pengajuan</h2>
-                      <p className="mt-1 max-w-md text-sm leading-relaxed text-[#6b7280]">
+                      <p className="mt-1 max-w-md text-lg leading-relaxed text-[#6b7280]">
                         Pengajuan layanan publik yang dikirim masyarakat akan muncul di halaman ini.
                       </p>
                     </div>
@@ -107,7 +107,7 @@ const TrackingLayananPublik = () => {
                               (label) => (
                                 <th
                                   key={label}
-                                  className="px-4 py-3 text-left text-xs font-semibold text-[#6b7280]"
+                                  className="px-4 py-3 text-left text-lg font-semibold text-[#6b7280]"
                                 >
                                   {label}
                                 </th>
@@ -120,23 +120,23 @@ const TrackingLayananPublik = () => {
                             const status = item.status || 'prosed';
                             return (
                               <tr key={item.id} className="align-top transition-colors bg-[#f8fafc]">
-                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#6b7280]">
+                                <td className="whitespace-nowrap px-4 py-3 text-lg text-[#6b7280]">
                                   <p className="flex items-center gap-1.5">
                                     <Clock3 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                                     {item.tanggal}
                                   </p>
-                                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#6b7280]">
+                                  <p className="mt-0.5 flex items-center gap-1.5 text-lg text-[#6b7280]">
                                     <CalendarDays className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                                     {item.jam}
                                   </p>
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-[#2d3e6e]">
+                                <td className="whitespace-nowrap px-4 py-3 text-lg font-medium text-[#2d3e6e]">
                                   {item.nama}
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#6b7280]">
+                                <td className="whitespace-nowrap px-4 py-3 text-lg text-[#6b7280]">
                                   {item.instansi}
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#6b7280]">
+                                <td className="whitespace-nowrap px-4 py-3 text-lg text-[#6b7280]">
                                   {item.whatsappLink ? (
                                     <a
                                       href={item.whatsappLink}
@@ -150,21 +150,21 @@ const TrackingLayananPublik = () => {
                                     item.nomorHp
                                   )}
                                 </td>
-                                <td className="min-w-[220px] px-4 py-3 text-sm text-[#6b7280]">
+                                <td className="min-w-[220px] px-4 py-3 text-lg text-[#6b7280]">
                                   {item.keperluan}
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm">
+                                <td className="whitespace-nowrap px-4 py-3 text-lg">
                                   <span className={statusClassMap[status] || 'dot-prosed text-prosed-soft'}>
                                     {statusLabelMap[status] || statusLabelMap.prosed}
                                   </span>
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-sm text-[#6b7280]">
+                                <td className="whitespace-nowrap px-4 py-3 text-lg text-[#6b7280]">
                                   {(item.hasBukti ?? Boolean(item.buktiFileData || item.suratFileData)) ? 'Tersedia' : '-'}
                                 </td>
-                                <td className="min-w-[240px] px-4 py-3 text-sm text-[#6b7280]">
+                                <td className="min-w-[240px] px-4 py-3 text-lg text-[#6b7280]">
                                   {status !== 'prosed' && item.adminNote ? item.adminNote : '-'}
                                 </td>
-                                <td className="min-w-[180px] px-4 py-3 text-sm text-[#6b7280]">
+                                <td className="min-w-[180px] px-4 py-3 text-lg text-[#6b7280]">
                                   {status !== 'prosed' && item.assignedFormLink ? (
                                     <a
                                       href={item.assignedFormLink}
@@ -190,8 +190,8 @@ const TrackingLayananPublik = () => {
             </div>
 
             <aside className="bg-[#f8fafc] p-6 sm:p-10 rounded-md">
-              <h2 className="text-base font-semibold text-[#2d3e6e]">Cara melacak</h2>
-              <p className="mt-1 text-sm text-[#4b5563]">Gunakan kode tiket dari pengiriman formulir Anda untuk melacak status pengajuan.</p>
+              <h2 className="text-lg font-semibold text-[#2d3e6e]">Cara melacak</h2>
+              <p className="mt-1 text-lg text-[#4b5563]">Gunakan kode tiket dari pengiriman formulir Anda untuk melacak status pengajuan.</p>
               <div className="mt-4">
                 <div className="flex gap-2">
                   <select className="field pl-9">

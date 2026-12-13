@@ -118,7 +118,7 @@ const Home = () => {
                 <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                   Dinas Pekerjaan Umum dan Penataan Ruang
                 </h1>
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75">
+                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
                   Melayani pembangunan infrastruktur, penataan ruang, dan layanan publik
                   untuk masyarakat Penajam Paser Utara.
                 </p>
@@ -148,8 +148,8 @@ const Home = () => {
                             <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                           </span>
                           <span className="min-w-0">
-                            <span className="block text-sm font-medium text-white">{item.title}</span>
-                            <span className="mt-0.5 block text-xs leading-relaxed text-white/60">{item.desc}</span>
+                            <span className="block text-lg font-medium text-white">{item.title}</span>
+                            <span className="mt-0.5 block text-lg leading-relaxed text-white/60">{item.desc}</span>
                           </span>
                         </Link>
                       </li>
@@ -170,13 +170,13 @@ const Home = () => {
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#2d3e6e] sm:text-3xl">
                   Bagian-bagian DPUPR PPU
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4b5563]">
+                <p className="mt-2 max-w-2xl text-lg leading-relaxed text-[#4b5563]">
                   Struktur organisasi, tugas fungsi, bidang kerja, dan layanan yang kami sediakan.
                 </p>
               </div>
               <Link
                 href="/profil/tupoksi"
-                className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#2d3e6e] transition-colors hover:text-[#fbc02d]"
+                className="inline-flex min-h-10 items-center gap-2 text-lg font-medium text-[#2d3e6e] transition-colors hover:text-[#fbc02d]"
               >
                 Lihat semua
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -192,10 +192,10 @@ const Home = () => {
                       <Icon className="h-6 w-6 text-[#fbc02d]" strokeWidth={1.5} aria-hidden="true" />
                     </div>
                     <h3 className="text-lg font-semibold text-[#2d3e6e]">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">{item.desc}</p>
+                    <p className="mt-2 text-lg leading-relaxed text-[#4b5563]">{item.desc}</p>
                     <Link
                       href={item.href}
-                      className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[#fbc02d] hover:text-[#2d3e6e]"
+                      className="mt-5 inline-flex items-center gap-1 text-lg font-medium text-[#fbc02d] hover:text-[#2d3e6e]"
                     >
                       Selengkapnya
                       <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -216,7 +216,7 @@ const Home = () => {
                 <h2 className="mt-3 max-w-2xl text-[24px] font-medium leading-tight tracking-[-0.02em] text-white sm:text-3xl">
                   Butuh layanan atau ingin menyampaikan pengaduan?
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/70">
+                <p className="mt-3 max-w-xl text-lg leading-relaxed text-white/70">
                   Mulai dari panduan pengisian, pelacakan status, hingga kanal pengaduan resmi.
                 </p>
               </div>
@@ -243,13 +243,13 @@ const Home = () => {
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#2d3e6e] sm:text-3xl">
                   Berita dinas
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4b5563]">
+                <p className="mt-2 max-w-2xl text-lg leading-relaxed text-[#4b5563]">
                   Informasi kegiatan, program, dan layanan DPUPR Kabupaten Penajam Paser Utara.
                 </p>
               </div>
               <Link
                 href="/berita"
-                className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#2d3e6e] transition-colors hover:text-[#fbc02d]"
+                className="inline-flex min-h-10 items-center gap-2 text-lg font-medium text-[#2d3e6e] transition-colors hover:text-[#fbc02d]"
               >
                 Lihat semua berita
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -259,8 +259,8 @@ const Home = () => {
             {visibleNews.length === 0 ? (
               <div className="hair mt-8 bg-[#f8fafc] px-6 py-16 text-center">
                 <Newspaper className="mx-auto h-10 w-10 text-[#6b7280]" strokeWidth={1.25} aria-hidden="true" />
-                <p className="mt-4 text-sm font-medium text-[#2d3e6e]">Belum ada berita yang dipublikasikan.</p>
-                <p className="mt-1 text-sm text-[#4b5563]">Berita akan tampil di sini setelah diterbitkan.</p>
+                <p className="mt-4 text-lg font-medium text-[#2d3e6e]">Belum ada berita yang dipublikasikan.</p>
+                <p className="mt-1 text-lg text-[#4b5563]">Berita akan tampil di sini setelah diterbitkan.</p>
               </div>
             ) : (
               <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
@@ -279,8 +279,8 @@ const Home = () => {
                       <h3 className="mt-3 text-xl font-semibold leading-snug text-[#2d3e6e] group-hover:text-[#fbc02d] transition-colors">
                         {leadNews.title}
                       </h3>
-                      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#4b5563]">{excerptOf(leadNews)}</p>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
+                      <p className="mt-3 line-clamp-3 text-lg leading-relaxed text-[#4b5563]">{excerptOf(leadNews)}</p>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-lg font-medium text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
                         Baca selengkapnya
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
                       </span>
@@ -299,16 +299,16 @@ const Home = () => {
                           {news.date}
                           {news.location ? <span> · {news.location}</span> : null}
                         </p>
-                        <h3 className="mt-2 line-clamp-2 text-base font-semibold leading-snug text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
+                        <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
                           {news.title}
                         </h3>
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#4b5563]">{excerptOf(news)}</p>
+                        <p className="mt-2 line-clamp-2 text-lg leading-relaxed text-[#4b5563]">{excerptOf(news)}</p>
                       </div>
                     </Link>
                   ))}
                   {otherNews.length === 0 && leadNews && (
                     <div className="hair flex flex-1 items-center justify-center bg-[#f8fafc] p-6 text-center">
-                      <p className="text-sm text-[#4b5563]">Berita lainnya akan tampil di sini.</p>
+                      <p className="text-lg text-[#4b5563]">Berita lainnya akan tampil di sini.</p>
                     </div>
                   )}
                 </div>

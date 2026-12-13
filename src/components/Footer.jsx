@@ -35,8 +35,8 @@ const Footer = () => {
             <h2 className="mt-5 text-lg font-medium leading-snug">
               Dinas Pekerjaan Umum dan Penataan Ruang
             </h2>
-            <p className="mt-1 text-sm text-white/65">Kabupaten Penajam Paser Utara</p>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-white/60">
+            <p className="mt-1 text-lg text-white/65">Kabupaten Penajam Paser Utara</p>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-white/60">
               Membangun infrastruktur dan menata ruang wilayah yang andal, merata, dan berkelanjutan
               untuk masyarakat Penajam Paser Utara.
             </p>
@@ -49,7 +49,7 @@ const Footer = () => {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-8 items-center text-sm text-white/70 transition-colors hover:text-[#fbc02d]"
+                    className="inline-flex min-h-8 items-center text-lg text-white/70 transition-colors hover:text-[#fbc02d]"
                   >
                     {link.label}
                   </Link>
@@ -60,7 +60,7 @@ const Footer = () => {
 
           <div>
             <h3 className="meta text-white/45">Kontak</h3>
-            <ul className="mt-4 space-y-3 text-sm text-white/70">
+            <ul className="mt-4 space-y-3 text-lg text-white/70">
               <li className="flex items-start gap-2.5">
                 <MapPin
                   className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#fbc02d]"
@@ -118,7 +118,7 @@ const Footer = () => {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="flex w-full flex-col gap-2 px-4 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="flex w-full flex-col gap-2 px-4 py-5 text-lg text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© 2026 Dinas Pekerjaan Umum dan Penataan Ruang Kabupaten Penajam Paser Utara</p>
         </div>
       </div>

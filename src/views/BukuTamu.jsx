@@ -97,7 +97,7 @@ const BukuTamu = () => {
                   <h2 id="form-title" className="text-xl font-semibold text-[#2d3e6e]">
                     Formulir kunjungan
                   </h2>
-                  <p className="mt-1 text-sm text-[#4b5563]">
+                  <p className="mt-1 text-lg text-[#4b5563]">
                     Isian bertanda wajib perlu dilengkapi sebelum mengirim.
                   </p>
                 </div>
@@ -107,7 +107,7 @@ const BukuTamu = () => {
               {submitted && (
                 <div
                   role="status"
-                  className="mt-6 rounded-lg sheet-mt border border-slate-200 bg-[#f8fafc] px-4 py-3 text-sm text-[#2d3e6e]"
+                  className="mt-6 rounded-lg sheet-mt border border-slate-200 bg-[#f8fafc] px-4 py-3 text-lg text-[#2d3e6e]"
                 >
                   Buku tamu berhasil dikirim. Terima kasih.
                 </div>
@@ -116,7 +116,7 @@ const BukuTamu = () => {
               {errorMessage && (
                 <div
                   role="alert"
-                  className="mt-6 rounded-lg sheet-mt border border-slate-200 bg-[#f8fafc] px-4 py-3 text-sm"
+                  className="mt-6 rounded-lg sheet-mt border border-slate-200 bg-[#f8fafc] px-4 py-3 text-lg"
                 >
                   {errorMessage}
                 </div>
@@ -208,10 +208,10 @@ const BukuTamu = () => {
                     id="bukti"
                     type="file"
                     onChange={handleFileChange}
-                    className="mt-2 block w-full text-sm text-[#6b7280] file:mr-3 file:rounded-md file:border-0 file:bg-[#2d3e6e] file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-[#1e2b4d]"
+                    className="mt-2 block w-full text-lg text-[#6b7280] file:mr-3 file:rounded-md file:border-0 file:bg-[#2d3e6e] file:px-3 file:py-2 file:text-lg file:font-medium file:text-white hover:file:bg-[#1e2b4d]"
                   />
                   {formData.buktiName && (
-                    <p className="mt-2 text-xs text-[#6b7280]">Terpilih: {formData.buktiName}</p>
+                    <p className="mt-2 text-lg text-[#6b7280]">Terpilih: {formData.buktiName}</p>
                   )}
                 </div>
 
@@ -228,22 +228,22 @@ const BukuTamu = () => {
 
             <aside className="sheet rounded-xl p-6 sm:p-8">
               <h2 className="text-xl font-semibold text-[#2d3e6e]">Kunjungan terakhir</h2>
-              <p className="mt-1 text-sm text-[#4b5563]">Lima catatan terbaru yang tersimpan di perangkat ini.</p>
+              <p className="mt-1 text-lg text-[#4b5563]">Lima catatan terbaru yang tersimpan di perangkat ini.</p>
 
               <div className="mt-5 divide-hair hair-t">
                 {recentGuests.length > 0 ? (
                   recentGuests.map((tamu) => (
                     <div key={tamu.id} className="py-4">
                       <div className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-[#f8fafc] text-sm font-semibold text-[#2d3e6e]">
+                        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-[#f8fafc] text-lg font-semibold text-[#2d3e6e]">
                           {(tamu.nama || '?').charAt(0).toUpperCase()}
                         </span>
                         <div className="min-w-0">
                           <p className="font-medium text-[#2d3e6e]">{tamu.nama}</p>
-                          {tamu.instansi && <p className="text-sm text-[#6b7280]">{tamu.instansi}</p>}
-                          <p className="mt-1 text-sm text-[#6b7280]">{tamu.keperluan}</p>
+                          {tamu.instansi && <p className="text-lg text-[#6b7280]">{tamu.instansi}</p>}
+                          <p className="mt-1 text-lg text-[#6b7280]">{tamu.keperluan}</p>
                           {tamu.buktiName && (
-                            <p className="mt-1 flex items-center gap-1 text-xs text-[#6b7280]">
+                            <p className="mt-1 flex items-center gap-1 text-lg text-[#6b7280]">
                               <Paperclip className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
                               {tamu.buktiName}
                             </p>

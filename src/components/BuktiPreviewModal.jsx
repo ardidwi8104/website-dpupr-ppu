@@ -44,8 +44,8 @@ const BuktiPreviewModal = ({
       <div className="w-full max-w-6xl bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden">
         <div className="px-4 sm:px-6 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-base sm:text-lg font-bold text-[#2d3e6e] truncate">{title}</h3>
-            {fileName && <p className="text-xs sm:text-sm text-[#4b5563] truncate">{fileName}</p>}
+            <h3 className="text-lg sm:text-lg font-bold text-[#2d3e6e] truncate">{title}</h3>
+            {fileName && <p className="text-lg sm:text-lg text-[#4b5563] truncate">{fileName}</p>}
           </div>
 
           <div className="flex items-center gap-2">
@@ -58,7 +58,7 @@ const BuktiPreviewModal = ({
                 >
                   <ZoomOut className="w-4 h-4" />
                 </button>
-                <span className="text-xs sm:text-sm font-semibold text-[#374151] min-w-[48px] text-center">
+                <span className="text-lg sm:text-lg font-semibold text-[#374151] min-w-[48px] text-center">
                   {Math.round(zoom * 100)}%
                 </span>
                 <button
@@ -112,7 +112,7 @@ const BuktiPreviewModal = ({
             <div className="h-full flex items-center justify-center text-center px-4">
               <div>
                 <p className="text-[#374151] font-semibold mb-1">Preview langsung belum didukung untuk tipe file ini.</p>
-                <p className="text-sm text-[#6b7280]">Silakan unggah PDF atau gambar untuk pengalaman preview terbaik.</p>
+                <p className="text-lg text-[#6b7280]">Silakan unggah PDF atau gambar untuk pengalaman preview terbaik.</p>
               </div>
             </div>
           )}
