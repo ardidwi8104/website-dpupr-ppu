@@ -93,8 +93,8 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
               />
             </span>
             <div>
-              <p className="text-base font-semibold leading-tight">DPUPR PPU</p>
-              <p className="mt-0.5 text-xs text-white/55">Admin panel</p>
+              <p className="text-lg font-semibold leading-tight">DPUPR PPU</p>
+              <p className="mt-0.5 text-lg text-white/55">Admin panel</p>
             </div>
           </div>
         </div>
@@ -111,7 +111,7 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
                     href={item.path}
                     onClick={handleLinkClick}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-lg transition-colors ${
                       isActive
                         ? 'bg-[#FBC02D] font-semibold text-[#1E2B4D]'
                         : 'text-white/70 hover:bg-white/10 hover:text-white'
@@ -130,14 +130,14 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/70 transition-colors hover:bg-red-600/90 hover:text-white"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-lg text-white/70 transition-colors hover:bg-red-600/90 hover:text-white"
           >
             <LogOut className="h-5 w-5 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>Keluar</span>
           </button>
         </div>
 
-        <p className="px-6 pb-5 text-xs text-white/35">© 2026 DPUPR PPU</p>
+        <p className="px-6 pb-5 text-lg text-white/35">© 2026 DPUPR PPU</p>
       </aside>
     </>
   );

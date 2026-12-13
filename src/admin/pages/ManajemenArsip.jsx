@@ -116,7 +116,7 @@ const ManajemenArsip = () => {
               {monthsList.length === 0 ? (
                 <div className="bg-white rounded-xl shadow-md p-6 sm:p-8 text-center">
                   <Calendar className="w-10 h-10 sm:w-12 sm:h-12 mx-auto text-[#9CA3AF] mb-4" />
-                  <p className="text-sm sm:text-base text-[#6B7280]">Belum ada berita yang diarsipkan</p>
+                  <p className="text-lg sm:text-lg text-[#6B7280]">Belum ada berita yang diarsipkan</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
@@ -131,7 +131,7 @@ const ManajemenArsip = () => {
                           <h3 className="text-xl font-bold text-[#2D3E6E]">
                             {month.monthName} {month.year}
                           </h3>
-                          <p className="text-sm text-[#6B7280]">
+                          <p className="text-lg text-[#6B7280]">
                             {month.count} artikel
                           </p>
                         </div>
@@ -172,17 +172,17 @@ const ManajemenArsip = () => {
                         />
                       </div>
                       <div className="flex-1 p-4 sm:p-6">
-                        <div className="flex items-center gap-2 text-[#6B7280] mb-2 text-xs sm:text-sm">
+                        <div className="flex items-center gap-2 text-[#6B7280] mb-2 text-lg sm:text-lg">
                           <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
                           {article.date}
                         </div>
-                        <h3 className="text-base sm:text-lg font-bold text-[#111827] mb-2 line-clamp-2">
+                        <h3 className="text-lg sm:text-lg font-bold text-[#111827] mb-2 line-clamp-2">
                           {article.title}
                         </h3>
-                        <p className="text-[#4B5563] text-xs sm:text-sm line-clamp-2 mb-3">
+                        <p className="text-[#4B5563] text-lg sm:text-lg line-clamp-2 mb-3">
                           {article.excerpt}
                         </p>
-                        <span className="inline-block px-2 sm:px-3 py-1 bg-[#FBC02D] text-[#2D3E6E] text-xs font-semibold rounded-full">
+                        <span className="inline-block px-2 sm:px-3 py-1 bg-[#FBC02D] text-[#2D3E6E] text-lg font-semibold rounded-full">
                           {article.location}
                         </span>
                       </div>

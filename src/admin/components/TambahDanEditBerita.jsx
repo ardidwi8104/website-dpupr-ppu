@@ -270,7 +270,7 @@ const TambahDanEditBerita = ({
               <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-red-700 mb-2">Mohon perbaiki kesalahan berikut:</p>
-                <ul className="list-disc list-inside space-y-1 text-sm text-red-600">
+                <ul className="list-disc list-inside space-y-1 text-lg text-red-600">
                   {Object.values(errors).map((error, idx) => (
                     <li key={idx}>{error}</li>
                   ))}
@@ -279,7 +279,7 @@ const TambahDanEditBerita = ({
             </div>
           )}
           <div>
-            <label className="block text-sm font-semibold text-[#374151] mb-2">
+            <label className="block text-lg font-semibold text-[#374151] mb-2">
               Thumbnail Berita <span className="text-red-500">*</span>
             </label>
             <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-[#FBC02D] transition-colors ${
@@ -304,7 +304,7 @@ const TambahDanEditBerita = ({
                 <div>
                   <Upload className="w-12 h-12 mx-auto text-[#9CA3AF] mb-3" />
                   <p className="text-[#4B5563] mb-2">Klik untuk upload thumbnail</p>
-                  <p className="text-sm text-[#9CA3AF]">PNG, JPG hingga 10MB</p>
+                  <p className="text-lg text-[#9CA3AF]">PNG, JPG hingga 10MB</p>
                 </div>
               )}
               <input
@@ -322,17 +322,17 @@ const TambahDanEditBerita = ({
               </label>
             </div>
             {errors.thumbnail && (
-              <p className="text-sm text-red-600 mt-2 flex items-center gap-1">
+              <p className="text-lg text-red-600 mt-2 flex items-center gap-1">
                 <AlertCircle className="w-4 h-4" />
                 {errors.thumbnail}
               </p>
             )}
-            <p className="text-xs text-[#6B7280] mt-2">
+            <p className="text-lg text-[#6B7280] mt-2">
               Thumbnail akan ditampilkan sebagai gambar pertama di berita
             </p>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-[#374151] mb-2">
+            <label className="block text-lg font-semibold text-[#374151] mb-2">
               Tanggal Berita
             </label>
             <div className="relative">
@@ -344,10 +344,10 @@ const TambahDanEditBerita = ({
                 className="w-full pl-10 pr-4 py-3 border-2 border-[#CBD5E1] rounded-lg focus:border-[#2D3E6E] focus:outline-none"
               />
             </div>
-            <p className="text-sm text-[#6B7280] mt-1">Format: {newNews.date}</p>
+            <p className="text-lg text-[#6B7280] mt-1">Format: {newNews.date}</p>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-[#374151] mb-2">
+            <label className="block text-lg font-semibold text-[#374151] mb-2">
               Judul Berita <span className="text-red-500">*</span>
             </label>
             <input
@@ -362,14 +362,14 @@ const TambahDanEditBerita = ({
               }`}
             />
             {errors.title && (
-              <p className="text-sm text-red-600 mt-2 flex items-center gap-1">
+              <p className="text-lg text-red-600 mt-2 flex items-center gap-1">
                 <AlertCircle className="w-4 h-4" />
                 {errors.title}
               </p>
             )}
           </div>
           <div>
-            <label className="block text-sm font-semibold text-[#374151] mb-2">
+            <label className="block text-lg font-semibold text-[#374151] mb-2">
               Lokasi/Kecamatan <span className="text-red-500">*</span>
             </label>
             <div className="relative">
@@ -397,7 +397,7 @@ const TambahDanEditBerita = ({
               </div>
             </div>
             {errors.location && (
-              <p className="text-sm text-red-600 mt-2 flex items-center gap-1">
+              <p className="text-lg text-red-600 mt-2 flex items-center gap-1">
                 <AlertCircle className="w-4 h-4" />
                 {errors.location}
               </p>
@@ -406,10 +406,10 @@ const TambahDanEditBerita = ({
           <div>
             <div className="flex items-center justify-between mb-3">
               <div>
-                <label className="block text-sm font-semibold text-[#374151]">
+                <label className="block text-lg font-semibold text-[#374151]">
                   Konten Berita <span className="text-red-500">*</span>
                 </label>
-                <p className="text-xs text-[#6B7280] mt-1">
+                <p className="text-lg text-[#6B7280] mt-1">
                   Susun konten dengan teks dan gambar. Ringkasan otomatis diambil dari teks pertama.
                 </p>
               </div>
@@ -417,7 +417,7 @@ const TambahDanEditBerita = ({
                 <button
                   type="button"
                   onClick={() => onAddContentBlock('text')}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-[#2D3E6E] text-white rounded-lg hover:bg-[#1E2B4D] transition-colors text-sm"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-[#2D3E6E] text-white rounded-lg hover:bg-[#1E2B4D] transition-colors text-lg"
                 >
                   <Type className="w-4 h-4" />
                   Teks
@@ -425,7 +425,7 @@ const TambahDanEditBerita = ({
                 <button
                   type="button"
                   onClick={() => onAddContentBlock('image')}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-[#FBC02D] text-[#2D3E6E] rounded-lg hover:bg-[#E5A910] transition-colors text-sm"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-[#FBC02D] text-[#2D3E6E] rounded-lg hover:bg-[#E5A910] transition-colors text-lg"
                 >
                   <ImageIcon className="w-4 h-4" />
                   Gambar
@@ -436,7 +436,7 @@ const TambahDanEditBerita = ({
             {(errors.content || errors.images) && (
               <div className="mb-3 p-3 bg-red-50 border border-red-300 rounded-lg flex gap-2">
                 <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0" />
-                <div className="text-sm text-red-600">
+                <div className="text-lg text-red-600">
                   {errors.content && <p>{errors.content}</p>}
                   {errors.images && <p>{errors.images}</p>}
                 </div>
@@ -451,12 +451,12 @@ const TambahDanEditBerita = ({
                       {block.type === 'text' ? (
                         <>
                           <FileText className="w-5 h-5 text-[#2D3E6E]" />
-                          <span className="font-semibold text-[#374151] text-sm sm:text-base">Blok Teks #{index + 1}</span>
+                          <span className="font-semibold text-[#374151] text-lg sm:text-lg">Blok Teks #{index + 1}</span>
                         </>
                       ) : (
                         <>
                           <ImageIcon className="w-5 h-5 text-[#FBC02D]" />
-                          <span className="font-semibold text-[#374151] text-sm sm:text-base">Blok Gambar #{index + 1}</span>
+                          <span className="font-semibold text-[#374151] text-lg sm:text-lg">Blok Gambar #{index + 1}</span>
                         </>
                       )}
                     </div>
@@ -552,7 +552,7 @@ const TambahDanEditBerita = ({
                         <button
                           type="button"
                           onClick={() => insertHeading(index, 'p')}
-                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-xs font-semibold text-[#374151]"
+                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-lg font-semibold text-[#374151]"
                           title="Paragraf Normal"
                         >
                           P
@@ -578,7 +578,7 @@ const TambahDanEditBerita = ({
                         <button
                           type="button"
                           onClick={() => insertList(index, 'ol-alpha')}
-                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-xs font-bold text-[#374151]"
+                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-lg font-bold text-[#374151]"
                           title="Poin Huruf Kecil (a, b, c)"
                         >
                           abc
@@ -586,7 +586,7 @@ const TambahDanEditBerita = ({
                         <button
                           type="button"
                           onClick={() => insertList(index, 'ol-alpha-upper')}
-                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-xs font-bold text-[#374151]"
+                          className="px-2 py-1 hover:bg-[#F1F5F9] rounded transition-colors text-lg font-bold text-[#374151]"
                           title="Poin Huruf Besar (A, B, C)"
                         >
                           ABC
@@ -649,7 +649,7 @@ const TambahDanEditBerita = ({
                           
                           {showColorPicker[index] && (
                             <div className="absolute top-full left-0 mt-2 p-3 bg-white border-2 border-[#E2E8F0] rounded-lg shadow-lg z-50">
-                              <p className="text-xs font-semibold text-[#374151] mb-2">Pilih Warna Teks:</p>
+                              <p className="text-lg font-semibold text-[#374151] mb-2">Pilih Warna Teks:</p>
                               <div className="grid grid-cols-6 gap-2 mb-3">
                                 {[
                                   { color: '#000000', label: 'Hitam' },
@@ -673,7 +673,7 @@ const TambahDanEditBerita = ({
                                   />
                                 ))}
                               </div>
-                              <p className="text-xs font-semibold text-[#374151] mb-2">Highlight Background:</p>
+                              <p className="text-lg font-semibold text-[#374151] mb-2">Highlight Background:</p>
                               <div className="grid grid-cols-6 gap-2">
                                 {[
                                   { color: '#FEF3C7', label: 'Kuning' },
@@ -695,7 +695,7 @@ const TambahDanEditBerita = ({
                               <button
                                 type="button"
                                 onClick={() => setShowColorPicker(prev => ({ ...prev, [index]: false }))}
-                                className="w-full mt-3 px-3 py-1 bg-[#E2E8F0] hover:bg-[#CBD5E1] rounded text-xs font-semibold"
+                                className="w-full mt-3 px-3 py-1 bg-[#E2E8F0] hover:bg-[#CBD5E1] rounded text-lg font-semibold"
                               >
                                 Tutup
                               </button>
@@ -730,7 +730,7 @@ const TambahDanEditBerita = ({
                         className="rich-text-editor w-full min-h-[200px] max-h-[400px] overflow-y-auto px-4 py-3 rounded-lg border-2 border-[#CBD5E1] focus:border-[#2D3E6E] focus:outline-none transition-colors bg-white"
                         suppressContentEditableWarning
                       />
-                      <p className="text-xs text-[#6B7280] mt-2">
+                      <p className="text-lg text-[#6B7280] mt-2">
                          Pilih teks dan gunakan toolbar untuk format langsung - hasilnya sama seperti di website publik
                       </p>
                     </div>
@@ -755,14 +755,14 @@ const TambahDanEditBerita = ({
                               className="w-full h-full object-contain rounded-lg bg-[#F8FAFC]"
                             />
                             <div className="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
-                              <span className="text-white font-semibold text-sm">Klik untuk ganti gambar</span>
+                              <span className="text-white font-semibold text-lg">Klik untuk ganti gambar</span>
                             </div>
                           </div>
                         ) : (
                           <div className="flex flex-col items-center py-6">
                             <ImageIcon className="w-12 h-12 text-[#9CA3AF] mb-3" />
-                            <p className="text-sm text-[#4B5563] font-semibold">Klik untuk upload gambar</p>
-                            <p className="text-xs text-[#6B7280] mt-1">PNG, JPG, GIF hingga 10MB</p>
+                            <p className="text-lg text-[#4B5563] font-semibold">Klik untuk upload gambar</p>
+                            <p className="text-lg text-[#6B7280] mt-1">PNG, JPG, GIF hingga 10MB</p>
                           </div>
                         )}
                       </label>
@@ -772,7 +772,7 @@ const TambahDanEditBerita = ({
                           value={block.caption || ''}
                           onChange={(e) => onUpdateContentBlock(index, block.content, e.target.value)}
                           placeholder="Caption gambar (opsional)"
-                          className="w-full mt-3 px-4 py-2 rounded-lg border-2 border-[#CBD5E1] focus:border-[#2D3E6E] focus:outline-none transition-colors text-sm"
+                          className="w-full mt-3 px-4 py-2 rounded-lg border-2 border-[#CBD5E1] focus:border-[#2D3E6E] focus:outline-none transition-colors text-lg"
                         />
                       )}
                     </div>

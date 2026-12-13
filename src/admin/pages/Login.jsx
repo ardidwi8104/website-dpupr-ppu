@@ -50,8 +50,8 @@ const Login = () => {
             <img src="/logo/logo PU.png" alt="Logo DPUPR" className="h-full w-full object-contain" />
           </span>
           <div>
-            <p className="text-sm font-semibold leading-tight">DPUPR PPU</p>
-            <p className="text-xs text-white/55">Kabupaten Penajam Paser Utara</p>
+            <p className="text-lg font-semibold leading-tight">DPUPR PPU</p>
+            <p className="text-lg text-white/55">Kabupaten Penajam Paser Utara</p>
           </div>
         </div>
 
@@ -60,13 +60,13 @@ const Login = () => {
           <p className="mt-6 max-w-sm text-2xl font-semibold leading-snug tracking-tight">
             Panel administrasi untuk mengelola berita, konten, dan layanan publik.
           </p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
+          <p className="mt-4 max-w-sm text-lg leading-relaxed text-white/60">
             Akses terbatas untuk administrator dinas. Setiap perubahan langsung tampil di situs
             publik.
           </p>
         </div>
 
-        <p className="text-xs text-white/35">
+        <p className="text-lg text-white/35">
           © 2026 Dinas Pekerjaan Umum dan Penataan Ruang
         </p>
       </aside>
@@ -76,7 +76,7 @@ const Login = () => {
         <div className="w-full max-w-sm">
           <Link
             href="/"
-            className="inline-flex min-h-9 items-center gap-2 text-sm text-[#4b5563] transition-colors hover:text-[#2d3e6e]"
+            className="inline-flex min-h-9 items-center gap-2 text-lg text-[#4b5563] transition-colors hover:text-[#2d3e6e]"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             Kembali ke situs
@@ -89,13 +89,13 @@ const Login = () => {
           <h1 className="mt-8 text-2xl font-semibold tracking-tight text-[#2d3e6e] lg:mt-10">
             Masuk ke panel admin
           </h1>
-          <p className="mt-2 text-sm text-[#4b5563]">
+          <p className="mt-2 text-lg text-[#4b5563]">
             Gunakan akun administrator dinas untuk melanjutkan.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[#2d3e6e]">
+              <label htmlFor="email" className="mb-1.5 block text-lg font-medium text-[#2d3e6e]">
                 Email admin
               </label>
               <input
@@ -106,13 +106,13 @@ const Login = () => {
                 onChange={handleChange}
                 placeholder="admindpuprppu@gmail.com"
                 autoComplete="username"
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#2d3e6e] placeholder:text-[#6b7280] focus:border-[#2d3e6e] focus:outline-none focus:ring-1 focus:ring-[#2d3e6e]"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-lg text-[#2d3e6e] placeholder:text-[#6b7280] focus:border-[#2d3e6e] focus:outline-none focus:ring-1 focus:ring-[#2d3e6e]"
                 required
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-[#2d3e6e]">
+              <label htmlFor="password" className="mb-1.5 block text-lg font-medium text-[#2d3e6e]">
                 Kata sandi
               </label>
               <div className="relative">
@@ -124,7 +124,7 @@ const Login = () => {
                   onChange={handleChange}
                   placeholder="••••••••"
                   autoComplete="current-password"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 pr-11 text-sm text-[#2d3e6e] placeholder:text-[#6b7280] focus:border-[#2d3e6e] focus:outline-none focus:ring-1 focus:ring-[#2d3e6e]"
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 pr-11 text-lg text-[#2d3e6e] placeholder:text-[#6b7280] focus:border-[#2d3e6e] focus:outline-none focus:ring-1 focus:ring-[#2d3e6e]"
                   required
                 />
                 <button
@@ -143,7 +143,7 @@ const Login = () => {
             </div>
 
             {error && (
-              <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+              <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-lg text-red-700">
                 {error}
               </div>
             )}
@@ -151,13 +151,13 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex w-full items-center justify-center rounded-lg bg-[#2d3e6e] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1e2b4d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbc02d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center rounded-lg bg-[#2d3e6e] px-5 py-3 text-lg font-semibold text-white transition-colors hover:bg-[#1e2b4d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbc02d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? 'Memproses…' : 'Masuk'}
             </button>
           </form>
 
-          <p className="mt-8 border-t border-slate-200 pt-5 text-xs leading-relaxed text-[#6b7280]">
+          <p className="mt-8 border-t border-slate-200 pt-5 text-lg leading-relaxed text-[#6b7280]">
             Portal ini hanya untuk administrator sistem. Setiap aktivitas login akan dicatat.
           </p>
         </div>

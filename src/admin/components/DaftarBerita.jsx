@@ -24,7 +24,7 @@ const DaftarBerita = ({ newsData, onPreview, onEdit, onDelete }) => {
   };
 
   const renderContentImage = (imageBlocks) => {
-    if (imageBlocks.length === 0) return <span className="text-xs text-[#9CA3AF]">-</span>;
+    if (imageBlocks.length === 0) return <span className="text-lg text-[#9CA3AF]">-</span>;
     return (
       <div className="flex flex-wrap gap-1.5">
         {imageBlocks.slice(0, 3).map((block, index) => (
@@ -36,7 +36,7 @@ const DaftarBerita = ({ newsData, onPreview, onEdit, onDelete }) => {
           />
         ))}
         {imageBlocks.length > 3 && (
-          <span className="text-xs text-[#6B7280] flex items-center justify-center w-10 h-10 rounded border border-[#E2E8F0]">
+          <span className="text-lg text-[#6B7280] flex items-center justify-center w-10 h-10 rounded border border-[#E2E8F0]">
             +{imageBlocks.length - 3}
           </span>
         )}
@@ -50,25 +50,25 @@ const DaftarBerita = ({ newsData, onPreview, onEdit, onDelete }) => {
           <table className="w-full">
           <thead className="bg-[#F8FAFC] border-b-2 border-[#E2E8F0]">
             <tr>
-              <th className="px-6 py-4 text-left text-sm font-bold text-[#374151] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-lg font-bold text-[#374151] uppercase tracking-wider">
                 Thumbnail
               </th>
-              <th className="px-6 py-4 text-left text-sm font-bold text-[#374151] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-lg font-bold text-[#374151] uppercase tracking-wider">
                 Tanggal
               </th>
-              <th className="px-6 py-4 text-left text-sm font-bold text-[#374151] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-lg font-bold text-[#374151] uppercase tracking-wider">
                 Lokasi
               </th>
-              <th className="px-6 py-4 text-left text-sm font-bold text-[#374151] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-lg font-bold text-[#374151] uppercase tracking-wider">
                 Judul
               </th>
-              <th className="px-6 py-4 text-left text-sm font-bold text-[#374151] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-lg font-bold text-[#374151] uppercase tracking-wider">
                 Konten Teks
               </th>
-              <th className="px-6 py-4 text-center text-sm font-bold text-[#374151] uppercase tracking-wider">
+              <th className="px-6 py-4 text-center text-lg font-bold text-[#374151] uppercase tracking-wider">
                 Konten Gambar
               </th>
-              <th className="px-6 py-4 text-center text-sm font-bold text-[#374151] uppercase tracking-wider">
+              <th className="px-6 py-4 text-center text-lg font-bold text-[#374151] uppercase tracking-wider">
                 Aksi
               </th>
             </tr>
@@ -91,13 +91,13 @@ const DaftarBerita = ({ newsData, onPreview, onEdit, onDelete }) => {
                     />
                   </td>
                   <td className="px-6 py-4">
-                    <p className="text-sm text-[#374151] whitespace-nowrap flex items-center gap-1">
+                    <p className="text-lg text-[#374151] whitespace-nowrap flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
                       {news.date || '-'}
                     </p>
                   </td>
                   <td className="px-6 py-4">
-                    <p className="text-sm text-[#374151] whitespace-nowrap">
+                    <p className="text-lg text-[#374151] whitespace-nowrap">
                       {news.location || '-'}
                     </p>
                   </td>
@@ -109,7 +109,7 @@ const DaftarBerita = ({ newsData, onPreview, onEdit, onDelete }) => {
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <p className="text-sm text-[#4B5563] line-clamp-3 max-w-md text-justify">
+                    <p className="text-lg text-[#4B5563] line-clamp-3 max-w-md text-justify">
                       {getNewsTextContent(news) || '-'}
                     </p>
                   </td>

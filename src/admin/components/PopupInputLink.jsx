@@ -28,7 +28,7 @@ const PopupInputLink = ({
         </div>
 
         <div className="p-6 space-y-2">
-          <label htmlFor="popup-link-url" className="text-sm font-semibold text-[#374151]">
+          <label htmlFor="popup-link-url" className="text-lg font-semibold text-[#374151]">
             URL Link
           </label>
           <input
@@ -41,7 +41,7 @@ const PopupInputLink = ({
               error ? 'border-red-400 bg-red-50 focus:border-red-500' : 'border-[#CBD5E1] focus:border-[#2D3E6E]'
             }`}
           />
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-lg text-red-600">{error}</p>}
         </div>
 
         <div className="bg-[#F8FAFC] border-t border-[#E2E8F0] p-6 flex gap-3">

@@ -87,7 +87,7 @@ const Dashboard = () => {
                 >
                   <div className="flex items-center justify-between">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[#4b5563] text-xs sm:text-sm mb-1 truncate">{stat.label}</p>
+                      <p className="text-[#4b5563] text-lg sm:text-lg mb-1 truncate">{stat.label}</p>
                       <p className="text-2xl sm:text-3xl font-bold text-[#111827]">{stat.value}</p>
                     </div>
                     <div className={`${stat.color} p-3 sm:p-4 rounded-xl flex-shrink-0`}>
@@ -107,8 +107,8 @@ const Dashboard = () => {
               >
                 <Newspaper className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
                 <div className="min-w-0">
-                  <p className="font-bold text-sm sm:text-base">Kelola Berita</p>
-                  <p className="text-xs sm:text-sm text-[#dbeafe] truncate">Tambah, edit, atau hapus berita</p>
+                  <p className="font-bold text-lg sm:text-lg">Kelola Berita</p>
+                  <p className="text-lg sm:text-lg text-[#dbeafe] truncate">Tambah, edit, atau hapus berita</p>
                 </div>
               </button>
               <button
@@ -117,8 +117,8 @@ const Dashboard = () => {
               >
                 <Eye className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
                 <div className="min-w-0">
-                  <p className="font-bold text-sm sm:text-base">Lihat Website</p>
-                  <p className="text-xs sm:text-sm text-[#1e2b4d] truncate">Preview website publik</p>
+                  <p className="font-bold text-lg sm:text-lg">Lihat Website</p>
+                  <p className="text-lg sm:text-lg text-[#1e2b4d] truncate">Preview website publik</p>
                 </div>
               </button>
             </div>
@@ -137,8 +137,8 @@ const Dashboard = () => {
                     className="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded-lg flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-sm sm:text-base text-[#111827] line-clamp-1">{news.title}</h3>
-                    <p className="text-xs sm:text-sm text-[#4b5563]">{news.date}</p>
+                    <h3 className="font-semibold text-lg sm:text-lg text-[#111827] line-clamp-1">{news.title}</h3>
+                    <p className="text-lg sm:text-lg text-[#4b5563]">{news.date}</p>
                   </div>
                 </div>
               ))}

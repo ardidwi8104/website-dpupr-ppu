@@ -29,11 +29,15 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
 
   // Ambil semua blok gambar
   const imageBlocks = (news.contentBlocks && Array.isArray(news.contentBlocks)
-    ? news.contentBlocks.filter(
-        (block) => block.type === 'image' && block.content && block.content.trim() !== ''
-      )
+    ? news.contentBlocks
+        .filter((block) => block.type === 'image' && block.content && block.content.trim() !== '')
+        .map((block) => block.content)
     : []
-  ).concat(news.images && Array.isArray(news.images) ? news.images : []);
+  ).concat(
+    news.images && Array.isArray(news.images)
+      ? news.images.filter((img) => typeof img === 'string' && img.trim() !== '')
+      : []
+  );
 
   // Cek apakah teks pertama dimulai dengan pola lokasi (contoh: "PENAJAM. isi...")
   const hasLocationPrefix = (text) => /^[A-Z\s]+\.\s/.test(stripHtmlTags(text));
@@ -70,12 +74,12 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
           )}
           <div className="flex items-center gap-2 text-[#4B5563] mb-4">
             <Calendar className="w-4 h-4" />
-            <span className="text-sm">{news.date}</span>
+            <span className="text-lg">{news.date}</span>
             {news.location && (
               <>
                 <span className="mx-1">·</span>
                 <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
-                <span className="text-sm">{news.location}</span>
+                <span className="text-lg">{news.location}</span>
               </>
             )}
           </div>

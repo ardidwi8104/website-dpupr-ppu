@@ -24,7 +24,7 @@ const AdminHeader = ({ title, subtitle, onMenuClick }) => {
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-0.5 truncate text-xs text-[#4B5563] sm:text-sm">{subtitle}</p>
+              <p className="mt-0.5 truncate text-lg text-[#4B5563] sm:text-lg">{subtitle}</p>
             )}
           </div>
         </div>
@@ -36,8 +36,8 @@ const AdminHeader = ({ title, subtitle, onMenuClick }) => {
               <User className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </span>
             <div className="hidden md:block">
-              <p className="text-sm font-medium leading-tight text-[#2D3E6E]">{user?.name}</p>
-              <p className="text-xs text-[#6B7280]">{user?.email}</p>
+              <p className="text-lg font-medium leading-tight text-[#2D3E6E]">{user?.name}</p>
+              <p className="text-lg text-[#6B7280]">{user?.email}</p>
             </div>
           </div>
         </div>

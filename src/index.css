@@ -264,7 +264,7 @@
     box-shadow: 0 0 0 1px var(--text);
   }
   .rich-text-editor {
-    font-size: 16px;
+    font-size: 1.125rem;
     line-height: 1.75;
     color: var(--text-soft);
   }

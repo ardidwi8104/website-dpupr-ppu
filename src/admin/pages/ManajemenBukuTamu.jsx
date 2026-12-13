@@ -137,7 +137,7 @@ const ManajemenBukuTamu = () => {
           <div className="bg-white rounded-xl shadow-md p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 className="text-lg sm:text-xl font-bold text-[#111827]">Daftar Pengunjung Masuk</h2>
-              <p className="text-sm text-[#4B5563] mt-1">Total tamu tercatat: {daftarTamu.length}</p>
+              <p className="text-lg text-[#4B5563] mt-1">Total tamu tercatat: {daftarTamu.length}</p>
             </div>
           </div>
 
@@ -145,14 +145,14 @@ const ManajemenBukuTamu = () => {
             <table className="w-full min-w-[1100px] table-fixed">
               <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0]">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#4B5563] w-36">Waktu</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#4B5563] w-44">Nama Pengunjung</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#4B5563] w-40">Instansi</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#4B5563] w-36">WhatsApp</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#4B5563] w-48">Keperluan</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#4B5563] w-32">Status</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[#4B5563] w-28">Bukti</th>
-                  <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-[#4B5563] w-28">Aksi</th>
+                  <th className="px-4 py-3 text-left text-lg font-bold uppercase tracking-wider text-[#4B5563] w-36">Waktu</th>
+                  <th className="px-4 py-3 text-left text-lg font-bold uppercase tracking-wider text-[#4B5563] w-44">Nama Pengunjung</th>
+                  <th className="px-4 py-3 text-left text-lg font-bold uppercase tracking-wider text-[#4B5563] w-40">Instansi</th>
+                  <th className="px-4 py-3 text-left text-lg font-bold uppercase tracking-wider text-[#4B5563] w-36">WhatsApp</th>
+                  <th className="px-4 py-3 text-left text-lg font-bold uppercase tracking-wider text-[#4B5563] w-48">Keperluan</th>
+                  <th className="px-4 py-3 text-left text-lg font-bold uppercase tracking-wider text-[#4B5563] w-32">Status</th>
+                  <th className="px-4 py-3 text-left text-lg font-bold uppercase tracking-wider text-[#4B5563] w-28">Bukti</th>
+                  <th className="px-4 py-3 text-center text-lg font-bold uppercase tracking-wider text-[#4B5563] w-28">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F1F5F9]">
@@ -171,49 +171,49 @@ const ManajemenBukuTamu = () => {
 
                     return (
                       <tr key={t.id} className="hover:bg-[#F8FAFC] align-top">
-                        <td className="px-4 py-3 text-sm text-[#374151]">
+                        <td className="px-4 py-3 text-lg text-[#374151]">
                           <p className="flex items-center gap-1 font-semibold text-[#2D3E6E]">
                             <CalendarDays className="w-3.5 h-3.5" />
                             <span>{waktu.tanggal}</span>
                           </p>
-                          <p className="text-xs text-[#6B7280] mt-0.5 flex items-center gap-1">
+                          <p className="text-lg text-[#6B7280] mt-0.5 flex items-center gap-1">
                             <Clock3 className="w-3.5 h-3.5" />
                             <span>{waktu.jam}</span>
                           </p>
                         </td>
-                        <td className="px-4 py-3 text-sm font-bold text-[#111827]">
+                        <td className="px-4 py-3 text-lg font-bold text-[#111827]">
                           {t.nama}
                         </td>
-                        <td className="px-4 py-3 text-sm text-[#4B5563]">
+                        <td className="px-4 py-3 text-lg text-[#4B5563]">
                           <p className="font-semibold">{t.instansi || '-'}</p>
                         </td>
-                        <td className="px-4 py-3 text-sm">
+                        <td className="px-4 py-3 text-lg">
                           {waLink ? (
                             <a
                               href={waLink}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-green-50 hover:bg-green-100 text-green-700 rounded-lg text-xs font-semibold transition-colors border border-green-200"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-green-50 hover:bg-green-100 text-green-700 rounded-lg text-lg font-semibold transition-colors border border-green-200"
                               title="Hubungi via WhatsApp"
                             >
                               <MessageCircle className="w-4 h-4 text-green-600" />
                               <span>{t.nomorHp}</span>
                             </a>
                           ) : (
-                            <span className="text-[#6B7280] text-xs">{t.nomorHp || '-'}</span>
+                            <span className="text-[#6B7280] text-lg">{t.nomorHp || '-'}</span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-sm text-[#374151]">
+                        <td className="px-4 py-3 text-lg text-[#374151]">
                           <p className="font-semibold text-[#111827]">{t.keperluan}</p>
-                          {t.deskripsi && <p className="text-xs text-[#6B7280] mt-1 line-clamp-2">{t.deskripsi}</p>}
+                          {t.deskripsi && <p className="text-lg text-[#6B7280] mt-1 line-clamp-2">{t.deskripsi}</p>}
                         </td>
-                        <td className="px-4 py-3 text-sm">
-                          <span className={`px-2.5 py-1 rounded-full border text-xs font-semibold uppercase ${statusClassMap[statusVal] || statusClassMap.menunggu}`}>
+                        <td className="px-4 py-3 text-lg">
+                          <span className={`px-2.5 py-1 rounded-full border text-lg font-semibold uppercase ${statusClassMap[statusVal] || statusClassMap.menunggu}`}>
                             {statusVal}
                           </span>
-                          {t.adminNote && <p className="text-xs text-[#6B7280] mt-1 line-clamp-1">{t.adminNote}</p>}
+                          {t.adminNote && <p className="text-lg text-[#6B7280] mt-1 line-clamp-1">{t.adminNote}</p>}
                         </td>
-                        <td className="px-4 py-3 text-sm text-[#374151]">
+                        <td className="px-4 py-3 text-lg text-[#374151]">
                           {t.buktiName ? (
                             <button
                               onClick={() =>
@@ -224,13 +224,13 @@ const ManajemenBukuTamu = () => {
                                   fileName: t.buktiName
                                 })
                               }
-                              className="text-[#2D3E6E] underline text-xs font-semibold hover:text-[#1E2B4D] truncate block max-w-[100px]"
+                              className="text-[#2D3E6E] underline text-lg font-semibold hover:text-[#1E2B4D] truncate block max-w-[100px]"
                               title={t.buktiName}
                             >
                               {t.buktiName}
                             </button>
                           ) : (
-                            <span className="text-xs text-[#9CA3AF]">-</span>
+                            <span className="text-lg text-[#9CA3AF]">-</span>
                           )}
                         </td>
                         <td className="px-4 py-3 text-center">
@@ -279,13 +279,13 @@ const ManajemenBukuTamu = () => {
               <h3 className="text-xl font-bold text-[#2D3E6E]">Detail Buku Tamu</h3>
               <button
                 onClick={() => setViewingItem(null)}
-                className="bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#374151] px-3 py-1.5 rounded-lg text-sm font-semibold"
+                className="bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#374151] px-3 py-1.5 rounded-lg text-lg font-semibold"
               >
                 Tutup
               </button>
             </div>
 
-            <div className="p-5 space-y-3 text-sm text-[#374151]">
+            <div className="p-5 space-y-3 text-lg text-[#374151]">
               <p><strong>Nama Lengkap:</strong> {viewingItem.nama}</p>
               <p><strong>Instansi:</strong> {viewingItem.instansi || '-'}</p>
               <p><strong>Alamat:</strong> {viewingItem.alamat || '-'}</p>
@@ -339,16 +339,16 @@ const ManajemenBukuTamu = () => {
           <div className="bg-white rounded-t-xl sm:rounded-xl shadow-xl w-full max-w-xl max-h-[95vh] overflow-y-auto">
             <div className="p-5 border-b border-[#E2E8F0]">
               <h3 className="text-xl font-bold text-[#2D3E6E]">Edit Status Tamu</h3>
-              <p className="text-sm text-[#4B5563] mt-1">Ubah status dan catatan untuk kunjungan {editingItem.nama}.</p>
+              <p className="text-lg text-[#4B5563] mt-1">Ubah status dan catatan untuk kunjungan {editingItem.nama}.</p>
             </div>
 
             <div className="p-5 space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-[#374151] mb-2">Status</label>
+                <label className="block text-lg font-semibold text-[#374151] mb-2">Status</label>
                 <select
                   value={editStatus}
                   onChange={(e) => setEditStatus(e.target.value)}
-                  className="w-full border border-[#CBD5E1] rounded-lg px-3 py-2.5 text-sm"
+                  className="w-full border border-[#CBD5E1] rounded-lg px-3 py-2.5 text-lg"
                 >
                   <option value="menunggu">Menunggu</option>
                   <option value="diterima">Diterima</option>
@@ -357,26 +357,26 @@ const ManajemenBukuTamu = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-[#374151] mb-2">Catatan Admin</label>
+                <label className="block text-lg font-semibold text-[#374151] mb-2">Catatan Admin</label>
                 <textarea
                   rows={3}
                   value={editNote}
                   onChange={(e) => setEditNote(e.target.value)}
                   placeholder="Catatan tambahan..."
-                  className="w-full border border-[#CBD5E1] rounded-lg px-3 py-2.5 text-sm"
+                  className="w-full border border-[#CBD5E1] rounded-lg px-3 py-2.5 text-lg"
                 />
               </div>
 
               <div className="flex gap-3 pt-2">
                 <button
                   onClick={handleSaveEdit}
-                  className="flex-1 bg-[#2D3E6E] hover:bg-[#1E2B4D] text-white py-2.5 rounded-lg text-sm font-semibold"
+                  className="flex-1 bg-[#2D3E6E] hover:bg-[#1E2B4D] text-white py-2.5 rounded-lg text-lg font-semibold"
                 >
                   Simpan
                 </button>
                 <button
                   onClick={() => setEditingItem(null)}
-                  className="flex-1 bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#374151] py-2.5 rounded-lg text-sm font-semibold"
+                  className="flex-1 bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#374151] py-2.5 rounded-lg text-lg font-semibold"
                 >
                   Batal
                 </button>

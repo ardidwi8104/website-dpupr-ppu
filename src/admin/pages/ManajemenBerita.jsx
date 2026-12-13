@@ -290,12 +290,12 @@ const ManajemenBerita = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0 mb-4 sm:mb-6">
             <h2 className="text-xl sm:text-2xl font-bold text-[#111827]">Daftar Berita</h2>
             <div className="flex items-center gap-3">
-              <span className="bg-[#2D3E6E] text-white px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold">
+              <span className="bg-[#2D3E6E] text-white px-3 sm:px-4 py-2 rounded-lg text-lg font-semibold">
                 Total: {newsData.length} Berita
               </span>
               <button
                 onClick={() => setShowForm(true)}
-                className="flex items-center justify-center gap-2 bg-[#FBC02D] hover:bg-[#E5A910] text-[#2D3E6E] font-semibold px-3 sm:px-4 py-2 rounded-lg transition-colors text-sm"
+                className="flex items-center justify-center gap-2 bg-[#FBC02D] hover:bg-[#E5A910] text-[#2D3E6E] font-semibold px-3 sm:px-4 py-2 rounded-lg transition-colors text-lg"
               >
                 <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
                 <span className="hidden sm:inline">Buat Berita Baru</span>

@@ -21,7 +21,7 @@ const PopupBerhasil = ({ isOpen, message, onClose, type = 'success' }) => {
           <CheckCircle className="w-8 h-8 flex-shrink-0" />
           <div>
             <h2 className="text-lg font-bold">{title}</h2>
-            <p className="text-sm opacity-90">{message}</p>
+            <p className="text-lg opacity-90">{message}</p>
           </div>
           <button
             onClick={onClose}
