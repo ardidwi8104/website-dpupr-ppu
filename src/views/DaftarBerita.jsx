@@ -20,8 +20,11 @@ const excerptOf = (news) => {
   return excerptText || blockText || stripHtmlTags(news.content || '');
 };
 
+const ITEMS_PER_PAGE = 15;
+
 const DaftarBerita = () => {
   const [query, setQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [newsData, setNewsData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -37,7 +40,14 @@ const DaftarBerita = () => {
         if (active) setLoading(false);
       });
 
-    return () => {
+    const totalPages = Math.max(1, Math.ceil(results.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedResults = useMemo(() => {
+    const start = (safePage - 1) * ITEMS_PER_PAGE;
+    return results.slice(start, start + ITEMS_PER_PAGE);
+  }, [results, safePage]);
+
+  return () => {
       active = false;
     };
   }, []);
@@ -46,12 +56,26 @@ const DaftarBerita = () => {
     const keyword = query.trim().toLowerCase();
     if (!keyword) return newsData;
     return newsData.filter((news) => {
-      return (
+      const totalPages = Math.max(1, Math.ceil(results.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedResults = useMemo(() => {
+    const start = (safePage - 1) * ITEMS_PER_PAGE;
+    return results.slice(start, start + ITEMS_PER_PAGE);
+  }, [results, safePage]);
+
+  return (
         news.title?.toLowerCase().includes(keyword) ||
         excerptOf(news).toLowerCase().includes(keyword)
       );
     });
   }, [newsData, query]);
+
+  const totalPages = Math.max(1, Math.ceil(results.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedResults = useMemo(() => {
+    const start = (safePage - 1) * ITEMS_PER_PAGE;
+    return results.slice(start, start + ITEMS_PER_PAGE);
+  }, [results, safePage]);
 
   return (
     <>
@@ -84,7 +108,10 @@ const DaftarBerita = () => {
                   id="cari-berita"
                   type="search"
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setCurrentPage(1);
+                  }}
                   placeholder="Kata kunci"
                   className="field pl-9"
                 />
@@ -100,9 +127,13 @@ const DaftarBerita = () => {
               <p className="text-lg font-medium text-[#2d3e6e]">Memuat berita…</p>
             </div>
           ) : results.length > 0 ? (
-            <ul className="mt-8 grid gap-px border border-slate-200 bg-slate-50 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map((news) => (
-                <li key={news.id} className="bg-white">
+            <>
+              <ul className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+                {paginatedResults.map((news) => (
+                  <li
+                    key={news.id}
+                    className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+                  >
                   <Link
                     href={`/berita/${news.id}`}
                     className="group flex h-full flex-col"
@@ -138,8 +169,54 @@ const DaftarBerita = () => {
                     </div>
                   </Link>
                 </li>
-              ))}
-            </ul>
+                ))}
+              </ul>
+
+              {totalPages > 1 && (
+                <nav
+                  aria-label="Navigasi halaman berita"
+                  className="mt-10 flex flex-wrap items-center justify-center gap-2"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    disabled={safePage === 1}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-lg font-medium text-[#2d3e6e] transition-colors hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                    Prev
+                  </button>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((page) => (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => setCurrentPage(page)}
+                        aria-current={page === safePage ? 'page' : undefined}
+                        className={`min-w-[2.75rem] rounded-lg px-3.5 py-2 text-lg font-medium transition-colors ${
+                          page === safePage
+                            ? 'bg-[#2d3e6e] text-white'
+                            : 'border border-slate-200 bg-white text-[#2d3e6e] hover:bg-[#f8fafc]'
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    disabled={safePage === totalPages}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-lg font-medium text-[#2d3e6e] transition-colors hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    Next
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  </button>
+                </nav>
+              )}
+            </>
           ) : (
             <div className="hair mt-8 bg-[#f8fafc] px-6 py-16 text-center">
               <p className="text-lg font-medium text-[#2d3e6e]">
