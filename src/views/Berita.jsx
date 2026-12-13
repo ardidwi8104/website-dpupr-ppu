@@ -184,12 +184,6 @@ const Berita = () => {
                   {currentNews.title}
                 </h1>
 
-                {currentNews.excerpt && (
-                  <p className="mt-4 border-l-2 border-[#fbc02d] pl-4 text-lg leading-relaxed text-[#4b5563]">
-                    {excerptOf(currentNews)}
-                  </p>
-                )}
-
                 <div className="rich-text-editor mt-8 max-w-none">
                   {currentNews.contentBlocks && currentNews.contentBlocks.length > 0 ? (
                     <div className="space-y-6">
