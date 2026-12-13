@@ -41,13 +41,13 @@ const DaftarBerita = () => {
       });
 
     const totalPages = Math.max(1, Math.ceil(results.length / ITEMS_PER_PAGE));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginatedResults = useMemo(() => {
-    const start = (safePage - 1) * ITEMS_PER_PAGE;
-    return results.slice(start, start + ITEMS_PER_PAGE);
-  }, [results, safePage]);
+    const safePage = Math.min(currentPage, totalPages);
+    const paginatedResults = useMemo(() => {
+      const start = (safePage - 1) * ITEMS_PER_PAGE;
+      return results.slice(start, start + ITEMS_PER_PAGE);
+    }, [results, safePage]);
 
-  return () => {
+    return () => {
       active = false;
     };
   }, []);
@@ -57,13 +57,13 @@ const DaftarBerita = () => {
     if (!keyword) return newsData;
     return newsData.filter((news) => {
       const totalPages = Math.max(1, Math.ceil(results.length / ITEMS_PER_PAGE));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginatedResults = useMemo(() => {
-    const start = (safePage - 1) * ITEMS_PER_PAGE;
-    return results.slice(start, start + ITEMS_PER_PAGE);
-  }, [results, safePage]);
+      const safePage = Math.min(currentPage, totalPages);
+      const paginatedResults = useMemo(() => {
+        const start = (safePage - 1) * ITEMS_PER_PAGE;
+        return results.slice(start, start + ITEMS_PER_PAGE);
+      }, [results, safePage]);
 
-  return (
+      return (
         news.title?.toLowerCase().includes(keyword) ||
         excerptOf(news).toLowerCase().includes(keyword)
       );
@@ -134,41 +134,41 @@ const DaftarBerita = () => {
                     key={news.id}
                     className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
                   >
-                  <Link
-                    href={`/berita/${news.id}`}
-                    className="group flex h-full flex-col"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden bg-[#f8fafc]">
-                      {news.image ? (
-                        <img
-                          src={news.image}
-                          alt={news.title}
-                          className="h-full w-full object-cover"
-                        />
-                      ) : null}
-                    </div>
-                    <div className="flex flex-1 flex-col p-5">
-                      <p className="meta">
-                        {news.date}
-                        {news.location ? <span> · {news.location}</span> : null}
-                      </p>
-                      <h2 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[#2d3e6e]">
-                        {news.title}
-                      </h2>
-                      <p className="mt-2 line-clamp-3 text-lg leading-relaxed text-[#4b5563]">
-                        {excerptOf(news)}
-                      </p>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-medium text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
-                        Baca
-                        <ArrowRight
-                          className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </Link>
-                </li>
+                    <Link
+                      href={`/berita/${news.id}`}
+                      className="group flex h-full flex-col"
+                    >
+                      <div className="aspect-[4/3] overflow-hidden bg-[#f8fafc]">
+                        {news.image ? (
+                          <img
+                            src={news.image}
+                            alt={news.title}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : null}
+                      </div>
+                      <div className="flex flex-1 flex-col p-5">
+                        <p className="meta">
+                          {news.date}
+                          {news.location ? <span> · {news.location}</span> : null}
+                        </p>
+                        <h2 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[#2d3e6e]">
+                          {news.title}
+                        </h2>
+                        <p className="mt-2 line-clamp-3 text-lg leading-relaxed text-[#4b5563]">
+                          {excerptOf(news)}
+                        </p>
+                        <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-medium text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
+                          Baca
+                          <ArrowRight
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
                 ))}
               </ul>
 
@@ -194,11 +194,10 @@ const DaftarBerita = () => {
                         type="button"
                         onClick={() => setCurrentPage(page)}
                         aria-current={page === safePage ? 'page' : undefined}
-                        className={`min-w-[2.75rem] rounded-lg px-3.5 py-2 text-lg font-medium transition-colors ${
-                          page === safePage
-                            ? 'bg-[#2d3e6e] text-white'
-                            : 'border border-slate-200 bg-white text-[#2d3e6e] hover:bg-[#f8fafc]'
-                        }`}
+                        className={`min-w-[2.75rem] rounded-lg px-3.5 py-2 text-lg font-medium transition-colors ${page === safePage
+                          ? 'bg-[#2d3e6e] text-white'
+                          : 'border border-slate-200 bg-white text-[#2d3e6e] hover:bg-[#f8fafc]'
+                          }`}
                       >
                         {page}
                       </button>
