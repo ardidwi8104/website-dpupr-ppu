@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search, Calendar, MapPin } from 'lucide-react';
 import Header from '@/components/Header';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -164,9 +164,20 @@ const Berita = () => {
               )}
 
               <div className="p-6 sm:p-8 lg:p-10">
-                <p className="meta">
-                  {currentNews.date}
-                  {currentNews.location ? <span> · {currentNews.location}</span> : null}
+                <p className="meta flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    {currentNews.date}
+                  </span>
+                  {currentNews.location ? (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        {currentNews.location}
+                      </span>
+                    </>
+                  ) : null}
                 </p>
 
                 <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-[#2d3e6e] sm:text-4xl">

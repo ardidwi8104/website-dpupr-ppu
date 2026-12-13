@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Newspaper, ClipboardList, Search as SearchIcon, BookOpen, MapPin, Users, FileText } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Newspaper, ClipboardList, Search as SearchIcon, BookOpen, MapPin, Users, FileText, Calendar } from 'lucide-react';
 import Header from '@/components/Header';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -272,9 +272,20 @@ const Home = () => {
                       ) : null}
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <p className="meta">
-                        {leadNews.date}
-                        {leadNews.location ? <span> · {leadNews.location}</span> : null}
+                      <p className="meta flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                          {leadNews.date}
+                        </span>
+                        {leadNews.location ? (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                              {leadNews.location}
+                            </span>
+                          </>
+                        ) : null}
                       </p>
                       <h3 className="mt-3 text-xl font-semibold leading-snug text-[#2d3e6e] group-hover:text-[#fbc02d] transition-colors">
                         {leadNews.title}
@@ -295,9 +306,20 @@ const Home = () => {
                         {news.image ? <img src={news.image} alt={news.title} className="h-full w-full object-cover" /> : null}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="meta">
-                          {news.date}
-                          {news.location ? <span> · {news.location}</span> : null}
+                        <p className="meta flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Calendar className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                            {news.date}
+                          </span>
+                          {news.location ? (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="inline-flex items-center gap-1">
+                                <MapPin className="h-4 w-4 flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                                {news.location}
+                              </span>
+                            </>
+                          ) : null}
                         </p>
                         <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[#2d3e6e] transition-colors group-hover:text-[#fbc02d]">
                           {news.title}
