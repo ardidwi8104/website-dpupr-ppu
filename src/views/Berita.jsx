@@ -151,7 +151,7 @@ const Berita = () => {
         </div>
 
         <div className="w-full px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px]">
             <article className="sheet">
               {currentNews.image && (
                 <div className="aspect-[16/9] overflow-hidden bg-[#f8fafc]">
