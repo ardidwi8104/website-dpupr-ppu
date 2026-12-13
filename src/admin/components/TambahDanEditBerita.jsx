@@ -47,10 +47,8 @@ const TambahDanEditBerita = ({
   // Initialize editors when contentBlocks change
   useEffect(() => {
     newNews.contentBlocks.forEach((block, index) => {
-      if (editorRefs.current[index]) {
+      if (block.type === 'text' && !isInitialized[index] && editorRefs.current[index]) {
         editorRefs.current[index].innerHTML = block.content || '<p><br></p>';
-      }
-      if (block.type === 'text' && !isInitialized[index]) {
         setIsInitialized(prev => ({ ...prev, [index]: true }));
       }
     });
