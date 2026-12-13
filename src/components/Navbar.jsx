@@ -94,7 +94,7 @@ const Navbar = () => {
 
   return (
     <nav ref={navRef} className="page-surface hair-b">
-      <div className="flex w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="relative flex w-full items-center justify-center gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center">
           <Link href="/" className={linkClass(pathname === '/')}>
             Beranda
@@ -177,7 +177,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-2 sm:right-6 lg:hidden">
           <Link
             href="/buku-tamu"
             className="hair text-[#2D3E6E] row-hover hidden items-center gap-1 rounded-md px-3 py-2 text-xs font-medium sm:inline-flex"
