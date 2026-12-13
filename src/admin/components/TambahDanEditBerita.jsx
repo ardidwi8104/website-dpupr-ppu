@@ -21,7 +21,6 @@ const TambahDanEditBerita = ({
   const editorRefs = useRef({});
   const [activeFormats, setActiveFormats] = useState({});
   const [showColorPicker, setShowColorPicker] = useState({});
-  const [isInitialized, setIsInitialized] = useState({});
   const savedSelectionRange = useRef(null);
   const [showLinkPopup, setShowLinkPopup] = useState(false);
   const [linkTargetIndex, setLinkTargetIndex] = useState(null);
@@ -44,15 +43,20 @@ const TambahDanEditBerita = ({
     setNewNews({ ...newNews, contentBlocks: blocks });
   };
 
-  // Initialize editors when contentBlocks change
+  // Sync editor DOM when the article/blocks change underneath (e.g. switching
+  // from create to edit another article). While typing, block.content is kept
+  // equal to the DOM via onInput, so this never resets the caret mid-typing.
   useEffect(() => {
-    newNews.contentBlocks.forEach((block, index) => {
-      if (block.type === 'text' && !isInitialized[index] && editorRefs.current[index]) {
-        editorRefs.current[index].innerHTML = block.content || '<p><br></p>';
-        setIsInitialized(prev => ({ ...prev, [index]: true }));
+    (newNews.contentBlocks || []).forEach((block, index) => {
+      const editor = editorRefs.current[index];
+      if (block.type === 'text' && editor) {
+        const expected = block.content || '<p><br></p>';
+        if (editor.innerHTML !== expected && editor.innerHTML !== (block.content || '')) {
+          editor.innerHTML = expected;
+        }
       }
     });
-  }, [newNews.contentBlocks, isInitialized]);
+  }, [newNews.contentBlocks, editingId, isOpen]);
 
   const applyFormat = (index, command, value = null) => {
     const editor = editorRefs.current[index];
@@ -714,9 +718,14 @@ const TambahDanEditBerita = ({
                       </div>
                       <div
                         ref={(el) => {
-                          if (el && !editorRefs.current[index]) {
-                            editorRefs.current[index] = el;
-                            el.innerHTML = block.content || '<p><br></p>';
+                          if (!el) {
+                            delete editorRefs.current[index];
+                            return;
+                          }
+                          editorRefs.current[index] = el;
+                          const expected = block.content || '<p><br></p>';
+                          if (el.innerHTML !== expected && el.innerHTML !== (block.content || '')) {
+                            el.innerHTML = expected;
                           }
                         }}
                         contentEditable
