@@ -27,8 +27,8 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
 
   const textBlocks = getTextBlocks();
 
-  // Ambil semua blok gambar
-  const imageBlocks = (news.contentBlocks && Array.isArray(news.contentBlocks)
+  // Ambil semua blok gambar (deduplikasi agar tidak dobel antara contentBlocks dan news.images)
+  const rawImageBlocks = (news.contentBlocks && Array.isArray(news.contentBlocks)
     ? news.contentBlocks
         .filter((block) => block.type === 'image' && block.content && block.content.trim() !== '')
         .map((block) => block.content)
@@ -38,6 +38,7 @@ const PreviewBerita = ({ isOpen, news, onClose }) => {
       ? news.images.filter((img) => typeof img === 'string' && img.trim() !== '')
       : []
   );
+  const imageBlocks = Array.from(new Set(rawImageBlocks));
 
   // Cek apakah teks pertama dimulai dengan pola lokasi (contoh: "PENAJAM. isi...")
   const hasLocationPrefix = (text) => /^[A-Z\s]+\.\s/.test(stripHtmlTags(text));
