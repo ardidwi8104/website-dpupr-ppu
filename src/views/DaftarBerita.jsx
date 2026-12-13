@@ -40,13 +40,6 @@ const DaftarBerita = () => {
         if (active) setLoading(false);
       });
 
-    const totalPages = Math.max(1, Math.ceil(results.length / ITEMS_PER_PAGE));
-    const safePage = Math.min(currentPage, totalPages);
-    const paginatedResults = useMemo(() => {
-      const start = (safePage - 1) * ITEMS_PER_PAGE;
-      return results.slice(start, start + ITEMS_PER_PAGE);
-    }, [results, safePage]);
-
     return () => {
       active = false;
     };
@@ -56,13 +49,6 @@ const DaftarBerita = () => {
     const keyword = query.trim().toLowerCase();
     if (!keyword) return newsData;
     return newsData.filter((news) => {
-      const totalPages = Math.max(1, Math.ceil(results.length / ITEMS_PER_PAGE));
-      const safePage = Math.min(currentPage, totalPages);
-      const paginatedResults = useMemo(() => {
-        const start = (safePage - 1) * ITEMS_PER_PAGE;
-        return results.slice(start, start + ITEMS_PER_PAGE);
-      }, [results, safePage]);
-
       return (
         news.title?.toLowerCase().includes(keyword) ||
         excerptOf(news).toLowerCase().includes(keyword)
