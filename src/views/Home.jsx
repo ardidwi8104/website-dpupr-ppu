@@ -94,7 +94,7 @@ const Home = () => {
         <section className="relative overflow-hidden bg-[#1e2b4d]">
           <div className="relative z-10 w-full">
             <video
-              className="w-full h-[60vh] sm:h-[70vh] object-cover pointer-events-none select-none"
+              className="w-full h-auto sm:h-[70vh] sm:object-cover pointer-events-none select-none"
               autoPlay
               muted
               loop
