@@ -29,16 +29,20 @@ const profilItems = [
 ];
 
 const ppidItems = [
-  { label: 'Visi dan Misi PPID', href: '/ppid/visi-misi-ppid' },
-  { label: 'Maklumat Pelayanan', href: '/ppid/maklumat-pelayanan' },
-  { label: 'SOP Pelayanan', href: '/ppid/sop-pelayanan' },
-  { label: 'Formulir Permohonan', href: '/ppid/formulir-permohonan' },
-  { label: 'Tata Cara Permohonan', href: '/ppid/tata-cara-permohonan' },
-  { label: 'Tata Cara Keberatan', href: '/ppid/tata-cara-keberatan' },
-  { label: 'Tata Cara Sengketa', href: '/ppid/tata-cara-sengketa' },
-  { label: 'Jam Layanan', href: '/ppid/jam-layanan' },
+  { label: 'Visi Misi PPID', href: '/ppid/visi-misi-ppid' },
+  { label: 'Maklumat Pelayanan Informasi Publik', href: '/ppid/maklumat-pelayanan' },
+  { 
+    label: 'SOP Pelayanan Publik', 
+    href: '/ppid/sop-pelayanan',
+    hasNested: true 
+  },
+  { label: 'Formulir Permohonan Informasi Publik', href: '/ppid/formulir-permohonan' },
+  { label: 'Tata Cara Permohonan Informasi Publik', href: '/ppid/tata-cara-permohonan' },
+  { label: 'Tata Cara Pengajuan Keberatan Informasi Publik', href: '/ppid/tata-cara-keberatan' },
+  { label: 'Tata Cara Pengajuan Sengketa Informasi Publik', href: '/ppid/tata-cara-sengketa' },
+  { label: 'Jam Layanan Informasi Publik', href: '/ppid/jam-layanan' },
   { label: 'SK PPID', href: '/ppid/sk-ppid' },
-  { label: 'Kanal Pengaduan', href: '/ppid/kanal-pengaduan' },
+  { label: 'Kanal Pengaduan Masyarakat', href: '/ppid/kanal-pengaduan' },
 ];
 
 const layananItems = [
@@ -140,20 +144,30 @@ const Navbar = () => {
                       }`}
                     >
                       <ul className={menu.columns ? 'grid grid-cols-2 gap-x-2' : ''}>
-                        {menu.items.map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              className={`flex items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-lg transition-colors ${
-                                pathname === item.href
-                                  ? 'bg-[#f8fafc] text-[#2d3e6e]'
-                                  : 'text-[#4b5563] row-hover-deep'
-                              }`}
-                            >
-                              {item.label}
-                            </Link>
-                          </li>
-                        ))}
+                        {menu.items.map((item) => {
+                          const isActive = pathname === item.href;
+                          const hasNested = item.hasNested;
+                          const nestedIndicator = hasNested ? (
+                            <ChevronDown
+                              className="h-3.5 w-3.5 transition-transform rotate-180"
+                              strokeWidth={1.5}
+                              aria-hidden="true"
+                            />
+                          ) : null;
+
+                          return (
+                            <li key={item.href} className="relative">
+                              <Link
+                                href={item.href}
+                                className={`flex items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-lg transition-colors ${
+                                  isActive ? 'bg-[#f8fafc] text-[#2d3e6e]' : 'text-[#4b5563] row-hover-deep'
+                                }`}
+                              >
+                                {item.label}{nestedIndicator}
+                              </Link>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
@@ -222,16 +236,28 @@ const Navbar = () => {
                   />
                 </summary>
                 <ul className="pb-2">
-                  {menu.items.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="row-hover-deep flex min-h-10 items-center rounded px-5 py-2 text-lg text-[#4b5563]"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
+                  {menu.items.map((item) => {
+                          const isActive = pathname === item.href;
+                          const hasNested = item.hasNested;
+                          const nestedIndicator = hasNested ? (
+                            <ChevronDown
+                              className="h-4 w-4 text-[#6b7280] transition-transform group-open:rotate-180"
+                              strokeWidth={1.5}
+                              aria-hidden="true"
+                            />
+                          ) : null;
+
+                          return (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                className="row-hover-deep flex min-h-10 items-center rounded px-5 py-2 text-lg text-[#4b5563]"
+                              >
+                                {item.label}{nestedIndicator}
+                              </Link>
+                            </li>
+                          );
+                        })}
                 </ul>
               </details>
             ))}
