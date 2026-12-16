@@ -1,8 +1,8 @@
 export default function Page() {
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Redirect to external formulir permohonan page
-    window.location.href = 'https://ppidppu.penajamkab.go.id/layanan/formulir_permohonan';
+    // Redirect to external pengaduan channel
+    window.location.href = 'https://lapor.go.id/';
   };
 
   return (
