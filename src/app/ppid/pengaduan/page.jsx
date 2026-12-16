@@ -1,10 +1,6 @@
-export default function Page() {
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Redirect to external pengaduan channel
-    window.location.href = 'https://lapor.go.id/';
-  };
+'use client';
 
+export default function Page() {
   return (
     <div className="py-12 sm:py-16">
       <div className="w-full px-4 sm:px-6 lg:px-8">
@@ -17,7 +13,7 @@ export default function Page() {
           </p>
           <div className="border border-slate-200 bg-white rounded-lg p-6">
             <h3 className="text-lg font-semibold text-[#2D3E6E] mb-4">Unggah Bukti Pengaduan</h3>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-[#4B5563] mb-2">
                   Pilih Gambar Bukti
